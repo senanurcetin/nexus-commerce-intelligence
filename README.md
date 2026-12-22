@@ -7,6 +7,8 @@
 
 An analytics project that combines source-scoped dbt models, reproducible statistical studies of the public Olist marketplace data and editable Power BI reports, all buildable locally without cloud credentials.
 
+**[Case study](https://senanur-cetin.vercel.app/projects/nexus-commerce-intelligence)** by [Senanur Çetin](https://senanur-cetin.vercel.app/).
+
 ## Key results
 
 From the [Olist study](docs/advanced-analysis/REPORT.md): a **99,441-order** source rebuilt into a tested order-grain model, with **89,860 delivered orders** in the January 2017–July 2018 window.
