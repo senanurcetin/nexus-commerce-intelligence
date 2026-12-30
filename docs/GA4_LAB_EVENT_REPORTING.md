@@ -25,7 +25,7 @@ On 2026-10-16, the owner created a separate NEXUSENA Commerce Lab web stream and
 
 ## Step 1 — Register a new property and web stream
 
-In [Google Analytics](https://analytics.google.com/), use **Admin → Create → Property**. Give it the name `NEXUSENA Commerce Lab`; in the property create a **Web data stream** using the exact URL `https://nexus-commerce-lab.vercel.app/`, with the name `Commerce Lab Web`.
+In [Google Analytics](https://analytics.google.com/), use **Admin → Create → Property**. Give it the name `NEXUSENA Commerce Lab`; in the property create a **Web data stream** using the exact URL `https://nexusena-commerce-lab.vercel.app/`, with the name `Commerce Lab Web`.
 
 Copy these **different** identifiers from the newly created property:
 
@@ -72,7 +72,7 @@ python -m scripts.lab_ga4_events --start 2026-10-16 --end 2026-10-16
 python -m streamlit run dashboard\google_marketing_app.py
 ~~~
 
-Replace the numerical example with the **new Commerce Lab Property ID**. Authentication must already be configured by the property owner via read-only ADC; do not commit credential files. The collector filters by exact hostname `nexus-commerce-lab.vercel.app` and five allowlisted custom event names. It exports only daily event counts, without visitors, device IDs, item IDs, addresses or purchase values.
+Replace the numerical example with the **new Commerce Lab Property ID**. Authentication must already be configured by the property owner via read-only ADC; do not commit credential files. The collector filters by the exact hostnames `nexusena-commerce-lab.vercel.app` and `nexus-commerce-lab.vercel.app` (the address before 30 December 2026, which still works) and five allowlisted custom event names. It exports only daily event counts, without visitors, device IDs, item IDs, addresses or purchase values.
 
 The collector fails closed on invalid API schema, negative/partial data, unexpected host/event labels or duplicate date/event grains, and does not create a fallback synthetic snapshot if no property is accessible.
 
