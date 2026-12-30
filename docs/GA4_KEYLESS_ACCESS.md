@@ -23,12 +23,12 @@ Review the role and account before executing. Do not grant this role project-wid
 
 ~~~powershell
 cd C:\Users\MONSTER\E-commerce
-$env:NEXUS_GA4_KEYLESS_IMPERSONATION='1'
+$env:NEXUSENA_GA4_KEYLESS_IMPERSONATION='1'
 python -m scripts.ga4_property_preflight --resolve
 $env:GA4_LAB_PROPERTY_ID='YOUR_VERIFIED_NUMERIC_PROPERTY_ID'
 python -m scripts.lab_ga4_events --start 2026-10-16 --end 2026-10-17
 python -m scripts.build_powerbi
-Remove-Item Env:NEXUS_GA4_KEYLESS_IMPERSONATION -ErrorAction SilentlyContinue
+Remove-Item Env:NEXUSENA_GA4_KEYLESS_IMPERSONATION -ErrorAction SilentlyContinue
 Remove-Item Env:GA4_LAB_PROPERTY_ID -ErrorAction SilentlyContinue
 ~~~
 

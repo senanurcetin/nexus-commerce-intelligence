@@ -29,7 +29,7 @@ Open **http://localhost:8788** for the production static bundle. The app is deli
 1. Create or connect a Vercel project to the existing GitHub repository.
 2. In Vercel configure **Root Directory: storefront**.
 3. The included `vercel.json` builds with `node scripts/build.mjs` into `dist`.
-4. Keep the optional environment variable `NEXUS_GA4_MEASUREMENT_ID` blank until your own GA4 web data stream exists. Never enter an API key, Google service-account JSON or private token in this variable: it appears in the public page.
+4. Keep the optional environment variable `NEXUSENA_GA4_MEASUREMENT_ID` blank until your own GA4 web data stream exists. Never enter an API key, Google service-account JSON or private token in this variable: it appears in the public page.
 5. Deploy and visually review the issued Vercel HTTPS URL before sharing. Configure a verified domain only if you own it.
 
 **Deployment status (16 October 2026):** A Vercel project named `nexus-commerce-lab` was created in the authorized user workspace and a Git deployment built successfully (READY) from `main` as `https://nexus-commerce-lab.vercel.app/`. **Production Vercel Authentication protection was changed to preview-only with user approval on 16 October 2026**; preview deployments remain protected. Authorized Vercel fetch received HTTP 200 for the homepage and public configuration. Anonymous browser functional QA remains outstanding. The build explicitly had **no GA4 Measurement ID**. No live browser, PageSpeed, GA4 property ownership or GSC result is verified yet. Public access and privacy review remain an operator release decision.
@@ -43,7 +43,7 @@ A FlawPilot quick scan completed its own 36 checks and reported performance 100,
 The default public `config.js` has a blank Measurement ID. This makes the site **completely GA4-disconnected**. If you own an authorized GA4 web property and have a measurement ID such as `G-ABC123456`, build the deployed bundle with that ID (for Windows CMD):
 
 ~~~cmd
-set NEXUS_GA4_MEASUREMENT_ID=G-ABC123456
+set NEXUSENA_GA4_MEASUREMENT_ID=G-ABC123456
 node storefront\scripts\build.mjs
 ~~~
 
