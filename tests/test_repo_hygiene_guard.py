@@ -1,4 +1,4 @@
-"""Local no-network tests for NEXUS tracked-file hygiene."""
+"""Local no-network tests for NEXUSENA tracked-file hygiene."""
 from pathlib import Path
 import tempfile
 import unittest
@@ -19,7 +19,7 @@ class RepoHygieneTests(unittest.TestCase):
 
     def test_allow_synthetic_seed_and_regular_assets(self):
         for filename in (
-            "seeds/raw_orders.csv", "branding/nexus_official_transparent.png",
+            "seeds/raw_orders.csv", "branding/nexusena_official_transparent.png",
             ".github/workflows/ci.yml", "integrations/greenweez/seeds/orders.csv",
             "docs/GITHUB_ACTIONS_BIGQUERY_OIDC.md",
         ):

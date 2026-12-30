@@ -73,9 +73,9 @@ def native_project(files,name,pages,tables,logo):
     if len(order)!=pages or len(set(order))!=pages or actual!=set(order):raise ValueError('Page index and actual pages disagree')
     for page in order:
         visuals=[json.loads(value) for key,value in files.items() if key.startswith(page_root+page+'/visuals/') and key.endswith('/visual.json')]
-        if not any(v['name']=='nexus_brand_logo' for v in visuals):raise ValueError('Page has no NEXUS logo visual')
+        if not any(v['name']=='nexusena_brand_logo' for v in visuals):raise ValueError('Page has no NEXUSENA logo visual')
     logos=[value for key,value in files.items() if '/RegisteredResources/' in key and key.endswith('.png')]
-    if not logos or any(digest(value)!=digest(logo) for value in logos):raise ValueError('Bundled NEXUS logo differs from official asset')
+    if not logos or any(digest(value)!=digest(logo) for value in logos):raise ValueError('Bundled NEXUSENA logo differs from official asset')
     return {'pages':pages,'semantic_tables':tables,'embedded_data_only':True}
 
 
@@ -122,12 +122,12 @@ def research_bundle(root,files,manifest):
 def website_bundle(root,files,logo):
     from scripts.build_research_portal import assets
     research={'research/'+name:content for name,content in assets(root).items()}
-    expected={'app.mjs','data.json','favicon.svg','index.html','metrics.mjs','nexus-logo.png','styles.css','serve.py'}|set(research)
+    expected={'app.mjs','data.json','favicon.svg','index.html','metrics.mjs','nexusena-logo.png','styles.css','serve.py'}|set(research)
     if set(files)!=expected:raise ValueError('Unexpected website files')
     for file in ('app.mjs','index.html','metrics.mjs','styles.css'):
         if files[file].replace(b'\r\n',b'\n')!=(root/'showcase'/file).read_bytes().replace(b'\r\n',b'\n'):
             raise ValueError('Website archive is stale: '+file)
-    if files['nexus-logo.png']!=logo:raise ValueError('Website logo differs from official asset')
+    if files['nexusena-logo.png']!=logo:raise ValueError('Website logo differs from official asset')
     if files['serve.py']!=(root/'scripts/serve_portfolio.py').read_bytes().replace(b'\r\n',b'\n'):
         raise ValueError('Packaged static server is stale')
     data=json.loads(files['data.json']);sources=data['sources']
@@ -151,18 +151,18 @@ def audit(root:Path=ROOT):
     def commerce():
         m=json.loads((root/'powerbi/package-manifest.json').read_text())['powerbi']
         if m['provenance']!='synthetic_dbt_seeds_only':raise ValueError('Public BI provenance changed')
-        f,info=load_pinned(root,'powerbi/NEXUS_Commerce_Demo.zip',m)
-        return {**info,**native_project(f,'NEXUS_Commerce',4,4,(root/'branding/nexus_official_transparent.png').read_bytes())}
+        f,info=load_pinned(root,'powerbi/NEXUSENA_Commerce_Demo.zip',m)
+        return {**info,**native_project(f,'NEXUSENA_Commerce',4,4,(root/'branding/nexusena_official_transparent.png').read_bytes())}
     def research():
         m=json.loads((root/'powerbi/olist-package-manifest.json').read_text())
-        f,info=load_pinned(root,'powerbi/NEXUS_Olist_Research.zip',m)
-        return {**info,**native_project(f,'NEXUS_Olist_Research',9,16,(root/'branding/nexus_official_transparent.png').read_bytes()),**research_bundle(root,f,m)}
+        f,info=load_pinned(root,'powerbi/NEXUSENA_Olist_Research.zip',m)
+        return {**info,**native_project(f,'NEXUSENA_Olist_Research',9,16,(root/'branding/nexusena_official_transparent.png').read_bytes()),**research_bundle(root,f,m)}
     def website():
         m=json.loads((root/'powerbi/package-manifest.json').read_text())['website']
         from scripts.build_research_portal import WEBSITE_PROVENANCE
         if m['provenance']!=WEBSITE_PROVENANCE:raise ValueError('Website provenance must distinguish historical research from synthetic commerce')
-        f,info=load_pinned(root,'showcase/NEXUS_Commerce_Web_Demo.zip',m)
-        return {**info,**website_bundle(root,f,(root/'branding/nexus_official_transparent.png').read_bytes())}
+        f,info=load_pinned(root,'showcase/NEXUSENA_Commerce_Web_Demo.zip',m)
+        return {**info,**website_bundle(root,f,(root/'branding/nexusena_official_transparent.png').read_bytes())}
     check('synthetic_powerbi_archive',commerce);check('public_research_archive',research);check('source_separated_website_archive',website)
     return {'schema_version':1,'artifact_delivery_ready':not errors,'checks':checks,'errors':errors,
         'native_bi_release_decision':'HOLD','desktop_render_verified':False,'native_refresh_verified':False,

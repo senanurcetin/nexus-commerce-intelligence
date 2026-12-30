@@ -1,4 +1,4 @@
-"""NEXUS Greenweez actual Google Sheets observations, strictly source-labelled."""
+"""NEXUSENA Greenweez actual Google Sheets observations, strictly source-labelled."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -7,7 +7,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from dashboard.nexus_theme import style_chart, COLORS
+from dashboard.nexusena_theme import style_chart, COLORS
 
 from scripts.greenweez_sheets_observed import load_observed
 

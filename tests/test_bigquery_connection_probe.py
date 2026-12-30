@@ -1,4 +1,4 @@
-"""NEXUS keyless GitHub BigQuery preflight never reads merchant data."""
+"""NEXUSENA keyless GitHub BigQuery preflight never reads merchant data."""
 from pathlib import Path
 import unittest
 
@@ -51,7 +51,7 @@ class BigQueryConnectionTests(unittest.TestCase):
                 self.assertTrue(call[1].startswith(DATA_PROJECT + "."))
         queries = [call for call in client.calls if call[0] == "query"]
         self.assertEqual(len(queries), 1)
-        self.assertEqual(queries[0][1], "SELECT 1 AS nexus_auth_probe")
+        self.assertEqual(queries[0][1], "SELECT 1 AS nexusena_auth_probe")
         self.assertTrue(queries[0][3]["dry_run"])
         self.assertEqual(queries[0][3]["maximum_bytes_billed"], 0)
 

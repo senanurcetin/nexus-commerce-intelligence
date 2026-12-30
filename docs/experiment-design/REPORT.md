@@ -1,4 +1,4 @@
-# NEXUS Experiment Design Lab
+# NEXUSENA Experiment Design Lab
 
 **Proposed synthetic design; no real trial, prospective preregistration or causal effect has been established.** This is a separate teaching module, not a sixth Olist study. It reads no historical commerce records and does not replace the five public Olist studies or their native report. All rates and target effects below are illustrative assumptions, not measured current-business baselines.
 
@@ -20,7 +20,7 @@ For each scenario, 2,000 independent synthetic trials use that fixed total. Coun
 | benefit | 8% / 7% | 1602/2000 | 80.10% [78.29%, 81.79%] | 1 |
 | harm | 8% / 9% | 1529/2000 | 76.45% [74.54%, 78.26%] | 1 |
 
-![NEXUS synthetic sample-size and power sensitivity](design_tradeoffs.png)
+![NEXUSENA synthetic sample-size and power sensitivity](design_tradeoffs.png)
 
 [Planning grid](sample_size_grid.csv) · [Simulation counts](simulation.csv) · [Machine-readable provenance](evidence.json) · [Proposed contract](../../contracts/delivery_experiment_plan.json).
 

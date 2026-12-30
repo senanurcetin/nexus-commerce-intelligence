@@ -3,7 +3,7 @@
   "published_calculation_acceptance": "PASS",
   "implementation_sha256": "dbcccc436f9056ac7f1338beea481475e926cab1a5c1277b8f6311d26614627b",
   "runtime_versions": {
-    "python": "3.11.9",
+    "python": "3.11.18",
     "numpy": "2.3.5",
     "pandas": "2.2.3"
   },
@@ -17,6 +17,7 @@
       "passed": true,
       "details": {
         "contracts/financial_semantics.json": "8829af75689fa0a7f9a8411f9ac11a0b4d3933f4855d2c44ea12ea78c1d7b681",
+        "docs/EXECUTIVE_READOUT.md": "89bd0d185500d3bbb017c3ae2721859ba2365dde22c38c44c1165034d2af3cc9",
         "docs/advanced-analysis/category_portfolio.csv": "e8892f20e28733a59c7ca8d22a37507fb330cd41be8f2590ba05bb734edcffdb",
         "docs/advanced-analysis/cohorts.csv": "a9e08608321b7da9128272834d7d8b99cd68eefda9b77686bb2e520d6283a24e",
         "docs/advanced-analysis/decomposition.csv": "a504849a796d65d67895d575ded6012c39f2a81fc57ebf56114431cb086b0ea2",
@@ -26,7 +27,7 @@
         "docs/advanced-analysis/evidence.json": "6cc7e4fbec9d89918afe6d2a68b175e955ae866f7173fcf8a3621163bfd1cfe5",
         "docs/advanced-analysis/extension_evidence.json": "87d6e3c93efd7bd03dd4fcd62b34cc05b3571eb0831e0b4311c0859792c7c077",
         "docs/advanced-analysis/forecast_daily.csv": "ee6c4be91045826e8b830193330b415f6a83a2cc998139373fbcecd57c42f811",
-        "docs/advanced-analysis/forecast_evidence.json": "eaf5202cb21a8f6cdb223cf1dd507ecb7159965241721483cb5855149fabcefa",
+        "docs/advanced-analysis/forecast_evidence.json": "f88f83f96760b26ac6efe801019480ac6b11ea02550b8db2827635e4cf8218f1",
         "docs/advanced-analysis/forecast_folds.csv": "976dec7be046fd9e22162501e7372b13c9ebe464d369a14292ed7e5be60d47c5",
         "docs/advanced-analysis/forecast_metrics.csv": "4c7e6097708f17a559fd9559c269331a8289c2b48a01608a3b9f4e24dfb44f0e",
         "docs/advanced-analysis/forecast_uncertainty.csv": "7aed136d4b15e36a636a5e357c01ec4db09d0f6a92b24fdf821f0696c076fdc4",
@@ -47,22 +48,21 @@
         "docs/advanced-analysis/repeat_ledger.csv": "1241d6c91fca9e7f21227678006663d3a85f1e74b75ef9c52bbcfd8a43936ea2",
         "docs/advanced-analysis/review_availability.csv": "e83df67d3cc87b8a3569ba6fb6c4609b860fce376dc5b1d61479102455dc9d51",
         "docs/advanced-analysis/review_groups.csv": "b8c2507a3725468550ec6a8ec95c1c7935e8ea39339cfe0c3b95d8dcf6729043",
-        "docs/advanced-analysis/review_selection_evidence.json": "56c627deb9cd823c284893b01192ab830516548536c1d95cc817ae39e8b2e20a",
+        "docs/advanced-analysis/review_selection_evidence.json": "2c9a191aef6e7e7cc74af78b33477a94e9bf85dc88f69b1e653999dabfab5649",
         "docs/advanced-analysis/review_sensitivity.csv": "594fcfd45a420acdf2f696aa3cc46c899769c789e7a53511990d3d23455f5d3b",
         "docs/advanced-analysis/review_summary.csv": "786da1fc1f9d2d109bc1cf62a62f5545e56eb1078e99e5458d0e17da30874e48",
         "docs/advanced-analysis/review_tipping.csv": "8b7060caad653cc4098859492d09216b2c99c15e84dfae590d6ea9f9bbc504cb",
         "docs/advanced-analysis/segments.csv": "08dd98db0f68bb4a4f52a1d9af06217bdebcf2bd4e94585fe942780c27248272",
         "docs/core-source/operations.json": "08a1a4ef8bad0d9e2481c64781621783324e8036ed0e27350d69de2b7d2c3bfb",
         "docs/core-source/status.json": "a585750e18593b415a1ec0de1593e9378a64599b35942d02be2f441cee96cf94",
-        "docs/executive_readout.json": "e5033711b4087db44d9629b62bf4ab38c5100f09cd72f176f8e5c07e43a15321",
-        "docs/EXECUTIVE_READOUT.md": "a201479cfeacf3303cbcb60ed8e1a73f84203b84ffb09fd0a707bac94b871c40",
-        "docs/research_reproduction.json": "4d483a4c6a3132f82882dd73a19d9671443be00db8a3190c7e7796825df8ebac",
-        "powerbi/olist-package-manifest.json": "7f8cfb3cb80d5a675c62c17bc8fb72163045fd23ea9672999471a29f2423c6b7",
-        "powerbi/package-manifest.json": "f0f3ea0634764b3450536fcb4619e1ce4bd8e86aca673b362e840aee907773d7",
-        "scripts/build_research_portal.py": "3b0654ca3cdf4ea22b4aaf593bd31eedc88079d57a18d7bd847980775656ef50",
+        "docs/executive_readout.json": "858468381ef6176efde0f336169d1c84f00a8b49f2608f32b0afac80853c31d4",
+        "docs/research_reproduction.json": "407a70bfae8805e2a9ae0b6a6a7b43e5ac5a390c86b472c6ba8a165b45e3a001",
+        "powerbi/olist-package-manifest.json": "1f5f2043b8120078821f7c62f001300c193ca28bed7e1231b3ff9a0468eb8663",
+        "powerbi/package-manifest.json": "4dcfd7fbfbbfd7aea0430fb1e6850d9ed02877984f54a525cfa9a202df14628d",
+        "scripts/build_research_portal.py": "39040c771cdbc821b6edfa337b17d86c104756c1f8406e7a658d1663723f9cb7",
         "scripts/core_operations.py": "328c11ba6e392ec8db7a838b1f32ffd8eedecd4797d10881e8f2892acc8294d4",
-        "scripts/executive_readout.py": "07c1fd42a953d950b237f60ebb084c1971a67f5bb411de9f5f0330e11b5dcd47",
-        "scripts/release_audit.py": "66cc759b7a7549503c964d51d72acadeccc581c89fbf4608d3f5fb83a8cd9f94"
+        "scripts/executive_readout.py": "a998247ab582947a51a7650acdefc8667a8324b26173453337a1c02f5af4c4ae",
+        "scripts/release_audit.py": "d1ffc0ff0786e34c304b00f7e8b35ca7c462c08904044a1710c0139c3b1b1f12"
       }
     },
     {
@@ -85,9 +85,9 @@
         "methods_replayed": 4,
         "prediction_fits_selection_calibration_metrics_and_paired_bootstrap_replayed": true,
         "primary_interval": {
-          "improvement": -0.6885503803677705,
-          "ci_low": -4.669527582721507,
-          "ci_high": 3.058108527661247
+          "improvement": -0.68855038036777,
+          "ci_low": -4.669527582721505,
+          "ci_high": 3.0581085276612496
         },
         "primary_superiority_demonstrated": false,
         "original_ingestion_times_verified": false

@@ -1,4 +1,4 @@
-"""Verify both synthetic dbt marts -> NEXUS -> seven-page PBIP in one CI job.
+"""Verify both synthetic dbt marts -> NEXUSENA -> seven-page PBIP in one CI job.
 
 No BigQuery, Vercel, GA4, credentials, or claims about real finance.
 """
@@ -12,7 +12,7 @@ from pathlib import Path
 from scripts.build_powerbi import build
 from scripts.ecommerce_marts_bridge import load_snapshot as load_ecommerce
 from scripts.greenweez_bridge import load_snapshot as load_greenweez
-from scripts.nexus_workspace import inspect_sources, paths_for
+from scripts.nexusena_workspace import inspect_sources, paths_for
 from scripts.powerbi_structure_audit import inspect
 
 
@@ -32,7 +32,7 @@ def verify(root: Path, out: Path) -> dict:
     statuses = {row["source"]: row for row in inspect_sources(root)}
     for key in ("ecommerce", "greenweez"):
         if statuses[key]["status"] != "synthetic":
-            raise ValueError("NEXUS source status does not match source provenance")
+            raise ValueError("NEXUSENA source status does not match source provenance")
     if any(row["real_business_verified"] for row in statuses.values()):
         raise ValueError("Offline workflow cannot self-certify real business metrics")
     evidence = build(root, out)

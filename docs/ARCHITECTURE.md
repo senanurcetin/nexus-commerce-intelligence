@@ -49,9 +49,9 @@ The four-page PBIP embeds aggregate data in Power Query `#table` expressions. Th
 
 ## Brand
 
-Official asset: `branding/nexus_official_transparent.png`, 1200 × 360. On 27 October 2026 its SHA-256 matched the owner's Drive `Logo/NEXUS_Identity_2_0/NEXUS_Official_Transparent_Logo.png`: `ebbdb363c523dcd88bcfa405be025e5b745419caaf57adb992b8ec1e85ed251e`.
+Official asset: `branding/nexusena_official_transparent.png`, 1200 × 360. Since 30 December 2026 it is the owner's Drive `Logo/NEXUSENA_Identity_2_0/NEXUSENA_Official_Transparent_Logo.png`: `fccc420e1586302e52120b709c2b7eab9720fd5e39af397f1ba0a3651f35180a`.
 
-NEXUS 2.0 palette: midnight `#0B0F19`, deep blue `#061524`, cyan `#00E0FF`, blue `#4EA8FF`, lavender `#8F9BFF`, violet `#6E55C6`, neutral `#B9C5CE`. Existing dashboard shades stay within the same visual family. No replacement logo is synthesized.
+NEXUSENA 2.0 palette: midnight `#0B0F19`, deep blue `#061524`, cyan `#00E0FF`, blue `#4EA8FF`, lavender `#8F9BFF`, violet `#6E55C6`, neutral `#B9C5CE`. Existing dashboard shades stay within the same visual family. No replacement logo is synthesized.
 
 ## Cost and scale
 

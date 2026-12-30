@@ -1,10 +1,10 @@
-"""NEXUS Commerce Intelligence | Greenweez dbt DuckDB bridge.
+"""NEXUSENA Commerce Intelligence | Greenweez dbt DuckDB bridge.
 
-Source dbt project: integrations/greenweez (within the same NEXUS repository)
+Source dbt project: integrations/greenweez (within the same NEXUSENA repository)
 Reads ONLY vetted aggregate mart columns from an existing DuckDB dbt build.
 Does not import raw order/customer data or assume a BigQuery connection.
 
-Example (from NEXUS Commerce Intelligence repository root):
+Example (from NEXUSENA Commerce Intelligence repository root):
   pip install duckdb
   python -m scripts.greenweez_bridge --db "integrations/greenweez/target/gsheet_real.duckdb" --provenance external_unverified
 

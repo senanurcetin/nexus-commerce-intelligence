@@ -3,7 +3,7 @@ import json
 import subprocess
 import unittest
 
-from scripts.repair_nexus_wif_provider import (
+from scripts.repair_nexusena_wif_provider import (
     NEW_PROVIDER, OLD_PROVIDER, REPOSITORIES, environments, fix, main,
 )
 

@@ -104,4 +104,4 @@ The historical replay covers 64,230 delivered orders and 62,529 customer cluster
 
 Change the direct requirements deliberately, regenerate with the documented command in the lock header, inspect the diff, create a fresh environment and repeat dependency, method and complete-build checks. Do not silently upgrade versions while reproducing an existing result. The lock generator (`uv`) is an authoring tool, not a runtime requirement; ordinary pip installs the result.
 
-No monetization or recurring paid infrastructure is added. This remains an English-language, noncommercial NEXUS portfolio. CI runs temporary synthetic data within the existing repository workflow; do not manually dispatch cloud jobs or publish fixture outputs.
+No monetization or recurring paid infrastructure is added. This remains an English-language, noncommercial NEXUSENA portfolio. CI runs temporary synthetic data within the existing repository workflow; do not manually dispatch cloud jobs or publish fixture outputs.

@@ -1,4 +1,4 @@
-# Greenweez finance/campaign module — NEXUS Commerce Intelligence
+# Greenweez finance/campaign module — NEXUSENA Commerce Intelligence
 
 The maintained source is **this integrated subproject**, not a second GitHub
 product repository. Build and tests remain isolated in integrations/greenweez/.
@@ -11,7 +11,7 @@ See the [one-repo migration record](../../docs/REPOSITORY_CONSOLIDATION.md).
 > Conceptual data-flow illustration—not actual Greenweez financial performance. The DuckDB demo uses synthetic test data; reported business metrics should be verified against the warehouse before use.
 
 
-**CI:** [NEXUS root GitHub Actions workflow](../../.github/workflows/ci.yml), including Greenweez's isolated dbt test job. Nested historical CI files are for reproducibility, not an independently maintained repository.
+**CI:** [NEXUSENA root GitHub Actions workflow](../../.github/workflows/ci.yml), including Greenweez's isolated dbt test job. Nested historical CI files are for reproducibility, not an independently maintained repository.
 
 **dbt Core · BigQuery · DuckDB · SQL testing · Streamlit**
 
@@ -128,7 +128,7 @@ The BigQuery target parses without credentials, but CI does not execute it (that
 
 ## Quality checks (CI)
 
-The [NEXUS root workflow](../../.github/workflows/ci.yml) runs Greenweez CI on each PR. The retained nested historical CI workflow originally ran: `yamllint`, `sqlfluff lint`, `dbt deps`, `dbt seed`, `dbt build` on DuckDB (default mode, then the `fvt_gsheet` mode), which runs the schema tests, the singular reconciliation tests in `tests/` and the unit tests, and uploads the dbt docs as an artifact.
+The [NEXUSENA root workflow](../../.github/workflows/ci.yml) runs Greenweez CI on each PR. The retained nested historical CI workflow originally ran: `yamllint`, `sqlfluff lint`, `dbt deps`, `dbt seed`, `dbt build` on DuckDB (default mode, then the `fvt_gsheet` mode), which runs the schema tests, the singular reconciliation tests in `tests/` and the unit tests, and uploads the dbt docs as an artifact.
 
 ## Layout
 

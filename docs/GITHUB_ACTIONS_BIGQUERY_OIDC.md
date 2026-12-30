@@ -1,4 +1,4 @@
-# NEXUS Commerce Intelligence — BigQuery via GitHub Actions OIDC
+# NEXUSENA Commerce Intelligence — BigQuery via GitHub Actions OIDC
 
 ## Configuration status — 17 October 2026
 
@@ -11,7 +11,7 @@ Google Cloud UI; **do not recreate** these resources:
 | Pool | `nexus-gha` (Enabled) |
 | Provider | `nexus-github-main` (OIDC / Enabled) |
 | Provider project number shown in pool principal | `566421350777` |
-| Service account | `nexus-bq-readonly@workintech-working.iam.gserviceaccount.com` |
+| Service account | `nexusena-bq-readonly@workintech-working.iam.gserviceaccount.com` |
 | WIF service-account binding | `attribute.repository_id="1217831974"` (visible under Connected service accounts) |
 
 The connected service account shown in the UI demonstrates the WIF IAM binding,
@@ -24,7 +24,7 @@ provider detail screen before saving):
 
 ```text
 GCP_WIF_PROVIDER=projects/566421350777/locations/global/workloadIdentityPools/nexus-gha/providers/nexus-github-main
-GCP_BQ_SERVICE_ACCOUNT=nexus-bq-readonly@workintech-working.iam.gserviceaccount.com
+GCP_BQ_SERVICE_ACCOUNT=nexusena-bq-readonly@workintech-working.iam.gserviceaccount.com
 GCP_BQ_BILLING_PROJECT=workintech-working
 ```
 
@@ -60,7 +60,7 @@ Targets are source-pinned to workintech-working.e_ticaret and
 workintech-working.fvt_gsheet, four tables each. A run reads only
 dataset/table schema metadata, validates the required source columns against
 the maintained E-Commerce and Greenweez field contracts, and performs a
-constant SELECT 1 AS nexus_auth_probe dry-run. It fetches no records and
+constant SELECT 1 AS nexusena_auth_probe dry-run. It fetches no records and
 certifies no merchant finance.
 
 ## Google Cloud Shell bootstrap
@@ -76,13 +76,13 @@ export BILLING_PROJECT='YOUR_AUTHORIZED_BILLING_PROJECT'
 export NUMBER="$(gcloud projects describe "$IDENTITY_PROJECT" --format='value(projectNumber)')"
 export POOL='nexus-gha'
 export PROVIDER='nexus-github-main'
-export ACCOUNT='nexus-bq-readonly'
+export ACCOUNT='nexusena-bq-readonly'
 export SA="${ACCOUNT}@${IDENTITY_PROJECT}.iam.gserviceaccount.com"
 
 gcloud services enable iam.googleapis.com iamcredentials.googleapis.com sts.googleapis.com --project="$IDENTITY_PROJECT"
 gcloud services enable bigquery.googleapis.com --project="$BILLING_PROJECT"
-gcloud iam service-accounts create "$ACCOUNT" --project="$IDENTITY_PROJECT" --display-name='NEXUS GitHub BigQuery metadata'
-gcloud iam workload-identity-pools create "$POOL" --project="$IDENTITY_PROJECT" --location=global --display-name='NEXUS GitHub'
+gcloud iam service-accounts create "$ACCOUNT" --project="$IDENTITY_PROJECT" --display-name='NEXUSENA GitHub BigQuery metadata'
+gcloud iam workload-identity-pools create "$POOL" --project="$IDENTITY_PROJECT" --location=global --display-name='NEXUSENA GitHub'
 gcloud iam workload-identity-pools providers create-oidc "$PROVIDER" --project="$IDENTITY_PROJECT" --location=global --workload-identity-pool="$POOL" --issuer-uri='https://token.actions.githubusercontent.com/' --attribute-mapping='google.subject=assertion.sub,attribute.repository_id=assertion.repository_id' --attribute-condition="assertion.repository_id=='1217831974' && assertion.ref=='refs/heads/main' && assertion.event_name=='workflow_dispatch'"
 gcloud iam service-accounts add-iam-policy-binding "$SA" --project="$IDENTITY_PROJECT" --role='roles/iam.workloadIdentityUser' --member="principalSet://iam.googleapis.com/projects/${NUMBER}/locations/global/workloadIdentityPools/${POOL}/attribute.repository_id/1217831974"
 gcloud projects add-iam-policy-binding "$BILLING_PROJECT" --role='roles/bigquery.jobUser' --member="serviceAccount:${SA}"
@@ -112,7 +112,7 @@ The only success claim is access to eight expected source-table schemas
 and zero-row query job authorization. Do not upload source files, token
 outputs or datasets as Actions artifacts.
 
-## Existing NEXUS BigQuery preflights
+## Existing NEXUSENA BigQuery preflights
 
 scripts/ecommerce_bigquery_preflight.py and
 integrations/greenweez/scripts/load_gsheet_from_bigquery.py now accept
@@ -132,25 +132,25 @@ References:
 - https://cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines
 - https://cloud.google.com/bigquery/docs/access-control
 
-## One-command provider-variable correction for the 13 existing NEXUS repositories
+## One-command provider-variable correction for the 13 existing NEXUSENA repositories
 
 After GitHub run #39070275858 failed with STS `invalid_target`, Google Cloud
 Shell confirmed the provider's **actual** ACTIVE resource is
 `projects/566421350777/locations/global/workloadIdentityPools/nexus-gha/providers/nexus-github-main`.
-The prior `.../providers/nexus-main` spelling is incorrect. Commerce now has
+The prior `.../providers/nexusena-main` spelling is incorrect. Commerce now has
 successful live OIDC + metadata-only evidence in
 [run #39071051381](https://github.com/senanurcetin/nexus-commerce-intelligence/actions/runs/39071051381):
 8/8 tables, 62 required columns, no source rows.
 
 There is **no new cloud project or repository** for central configuration. The
-existing `scripts/repair_nexus_wif_provider.py` runs against 13 explicitly
+existing `scripts/repair_nexusena_wif_provider.py` runs against 13 explicitly
 listed repositories from an authorized GitHub CLI login. In a checkout of this
 repository on Windows PowerShell (or bash):
 
 ```bash
 gh auth login
-python scripts/repair_nexus_wif_provider.py          # inspect only
-python scripts/repair_nexus_wif_provider.py --apply  # update + re-read to verify
+python scripts/repair_nexusena_wif_provider.py          # inspect only
+python scripts/repair_nexusena_wif_provider.py --apply  # update + re-read to verify
 ```
 
 The script enumerates repository variables **and variables in existing GitHub

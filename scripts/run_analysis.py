@@ -1,6 +1,6 @@
 """Execute and reconcile source-scoped analytical SQL on synthetic dbt marts.
 
-Produces aggregate CSVs, methodology, findings and NEXUS charts. No network,
+Produces aggregate CSVs, methodology, findings and NEXUSENA charts. No network,
 browser, screen automation or cloud credentials. All results are synthetic.
 """
 from __future__ import annotations
@@ -200,7 +200,7 @@ def run(root: Path = ROOT, out: Path | None = None, *, charts: bool = True) -> d
     cv=100*session_total[1]/session_total[0] if session_total[0] else 0
     coverage_text=f"{costs['ecommerce']['cost_revenue_coverage_pct']:.2f}%" if costs['ecommerce']['cost_revenue_coverage_pct'] is not None else 'not estimable'
     def amount(value):return f'{value:,.2f}' if value is not None else 'not estimable'
-    report=f"""# NEXUS Commerce — analytical findings
+    report=f"""# NEXUSENA Commerce — analytical findings
 
 **Scope:** reproducible synthetic dbt fixtures; demonstration of method, not actual business performance.
 **Order window:** {profile['order_period'][0]} to {profile['order_period'][1]}.
@@ -258,7 +258,7 @@ def draw(results: dict, out: Path) -> None:
         "axes.labelcolor":"#B9C5CE","xtick.color":"#B9C5CE","ytick.color":"#B9C5CE",
         "axes.edgecolor":"#293449","figure.facecolor":"#0B0F19","axes.facecolor":"#0B0F19",
         "savefig.facecolor":"#0B0F19","axes.spines.top":False,"axes.spines.right":False})
-    logo = Image.open(ROOT/"branding/nexus_official_transparent.png")
+    logo = Image.open(ROOT/"branding/nexusena_official_transparent.png")
     def canvas(title,subtitle):
         fig,ax=plt.subplots(figsize=(12,6.5),dpi=170)
         fig.subplots_adjust(left=.12,right=.95,bottom=.21,top=.72)

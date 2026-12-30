@@ -1,4 +1,4 @@
-# NEXUS: executive analytical readout
+# NEXUSENA: executive analytical readout
 
 The portfolio demonstrates source reconciliation, uncertainty analysis and decision discipline. Its evidence supports targeted investigation and future validation. It does not establish current business performance, causal intervention benefits or deployable forecasts. Historical public Olist, private main-source observations and synthetic demo fixtures are separate populations; their orders, customers and totals must not be added.
 

@@ -1,11 +1,11 @@
-# NEXUS Commerce Intelligence — Greenweez integration
+# NEXUSENA Commerce Intelligence — Greenweez integration
 
 ## One GitHub repository, two isolated dbt projects
 
 The complete Greenweez finance and campaign source was incorporated here under
 [integrations/greenweez/](greenweez/README.md) as a squashed Git subtree.
 All dbt models, marketing/finance marts, source audits, offline tests and
-dashboard code now live in the NEXUS repository. The legacy standalone
+dashboard code now live in the NEXUSENA repository. The legacy standalone
 Greenweez repository is **not a runtime/CI dependency**. Its administrator
 deletion is pending; see the [repository consolidation checklist](../docs/REPOSITORY_CONSOLIDATION.md).
 
@@ -13,9 +13,9 @@ Historical E-Commerce and Greenweez dbt targets and source systems remain
 isolated despite sharing one root CI workflow and Streamlit application.
 Never add merchant revenues or auto-union their transactions.
 
-### Reproduce both projects from ONE NEXUS clone
+### Reproduce both projects from ONE NEXUSENA clone
 
-From the NEXUS Commerce Intelligence repository root:
+From the NEXUSENA Commerce Intelligence repository root:
 
 ~~~cmd
 python -m pip install -r dashboard\requirements.txt
@@ -53,10 +53,10 @@ reconciled. No file name or CLI switch certifies real business data.
 
 ### CI contract
 
-- Root NEXUS CI still builds its own original dbt models independently.
+- Root NEXUSENA CI still builds its own original dbt models independently.
 - The Greenweez dbt job changes working directory to
   integrations/greenweez, performs dbt deps / seed / build on the nested
-  synthetic DuckDB profile, and runs the NEXUS Greenweez bridge against
+  synthetic DuckDB profile, and runs the NEXUSENA Greenweez bridge against
   the resulting actual **dbt outputs**.
 - The bridge only selects aggregated finance/marketing mart columns; no order,
   customer, email, user ID or campaign identifier is transferred.
@@ -64,4 +64,4 @@ reconciled. No file name or CLI switch certifies real business data.
   its visualizations never sum Greenweez revenue with TheLook or Lab events.
 
 For user acceptance and limitations read
-docs/NEXUS_UNIFIED_COMMERCE_PLAN.md in the root NEXUS repository.
+docs/NEXUSENA_UNIFIED_COMMERCE_PLAN.md in the root NEXUSENA repository.

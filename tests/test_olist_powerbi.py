@@ -32,7 +32,7 @@ class OlistPowerBI(unittest.TestCase):
             self.assertEqual(json.loads((pages/'pages.json').read_text())['pageOrder'],[p['id'] for p in PAGES])
             for page in PAGES:
                 visuals=[json.loads(p.read_text()) for p in (pages/page['id']/'visuals').rglob('visual.json')]
-                self.assertTrue(any(v['name']=='nexus_brand_logo' for v in visuals))
+                self.assertTrue(any(v['name']=='nexusena_brand_logo' for v in visuals))
                 self.assertTrue(any('PUBLIC OLIST' in json.dumps(v) for v in visuals))
                 for v in visuals:
                     pos=v['position']

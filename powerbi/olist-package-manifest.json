@@ -1,7 +1,7 @@
 {
-  "file": "NEXUS_Olist_Research.zip",
-  "sha256": "770e13c5d7178f6874ae5b551fc536733f961e811822d0de36fa74cafc1980f2",
-  "bytes": 1417885,
+  "file": "NEXUSENA_Olist_Research.zip",
+  "sha256": "3ae96ee9e4213546d48c153eed57e6a7e2a7289b0e4ff2d1938346a248a51e49",
+  "bytes": 1765974,
   "provenance": "historical_public_olist_aggregate_only",
   "license": "CC-BY-NC-SA-4.0",
   "source": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",

@@ -1,4 +1,4 @@
-"""NEXUS Commerce Intelligence | Google Measurement (verified snapshots only).
+"""NEXUSENA Commerce Intelligence | Google Measurement (verified snapshots only).
 
 Run from repo root:
     pip install -r dashboard/requirements.txt
@@ -33,9 +33,9 @@ from scripts.greenweez_bridge import load_snapshot as load_greenweez_snapshot
 from dashboard.greenweez_finance import greenweez_finance_tab
 from scripts.ecommerce_marts_bridge import load_snapshot as load_historical_snapshot
 from dashboard.ecommerce_historical import historical_ecommerce_tab
-from scripts.nexus_workspace import inspect_sources
+from scripts.nexusena_workspace import inspect_sources
 from dashboard.greenweez_sheets import greenweez_sheets_tab
-from dashboard.nexus_theme import apply_theme, hero, plot_layout, COLORS, brand_icon
+from dashboard.nexusena_theme import apply_theme, hero, plot_layout, COLORS, brand_icon
 
 PALETTE = {
     "background": COLORS["page"],
@@ -48,7 +48,7 @@ PALETTE = {
 }
 
 st.set_page_config(
-    page_title="NEXUS | Commerce Intelligence",
+    page_title="NEXUSENA | Commerce Intelligence",
     page_icon=brand_icon(), layout="wide",
 )
 apply_theme()
@@ -129,7 +129,7 @@ def ga4_tab(rows: list[dict]) -> None:
         st.plotly_chart(fig, width="stretch")
     with st.expander("Verified GA4 source rows"):
         st.dataframe(data.sort_values(["date", "ga4_session_channel_group"]), width="stretch", hide_index=True)
-        download_frame(data, "Export selected GA4 source rows", "nexus_ga4_filtered.csv")
+        download_frame(data, "Export selected GA4 source rows", "nexusena_ga4_filtered.csv")
 
 
 def gsc_tab(rows: list[dict]) -> None:
@@ -176,7 +176,7 @@ def gsc_tab(rows: list[dict]) -> None:
         st.plotly_chart(fig, width="stretch")
     with st.expander("Verified Search Console source rows"):
         st.dataframe(df, width="stretch", hide_index=True)
-        download_frame(df, "Export selected GSC source rows", "nexus_gsc_filtered.csv")
+        download_frame(df, "Export selected GSC source rows", "nexusena_gsc_filtered.csv")
 
 
 def pagespeed_tab(rows: list[dict]) -> None:
@@ -245,14 +245,14 @@ def pagespeed_tab(rows: list[dict]) -> None:
 
     display = pd.DataFrame(selected)
     st.dataframe(display, width="stretch", hide_index=True)
-    download_frame(display, "Export these Lighthouse audits", "nexus_pagespeed_latest.csv")
+    download_frame(display, "Export these Lighthouse audits", "nexusena_pagespeed_latest.csv")
     st.info("Field Core Web Vitals (p75 LCP, INP and CLS) require separately connected CrUX API data.")
 
 
 
 def commerce_lab_ga4_tab() -> None:
     """Distinct opted-in laboratory event counts; no purchase/revenue KPI."""
-    st.subheader("NEXUS Commerce Lab · Consented Test Interactions")
+    st.subheader("NEXUSENA Commerce Lab · Consented Test Interactions")
     st.caption(
         "An independent, first-party GA4 property is required. These are "
         "event occurrences, NOT unique users, customer orders or sales revenue."
@@ -382,7 +382,7 @@ def local_lighthouse_tab() -> None:
         st.download_button(
             "Export local Lighthouse score summary",
             data=frame.to_csv(index=False).encode("utf-8"),
-            file_name="nexus_local_lighthouse_summary.csv",
+            file_name="nexusena_local_lighthouse_summary.csv",
             mime="text/csv", key="local_lh_export",
         )
     for device, record in sorted(latest_by_device.items()):
@@ -403,7 +403,7 @@ def local_lighthouse_tab() -> None:
 header()
 location = ROOT / "target" / "google_measurement" / "marts"
 with st.sidebar:
-    st.markdown("### NEXUS / SOURCE CONTROLS")
+    st.markdown("### NEXUSENA / SOURCE CONTROLS")
     st.caption("Private local workspace · source-verified reports")
     folder = st.text_input("Validated export folder", value=str(location))
     historical_folder = st.text_input(
@@ -424,7 +424,7 @@ with st.sidebar:
     st.caption("Google authentication is needed for GA4/GSC only.")
     st.caption("PageSpeed can run on a public HTTPS page without a GA4 property.")
     st.divider()
-    st.caption("One NEXUS workspace; E-Commerce/TheLook, Greenweez, Olist and Commerce Lab remain distinct datasets.")
+    st.caption("One NEXUSENA workspace; E-Commerce/TheLook, Greenweez, Olist and Commerce Lab remain distinct datasets.")
 
 # An entirely empty installation is a NORMAL onboarding state, not a fatal
 # dashboard failure. A corrupt/incomplete manifest is still never accepted.
@@ -461,7 +461,7 @@ source_registry = inspect_sources(
 )
 source_registry_by_name = {row["source"]: row for row in source_registry}
 
-st.markdown('<div class="nexus-section-label">CONNECTED DATA DOMAINS</div>', unsafe_allow_html=True)
+st.markdown('<div class="nexusena-section-label">CONNECTED DATA DOMAINS</div>', unsafe_allow_html=True)
 source_meta = [
     ("GA4 / ACQUISITION", "ga4", "GA4 property access required"),
     ("GSC / ORGANIC SEARCH", "gsc", "Verified Search Console property required"),
@@ -488,13 +488,13 @@ for col, (title, key, explanation) in zip(cols, source_meta):
     else:
         count = len(tables[key])
         state = f"{count:,} API snapshot rows" if count else "Not imported"
-    text_style = "" if count else " nexus-source-empty"
+    text_style = "" if count else " nexusena-source-empty"
     # HTML content below is fixed/number-derived; no user input is interpolated.
     col.markdown(
-        '<div class="nexus-source">'
-        f'<div class="nexus-source-name">{title}</div>'
-        f'<div class="nexus-source-state{text_style}">{state}</div>'
-        f'<div class="nexus-source-detail">{explanation}</div>'
+        '<div class="nexusena-source">'
+        f'<div class="nexusena-source-name">{title}</div>'
+        f'<div class="nexusena-source-state{text_style}">{state}</div>'
+        f'<div class="nexusena-source-detail">{explanation}</div>'
         '</div>', unsafe_allow_html=True,
     )
 
@@ -522,7 +522,7 @@ with st.expander(
         "Google receives the submitted URL; API quotas or availability may apply."
     )
     st.markdown(
-        "**Default: our controlled NEXUS Commerce Lab storefront.** "
+        "**Default: our controlled NEXUSENA Commerce Lab storefront.** "
         "Tricentis and nopCommerce are independent third-party benchmarks. "
         "PageSpeed reports measure the selected public page only; none of "
         "these websites produces the historical TheLook warehouse orders."
@@ -635,7 +635,7 @@ with overview_tab:
     st.dataframe(registry_frame, width="stretch", hide_index=True)
     st.caption(
         "This catalog is refreshed from local validated files on each rerun. "
-        "Use `python -m scripts.nexus_workspace status` to audit from a terminal."
+        "Use `python -m scripts.nexusena_workspace status` to audit from a terminal."
     )
     st.subheader("Separate business systems")
 
@@ -644,7 +644,7 @@ with overview_tab:
         "and dbt marts; not observed transactions on the new Lab.\n\n"
         "**Greenweez:** separate order-level finance, margin and paid-campaign "
         "dbt marts imported through an explicit read-only contract.\n\n"
-        "**NEXUS Commerce Lab:** owned, no-payment test storefront whose opted-in "
+        "**NEXUSENA Commerce Lab:** owned, no-payment test storefront whose opted-in "
         "GA4 `lab_*` events are NOT purchase revenue."
     )
     st.info(

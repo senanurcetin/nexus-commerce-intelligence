@@ -44,7 +44,7 @@ Load the three CSVs as **separate source tables**, each with an independent date
 3. **Site Experience (PSI):** latest Lighthouse score by URL/mobile/desktop and time-stamped lab diagnostics; label CrUX as unavailable until authorized field data exists.
 4. **Commerce / Greenweez:** remain on their existing data models and display an explicit source switcher and data provenance. Do not cross-filter unrelated properties as if they shared customer/order IDs.
 
-The NEXUS theme already stored at `powerbi/themes/nexus-commerce.json` can be applied to the actual desktop report once the editable `.pbix` or `.pbip` is available.
+The NEXUSENA theme already stored at `powerbi/themes/nexusena-commerce.json` can be applied to the actual desktop report once the editable `.pbix` or `.pbip` is available.
 
 ### BigQuery integration gate
 

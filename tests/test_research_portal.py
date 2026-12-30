@@ -48,7 +48,7 @@ class ResearchPortal(unittest.TestCase):
         self.assertEqual(len(parser.ids),len(set(parser.ids)))
         client=(ROOT/'showcase/research/research.mjs').read_text(encoding='utf-8')
         for identifier in re.findall(r"\$\('([^']+)'\)",client):self.assertIn(identifier,parser.ids)
-        root_links={'../index.html','../favicon.svg','../nexus-logo.png'}
+        root_links={'../index.html','../favicon.svg','../nexusena-logo.png'}
         for link in parser.links:
             if link.startswith(('http','#')) or link in root_links:continue
             self.assertIn(PurePosixPath(link).as_posix().removeprefix('./'),a,link)
@@ -56,7 +56,7 @@ class ResearchPortal(unittest.TestCase):
             for file in [study['report'],study['receipt'],*study['figures']]:self.assertIn(file,a)
 
     def test_method_comparison_rejects_misaligned_future_dates_or_unequal_method_counts(self):
-        files=read_archive((ROOT/'powerbi/NEXUS_Olist_Research.zip').read_bytes())
+        files=read_archive((ROOT/'powerbi/NEXUSENA_Olist_Research.zip').read_bytes())
         files['forecast_daily.csv']=files['forecast_daily.csv'].replace(b'evaluation,seasonal_naive,',b'evaluation,past_mae_selector,',1)
         with self.assertRaisesRegex(ValueError,'identical evaluation dates'):payload(files,'test')
 
@@ -68,13 +68,13 @@ class ResearchPortal(unittest.TestCase):
             self.assertEqual((out/'data.json').read_text(),'previous safe bundle')
 
     def test_editing_a_bundled_interactive_value_is_rejected(self):
-        files=read_archive((ROOT/'showcase/NEXUS_Commerce_Web_Demo.zip').read_bytes())
+        files=read_archive((ROOT/'showcase/NEXUSENA_Commerce_Web_Demo.zip').read_bytes())
         data=json.loads(files['research/data.json']);data['review']['groups']['late']['poor']+=1
         files['research/data.json']=json.dumps(data).encode()
-        with self.assertRaisesRegex(ValueError,'portal asset differs'):website_bundle(ROOT,files,(ROOT/'branding/nexus_official_transparent.png').read_bytes())
+        with self.assertRaisesRegex(ValueError,'portal asset differs'):website_bundle(ROOT,files,(ROOT/'branding/nexusena_official_transparent.png').read_bytes())
 
     def test_every_shipped_asset_is_served_over_local_http_with_a_javascript_module_mime(self):
-        files=read_archive((ROOT/'showcase/NEXUS_Commerce_Web_Demo.zip').read_bytes())
+        files=read_archive((ROOT/'showcase/NEXUSENA_Commerce_Web_Demo.zip').read_bytes())
         class QuietHandler(PortfolioHandler):
             def log_message(self,*args):pass
         with tempfile.TemporaryDirectory() as directory:

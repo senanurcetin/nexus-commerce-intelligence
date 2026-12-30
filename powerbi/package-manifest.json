@@ -1,15 +1,15 @@
 {
   "powerbi": {
-    "file": "NEXUS_Commerce_Demo.zip",
-    "sha256": "ff57f928035ce076aa8a57cd0ce48a76d05cfdd6bf1577a68a7ffbf55dddfcd6",
-    "bytes": 69742,
+    "file": "NEXUSENA_Commerce_Demo.zip",
+    "sha256": "3658b4f192a045bb8cc37b689e464024315c2543cd93f78dfd941d01b908ada3",
+    "bytes": 65633,
     "entries": 59,
     "provenance": "synthetic_dbt_seeds_only"
   },
   "website": {
-    "file": "NEXUS_Commerce_Web_Demo.zip",
-    "sha256": "59234be030bbb2ca11f303f923636783c6f3f28bc4dd63356fee8fd1aeec0033",
-    "bytes": 2723015,
+    "file": "NEXUSENA_Commerce_Web_Demo.zip",
+    "sha256": "96c05e7c0cc8634e15f62fd6f19884e9f9aa4ecc013af900cbca0fc37634bb52",
+    "bytes": 3417833,
     "entries": 70,
     "provenance": "synthetic_commerce_and_separate_historical_public_olist"
   },

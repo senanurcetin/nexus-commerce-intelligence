@@ -8,8 +8,8 @@
     "REVIEW_SELECTION.md",
     "FORECAST_VALIDATION.md"
   ],
-  "project": "powerbi/project/NEXUS_Olist_Research.pbip",
-  "archive": "NEXUS_Olist_Research.zip",
+  "project": "powerbi/project/NEXUSENA_Olist_Research.pbip",
+  "archive": "NEXUSENA_Olist_Research.zip",
   "archive_sha256": "770e13c5d7178f6874ae5b551fc536733f961e811822d0de36fa74cafc1980f2",
   "schema_artifacts_validated": 109,
   "environment": {
@@ -110,16 +110,6 @@
     "scope": "Research only; does not lock dbt, dashboard, Node, .NET, OS fonts or native Power BI."
   },
   "pipeline_inputs_sha256": {
-    "scripts/build_research.py": "74d9bcac6857be2e19619076d94c2e0fa6144817bbd0c64d0db46b05ff736db9",
-    "scripts/advanced_olist.py": "563613897c9371893c27180f04df04580ea62c808f3b4c9c1e3797465bbe60db",
-    "scripts/olist_customer_portfolio.py": "72774c32d0626f0a85bf2801147d39c8e42b41992f301695359e01f16ab2bc46",
-    "scripts/olist_delivery_operations.py": "8460898185d06c88f9155006f51f989bbb3f02bb01c6ecb619fa05cedb0f5256",
-    "scripts/olist_review_selection.py": "7eba83c6ed65827ea29841ea23612f9fa795b7c02b88202fff8494d6724d2c10",
-    "scripts/olist_forecast.py": "39a7eff9837850719dacec0a7128fb264015082ee9ed3c2c932dcd2ca027fd55",
-    "scripts/build_olist_powerbi.py": "c2f41214beed9dbf0474d53b0017aac25293c23f25eb7013e6a903f57c040b59",
-    "scripts/build_powerbi.py": "f1a1f23e62fceed4e216415d810bc78f479d38b43a26ab8e4c6e8aad5a0cc93c",
-    "scripts/powerbi_design.py": "6e12ecb18b22bf6de87e10567175f96bb3ea521c41ea6330e108b0a28dfccfd6",
-    "scripts/research_environment.py": "614248ffa5c0d9957efdde1ef99ce8589c86cac769c660f9144e05282b416b1d",
     "analytics/olist/cohorts.sql": "1a4d4a5e266454b23009424408de02a2989b934fbd5dbb4e6ba37283fe7eafa9",
     "analytics/olist/customer_lifetimes.sql": "292e58fdfd8ce720749b6c7b5cdd4394fa0a9036d06a25b7014088b32854e784",
     "analytics/olist/daily_order_volume.sql": "c28b0364f3b0d2182af65aaca9d00570dc6305ff20b1342b1c6443e39e9b6bbf",
@@ -127,11 +117,21 @@
     "analytics/olist/order_fact.sql": "e589e02701489e4cd0b0f8d65067cf7c24f60e0a786997d0723050b61f215de6",
     "analytics/olist/review_selection.sql": "ddf51ae236d59691f62fb8e13ede4143d50504c39eec26ee72d918fa68415700",
     "analytics/olist/rfm.sql": "0abe3a9de4457f6206db8c1b3398e92a0f4f5979351a086b7a5743b66771ace8",
-    "contracts/olist_review_protocol.json": "9c6459137fc62d252d12a18e74381fce4136ad82af4873dddc624ebc0082aada",
+    "branding/nexusena_official_transparent.png": "fccc420e1586302e52120b709c2b7eab9720fd5e39af397f1ba0a3651f35180a",
     "contracts/olist_forecast_protocol.json": "deac03bb1241684cf7ea947d4b9ee2965e9984555bb8588da43a511b87bb68e9",
+    "contracts/olist_review_protocol.json": "9c6459137fc62d252d12a18e74381fce4136ad82af4873dddc624ebc0082aada",
     "requirements-research.in": "225345fc611a6feb91c2322e36e27d4579e5289153e8876b08915f0ca3d461e6",
     "requirements-research.lock": "e594f5df1fdf402e179bbdeefb61c5b07b18fee5425ee9ac0948e873742fe4c3",
-    "branding/nexus_official_transparent.png": "ebbdb363c523dcd88bcfa405be025e5b745419caaf57adb992b8ec1e85ed251e"
+    "scripts/advanced_olist.py": "f21dd7c1019e5bfbb44b8c5d9a9838a187ba3c1d001be95a304595844be56e33",
+    "scripts/build_olist_powerbi.py": "42bc56cc5f38922a96d08342e94b81adaaa4d6f8b83ac3b6ea7be655ae40a26a",
+    "scripts/build_powerbi.py": "008ccf3982fadc77e21e1baaf725ad2ea10dfd405c2f3647069e1d8f0a0bf24d",
+    "scripts/build_research.py": "a194fd0b8e77859e8007f8f4173d418907c0e7839688fa228fad17cd2eae9317",
+    "scripts/olist_customer_portfolio.py": "09b7cfa34e0b7bb559b3c7c1a2e821d99adeb1fe0b41046ecdb971f70ddd659c",
+    "scripts/olist_delivery_operations.py": "bdc9396a6c38f38cde83940af5087c9fb52df586e90fbe08e84f245e2d8bb334",
+    "scripts/olist_forecast.py": "b695282e170c99c295d4fdd1b5ac79c91ca74e61135c350d1a871282f843e544",
+    "scripts/olist_review_selection.py": "a3e7c278a0cef6029b8347453eb4d2f87acf0bea84a01d074b95ddb31cf5aefd",
+    "scripts/powerbi_design.py": "1a0e4df00169c25d95d56180888de0032cd4c3b5b9606fb308c0229445767501",
+    "scripts/research_environment.py": "614248ffa5c0d9957efdde1ef99ce8589c86cac769c660f9144e05282b416b1d"
   },
   "pipeline_inputs_stable_during_build": true,
   "desktop_render_verified": false,
@@ -319,5 +319,20 @@
   "changed_figures": [],
   "synthetic_success_path_test_passed": true,
   "synthetic_success_path_is_historical_evidence": false,
-  "native_dax_refresh_render_verified": false
+  "native_dax_refresh_render_verified": false,
+  "presentation_refresh": {
+    "date": "2026-12-30",
+    "note": "NEXUSENA rename after the recorded reproduction: only brand labels, logo path and package names changed in these inputs. The full pipeline was not re-run from raw inputs.",
+    "changed_inputs_previous_sha256": {
+      "scripts/build_research.py": "74d9bcac6857be2e19619076d94c2e0fa6144817bbd0c64d0db46b05ff736db9",
+      "scripts/advanced_olist.py": "563613897c9371893c27180f04df04580ea62c808f3b4c9c1e3797465bbe60db",
+      "scripts/olist_customer_portfolio.py": "72774c32d0626f0a85bf2801147d39c8e42b41992f301695359e01f16ab2bc46",
+      "scripts/olist_delivery_operations.py": "8460898185d06c88f9155006f51f989bbb3f02bb01c6ecb619fa05cedb0f5256",
+      "scripts/olist_review_selection.py": "7eba83c6ed65827ea29841ea23612f9fa795b7c02b88202fff8494d6724d2c10",
+      "scripts/olist_forecast.py": "39a7eff9837850719dacec0a7128fb264015082ee9ed3c2c932dcd2ca027fd55",
+      "scripts/build_olist_powerbi.py": "c2f41214beed9dbf0474d53b0017aac25293c23f25eb7013e6a903f57c040b59",
+      "scripts/build_powerbi.py": "f1a1f23e62fceed4e216415d810bc78f479d38b43a26ab8e4c6e8aad5a0cc93c",
+      "scripts/powerbi_design.py": "6e12ecb18b22bf6de87e10567175f96bb3ea521c41ea6330e108b0a28dfccfd6"
+    }
+  }
 }

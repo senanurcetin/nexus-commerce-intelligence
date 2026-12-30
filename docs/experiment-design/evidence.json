@@ -3,12 +3,12 @@
   "synthetic": true,
   "real_customers_enrolled": 0,
   "contract_sha256": "7ea940830235ed2aa7ba4539008001c84e6fd04adb4c3a74ccfe314880625557",
-  "implementation_sha256": "8eac4a02e4652786709df45dc9cf7f07b9b8eea9a6ef1887189058f44b7e23d9",
+  "implementation_sha256": "0a7a94d16846d32b68ef58b868e209e503975860d86b7f0343796aa2642e622e",
   "design_inputs_stable_during_generation": true,
   "environment": {
-    "python": "3.11.9",
+    "python": "3.11.18",
     "implementation": "CPython",
-    "platform": "Windows",
+    "platform": "Linux",
     "python_311": true,
     "lock_sha256": "e594f5df1fdf402e179bbdeefb61c5b07b18fee5425ee9ac0948e873742fe4c3",
     "requirements_input_sha256": "225345fc611a6feb91c2322e36e27d4579e5289153e8876b08915f0ca3d461e6",
@@ -110,10 +110,10 @@
   "artifacts_sha256": {
     "sample_size_grid.csv": "8233f8073b11a0e23a8e2ca3c3e763815fbcf70949022541b45e8a0877cb010d",
     "simulation.csv": "a0d13b3a520a6bdfc0f0cae60a8ed67e2e8b6d0840d610a27f9f49ac38748e1e",
-    "design_tradeoffs.png": "71b4d041462cfd3bb8a0b5e0bd8e090d44b399dc93f3f7af46cca2ab62291901",
-    "REPORT.md": "27cf7955132a5d132b5f42b70c8f950c73b535ef5bcffaa8ef9c35c9ba1fe1c1"
+    "design_tradeoffs.png": "6c4e7ed3a904a762fadb0443c9f4830c71285dd3e6209d381d110d93688992fa",
+    "REPORT.md": "20d1fd25f9cd004ef001caaa998b003158a1b53c4116064c770911a692865c5e"
   },
-  "official_logo_sha256": "ebbdb363c523dcd88bcfa405be025e5b745419caaf57adb992b8ec1e85ed251e",
+  "official_logo_sha256": "fccc420e1586302e52120b709c2b7eab9720fd5e39af397f1ba0a3651f35180a",
   "method_sources": {
     "normal_planning": "https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.samplesize_proportions_2indep_onetail.html",
     "fisher": "https://docs.scipy.org/doc/scipy-1.17.0/reference/generated/scipy.stats.fisher_exact.html",

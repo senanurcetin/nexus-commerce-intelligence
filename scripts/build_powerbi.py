@@ -1,4 +1,4 @@
-"""Generate NEXUS Power BI PBIP/PBIR/TMDL from source-validated local marts.
+"""Generate NEXUSENA Power BI PBIP/PBIR/TMDL from source-validated local marts.
 
 No .pbix is required, no invented transactions, no credentials, and no
 cross-merchant sales joins. Outputs under gitignored target/powerbi/ by default.
@@ -22,12 +22,12 @@ from scripts.greenweez_bridge import load_snapshot as load_greenweez
 from scripts.greenweez_sheets_observed import load_observed
 from scripts.greenweez_import_audit import load_import_audit, reporting_rows
 from scripts.lab_ga4_events import load_lab_snapshot
-from scripts.nexus_workspace import inspect_sources
+from scripts.nexusena_workspace import inspect_sources
 
 ROOT = Path(__file__).resolve().parents[1]
-MODEL_NAME = "NEXUS_Commerce"
-BRAND_LOGO_NAME = "NEXUS_Official_Transparent_Logo_20261017.png"
-BRAND_THEME_NAME = "NEXUS_Commerce_20261017.json"
+MODEL_NAME = "NEXUSENA_Commerce"
+BRAND_LOGO_NAME = "NEXUSENA_Official_Transparent_Logo_20261017.png"
+BRAND_THEME_NAME = "NEXUSENA_Commerce_20261017.json"
 SCHEMA_ROOT = "https://developer.microsoft.com/json-schemas/fabric/"
 TABLES = {
     "ECommerceOrders": [
@@ -320,7 +320,7 @@ def visual_json(visual_id: str, typ: str, table: str, columns: list[str],
 def official_logo_visual() -> dict:
     """Power BI image visual sourced from the owner's original PNG in RegisteredResources."""
     item = {
-        "name": {"expr": {"Literal": {"Value": "'NEXUS Official Transparent Logo'"}}},
+        "name": {"expr": {"Literal": {"Value": "'NEXUSENA Official Transparent Logo'"}}},
         "url": {"expr": {"ResourcePackageItem": {
             "PackageName": "RegisteredResources",
             "PackageType": 1,
@@ -330,7 +330,7 @@ def official_logo_visual() -> dict:
     }
     return {
         "$schema": SCHEMA_ROOT + "item/report/definition/visualContainer/2.7.0/schema.json",
-        "name": "nexus_brand_logo",
+        "name": "nexusena_brand_logo",
         "position": {"x": 24, "y": 14, "z": 9000, "width": 242, "height": 79, "tabOrder": 90},
         "visual": {
             "visualType": "image",
@@ -397,15 +397,15 @@ def build_project(base: Path, data_dir: Path, *, portable_rows: dict[str, list[d
         "$schema": SCHEMA_ROOT + "item/report/definition/versionMetadata/1.0.0/schema.json",
         "version": "2.0.0",
     })
-    # Bundle original NEXUS assets and apply the custom theme directly.
+    # Bundle original NEXUSENA assets and apply the custom theme directly.
     # This ensures the brand is visible after Desktop opens the generated PBIP,
     # instead of requiring an additional manual theme import.
     resource_dir = report / "StaticResources" / "RegisteredResources"
     resource_dir.mkdir(parents=True, exist_ok=True)
-    logo_file = ROOT / "branding" / "nexus_official_transparent.png"
-    theme_file = ROOT / "powerbi" / "themes" / "nexus-commerce.json"
+    logo_file = ROOT / "branding" / "nexusena_official_transparent.png"
+    theme_file = ROOT / "powerbi" / "themes" / "nexusena-commerce.json"
     if not logo_file.is_file() or not theme_file.is_file():
-        raise FileNotFoundError("Official NEXUS logo or report theme is missing")
+        raise FileNotFoundError("Official NEXUSENA logo or report theme is missing")
     shutil.copyfile(logo_file, resource_dir / BRAND_LOGO_NAME)
     theme = json.loads(theme_file.read_text(encoding="utf-8"))
     # Power BI's registered theme name must equal the asset filename.
@@ -452,7 +452,7 @@ def build_project(base: Path, data_dir: Path, *, portable_rows: dict[str, list[d
                 }}],
             },
         })
-        _write_json(page_dir / "visuals/nexus_brand_logo/visual.json", official_logo_visual())
+        _write_json(page_dir / "visuals/nexusena_brand_logo/visual.json", official_logo_visual())
         index = 0
         for n, (table, measure) in enumerate(page["cards"]):
             vid = f"{index + 1:020x}"

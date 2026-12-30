@@ -1,4 +1,4 @@
-"""Source-isolated read-only data loader and KPI contracts for NEXUS Google dashboard.
+"""Source-isolated read-only data loader and KPI contracts for NEXUSENA Google dashboard.
 
 Consumes only CSVs produced by scripts/google_measurement_marts.py.
 No fixture fallback; it never joins disparate Google properties or commerce marts.

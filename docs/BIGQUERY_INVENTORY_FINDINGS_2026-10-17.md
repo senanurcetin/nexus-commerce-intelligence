@@ -35,7 +35,7 @@ and inventory files. This is a scoped pin, not an automatic global mapping.
    exact required source tables become available.
 3. Preview the Sheets table column contracts, BigQuery jobs authorization
    and estimated scan bytes. Then, if acceptable, execute a bounded local
-   import and produce the independent Greenweez mart and NEXUS snapshots.
+   import and produce the independent Greenweez mart and NEXUSENA snapshots.
 4. Independently audit currency, refunds, revenue semantics, cost and source
    provenance before releasing actual finance KPIs or any combined executive
    reporting. Separate businesses do not share a summed revenue KPI.

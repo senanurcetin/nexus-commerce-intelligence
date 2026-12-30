@@ -11,7 +11,7 @@ import duckdb
 from scripts.greenweez_import_audit import (
     load_import_audit, reporting_rows, validate_audit, FIELDS,
 )
-from scripts.nexus_workspace import inspect_sources
+from scripts.nexusena_workspace import inspect_sources
 from scripts.build_powerbi import build
 
 
@@ -111,7 +111,7 @@ class QualityEvidenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_audit(modified)
 
-    def test_local_audit_visible_in_nexus_status_and_powerbi_without_data_rows(self):
+    def test_local_audit_visible_in_nexusena_status_and_powerbi_without_data_rows(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             local = save_db(root, example_audit())
@@ -157,7 +157,7 @@ class QualityEvidenceTests(unittest.TestCase):
 class PhysicalReconciliationTests(unittest.TestCase):
     """Changing a local source after import must invalidate its original audit."""
 
-    def test_source_row_changes_invalidate_nexus_and_powerbi(self):
+    def test_source_row_changes_invalidate_nexusena_and_powerbi(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             db = save_db(root, example_audit())

@@ -1,4 +1,4 @@
-"""Evidence-based NEXUS Power BI acceptance preflight.
+"""Evidence-based NEXUSENA Power BI acceptance preflight.
 
 Checks static design/model artifacts and distinguishes those from an actual
 Power BI Desktop render/refresh. NEVER upgrades a missing .pbix/.pbip into a
@@ -28,7 +28,7 @@ EXPECTED_THEME = {
 
 
 def audit(root: Path, report_file: Path | None = None) -> dict:
-    theme_path = root / "powerbi" / "themes" / "nexus-commerce.json"
+    theme_path = root / "powerbi" / "themes" / "nexusena-commerce.json"
     dax_path = root / "docs" / "dax-measures.md"
     checks = {}
     try:

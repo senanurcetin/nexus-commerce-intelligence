@@ -66,7 +66,7 @@ def probe(client: Any, bigquery: Any) -> dict:
     # SELECT 1 has no source FROM. Dry run is checked for nonzero bytes.
     for location in sorted(locations):
         result = client.query(
-            "SELECT 1 AS nexus_auth_probe",
+            "SELECT 1 AS nexusena_auth_probe",
             location=location,
             job_config=bigquery.QueryJobConfig(
                 dry_run=True, use_query_cache=False, maximum_bytes_billed=0,

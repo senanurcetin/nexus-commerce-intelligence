@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
-<title id="title">NEXUS official X symbol</title>
+<title id="title">NEXUSENA official X symbol</title>
 <defs>
-  <linearGradient id="nexusGradient" x1="0%" y1="10%" x2="100%" y2="90%">
+  <linearGradient id="nexusenaGradient" x1="0%" y1="10%" x2="100%" y2="90%">
     <stop offset="0%" stop-color="#15CAF3"/>
     <stop offset="45%" stop-color="#529FFF"/>
     <stop offset="100%" stop-color="#AF80EE"/>
@@ -12,6 +12,6 @@
 </defs>
 <rect x="0" y="0" width="256" height="256" rx="52" fill="url(#background)"/>
 <rect x="1" y="1" width="254" height="254" rx="51" fill="none" stroke="#35547C" stroke-width="2"/>
-<path d="M47 52H87L128 108L168 52H208L149 128L209 204H169L128 148L87 204H47L107 128Z" fill="url(#nexusGradient)"/>
+<path d="M47 52H87L128 108L168 52H208L149 128L209 204H169L128 148L87 204H47L107 128Z" fill="url(#nexusenaGradient)"/>
 <path d="M119 128L128 119L137 128L128 137Z" fill="#0B1A33"/>
 </svg>

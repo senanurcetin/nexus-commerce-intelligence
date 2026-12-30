@@ -26,7 +26,7 @@ class ReleaseAudit(unittest.TestCase):
         self.assertFalse(r['live_refresh_required_for_historical_portfolio'])
 
     def test_commerce_visuals_fit_the_canvas_and_kpis_have_reading_space(self):
-        files = read_archive((ROOT/'powerbi/NEXUS_Commerce_Demo.zip').read_bytes())
+        files = read_archive((ROOT/'powerbi/NEXUSENA_Commerce_Demo.zip').read_bytes())
         pages = [name for name in files if name.endswith('/page.json')]
         self.assertEqual(len(pages), 4)
         for name in pages:
@@ -60,7 +60,7 @@ class ReleaseAudit(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);(root/'powerbi').mkdir()
             shutil.copyfile(ROOT/'powerbi/package-manifest.json',root/'powerbi/package-manifest.json')
-            (root/'powerbi/NEXUS_Commerce_Demo.zip').write_bytes(b'corrupted archive')
+            (root/'powerbi/NEXUSENA_Commerce_Demo.zip').write_bytes(b'corrupted archive')
             r=audit(root)
             self.assertFalse(r['artifact_delivery_ready']);self.assertEqual(len(r['checks']),3)
             self.assertIn('size/SHA-256',r['errors'][0])
@@ -79,13 +79,13 @@ class ReleaseAudit(unittest.TestCase):
         with self.assertRaises(ValueError):read_archive(data.getvalue())
 
     def test_research_csv_edit_is_rejected_even_with_an_intact_project(self):
-        files=read_archive((ROOT/'powerbi/NEXUS_Olist_Research.zip').read_bytes())
+        files=read_archive((ROOT/'powerbi/NEXUSENA_Olist_Research.zip').read_bytes())
         m=json.loads((ROOT/'powerbi/olist-package-manifest.json').read_text())
         files['review_summary.csv']+=b'\n'
         with self.assertRaisesRegex(ValueError,'aggregate hash mismatch'):research_bundle(ROOT,files,m)
 
     def test_stale_report_and_unsupported_desktop_claim_are_rejected(self):
-        files=read_archive((ROOT/'powerbi/NEXUS_Olist_Research.zip').read_bytes())
+        files=read_archive((ROOT/'powerbi/NEXUSENA_Olist_Research.zip').read_bytes())
         m=json.loads((ROOT/'powerbi/olist-package-manifest.json').read_text())
         m['desktop_render_verified']=True
         with self.assertRaisesRegex(ValueError,'unsupported native'):research_bundle(ROOT,files,m)
@@ -93,8 +93,8 @@ class ReleaseAudit(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'differs from current documentation'):research_bundle(ROOT,files,m)
 
     def test_website_rejects_real_data_or_stale_scripts_and_handles_cross_platform_newlines(self):
-        files=read_archive((ROOT/'showcase/NEXUS_Commerce_Web_Demo.zip').read_bytes())
-        logo=(ROOT/'branding/nexus_official_transparent.png').read_bytes()
+        files=read_archive((ROOT/'showcase/NEXUSENA_Commerce_Web_Demo.zip').read_bytes())
+        logo=(ROOT/'branding/nexusena_official_transparent.png').read_bytes()
         for file in ('index.html','app.mjs','metrics.mjs','styles.css'):files[file]=files[file].replace(b'\r\n',b'\n')
         self.assertTrue(website_bundle(ROOT,files,logo)['commerce_synthetic_only'])
         data=json.loads(files['data.json']);data['sources']['ecommerce']['origin']='live_private';files['data.json']=json.dumps(data).encode()

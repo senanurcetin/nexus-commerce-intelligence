@@ -112,7 +112,7 @@ async function init() {
     $('reset').addEventListener('click',setDates);
     $('download').addEventListener('click',()=>{
       const url=URL.createObjectURL(new Blob([csv(selected)],{type:'text/csv;charset=utf-8'}));
-      const a=node('a');a.href=url;a.download=`nexus-${source}-synthetic-${$('start').value}-${$('end').value}.csv`;a.click();
+      const a=node('a');a.href=url;a.download=`nexusena-${source}-synthetic-${$('start').value}-${$('end').value}.csv`;a.click();
       setTimeout(()=>URL.revokeObjectURL(url),1000);
     });
     setDates();

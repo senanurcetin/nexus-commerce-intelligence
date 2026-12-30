@@ -1,4 +1,4 @@
-"""NEXUS native PBIR presentation, scoped filters and semantic number formats.
+"""NEXUSENA native PBIR presentation, scoped filters and semantic number formats.
 
 Authors editable Power BI objects only. No screenshot, simulated BI image,
 browser, native engine or source-data transformation is used here.
@@ -110,7 +110,7 @@ def apply(project,model_name,pages,tables,config):
         pid=page['id'];folder=base/pid;cfg=config[pid]
         visuals={p.parent.name:json.loads(p.read_text(encoding='utf-8')) for p in (folder/'visuals').glob('*/visual.json')}
         for name in list(visuals):
-            if name.startswith('nexus_filter_') or name=='nexus_metric_note':
+            if name.startswith('nexusena_filter_') or name=='nexusena_metric_note':
                 path=(folder/'visuals'/name/'visual.json').resolve()
                 if folder.resolve() not in path.parents:raise ValueError('Generated visual cleanup escaped its page')
                 path.unlink();del visuals[name]
@@ -147,11 +147,11 @@ def apply(project,model_name,pages,tables,config):
         filters=[]
         for i,definition in enumerate(cfg['filters']):
             table,column,title,*default=definition
-            name='nexus_filter_'+str(i+1);spec=slicer(name,table,column,title,i,default[0] if default else None)
+            name='nexusena_filter_'+str(i+1);spec=slicer(name,table,column,title,i,default[0] if default else None)
             visuals[name]=spec;filters.append((name,table))
         note_x=24+len(filters)*316
-        visuals['nexus_filter_scope']=textbox('nexus_filter_scope',cfg['scope'],note_x,108,1256-note_x,80,15)
-        visuals['nexus_metric_note']=textbox('nexus_metric_note',cfg['note'],24,650,1232,54,80)
+        visuals['nexusena_filter_scope']=textbox('nexusena_filter_scope',cfg['scope'],note_x,108,1256-note_x,80,15)
+        visuals['nexusena_metric_note']=textbox('nexusena_metric_note',cfg['note'],24,650,1232,54,80)
         interactions=[]
         data_targets={v['name']:v for v in numerical}
         targets={**data_targets,**{name:visuals[name] for name,_ in filters}}
@@ -174,6 +174,6 @@ def apply(project,model_name,pages,tables,config):
                          'scope':cfg['scope'],'note':cfg['note']})
     receipt={'source':'native PBIR/PBIP objects','canvas':[1280,720],'pages':receipts,
         'native_render_verified':False,'dax_engine_executed':False,'runtime_filter_behavior_verified':False,
-        'no_cross_source_relationships_added':True,'official_nexus_logo_preserved':True}
+        'no_cross_source_relationships_added':True,'official_nexusena_logo_preserved':True}
     write(project.parent/'visual_design.json',receipt)
     return receipt

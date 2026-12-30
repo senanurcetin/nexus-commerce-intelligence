@@ -1,4 +1,4 @@
-# NEXUS Historical E-Commerce Marts — Source Isolation
+# NEXUSENA Historical E-Commerce Marts — Source Isolation
 
 E-Commerce is the unified product repository. In addition to in-repo Greenweez
 finance and the new owned Commerce Lab GA4 instrumentation, the same Streamlit
@@ -15,7 +15,7 @@ E-Commerce dbt marts:
 | analytics.fct_marketing_web_performance | Daily session count, sessions with purchase event, page_view event count | Session purchase indicator is not a verified order item or marketing attribution |
 
 Both marts come from historical E-Commerce/TheLook-style data, not from
-Greenweez, personal portfolio visits, or the owned NEXUS test website.
+Greenweez, personal portfolio visits, or the owned NEXUSENA test website.
 No user IDs, raw emails, addresses or raw order IDs leave DuckDB.
 
 ## Build & run from ONE repository
@@ -46,7 +46,7 @@ source measures require independent reconciliation first.
 
 The adapter writes a gitignored E-Commerce
 target/ecommerce_bridge/snapshot.json with SHA256 of the source DuckDB,
-aggregation date, row counts and strict fields. The same NEXUS dashboard
+aggregation date, row counts and strict fields. The same NEXUSENA dashboard
 reads this file via **E-Commerce · Historical**.
 
 ## Presentation and modeling boundaries

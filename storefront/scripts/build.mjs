@@ -15,12 +15,12 @@ for (const file of ["index.html", "styles.css", "app.mjs", "core.mjs", "tracking
 }
 // Brand remains faithful to the owner's original Google Drive PNG.
 // Keep a byte-identical copy inside storefront/ for Vercel rootDirectory isolation.
-await cp(resolve(root, "nexus-logo.png"),
-         resolve(dist, "nexus-logo.png"));
+await cp(resolve(root, "nexusena-logo.png"),
+         resolve(dist, "nexusena-logo.png"));
 await writeFile(
   resolve(dist, "config.js"),
   "/* Public measurement configuration (never store tokens or secrets here). */\n" +
   "window.NEXUS_LAB_CONFIG = Object.freeze({ ga4MeasurementId: " + JSON.stringify(supplied) + " });\n",
   "utf8",
 );
-console.log("Built NEXUS Commerce Lab: " + dist + "; GA4 " + (supplied ? "configured; consent required" : "not configured"));
+console.log("Built NEXUSENA Commerce Lab: " + dist + "; GA4 " + (supplied ? "configured; consent required" : "not configured"));

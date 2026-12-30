@@ -1,4 +1,4 @@
-# NEXUS Commerce — analytical findings
+# NEXUSENA Commerce — analytical findings
 
 **Scope:** reproducible synthetic dbt fixtures; demonstration of method, not actual business performance.
 **Order window:** 2022-11-01 to 2022-11-15.

@@ -33,8 +33,8 @@ def package(root: Path = ROOT) -> dict:
     root=root.resolve()
     create(root)
     from scripts.build_research_portal import WEBSITE_PROVENANCE
-    result={"powerbi":archive(root/"target/powerbi-public/project",root/"powerbi/NEXUS_Commerce_Demo.zip"),
-            "website":archive(root/"target/showcase",root/"showcase/NEXUS_Commerce_Web_Demo.zip",WEBSITE_PROVENANCE),
+    result={"powerbi":archive(root/"target/powerbi-public/project",root/"powerbi/NEXUSENA_Commerce_Demo.zip"),
+            "website":archive(root/"target/showcase",root/"showcase/NEXUSENA_Commerce_Web_Demo.zip",WEBSITE_PROVENANCE),
             "desktop_render_verified":False,"browser_interaction_verified":False}
     (root/"powerbi/package-manifest.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
     return result

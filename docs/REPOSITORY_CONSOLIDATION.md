@@ -1,10 +1,10 @@
-# NEXUS Commerce Intelligence — repository consolidation
+# NEXUSENA Commerce Intelligence — repository consolidation
 
 ## Canonical name and current state
 
 | Item | Value |
 | --- | --- |
-| Product | **NEXUS Commerce Intelligence** |
+| Product | **NEXUSENA Commerce Intelligence** |
 | Target GitHub repository | **senanurcetin/nexus-commerce-intelligence** |
 | Current live GitHub repository | **senanurcetin/nexus-commerce-intelligence** (rename independently confirmed via GitHub API) |
 | Standalone repository scheduled for deletion | **senanurcetin/greenweez-finance-campaign-analytics** |

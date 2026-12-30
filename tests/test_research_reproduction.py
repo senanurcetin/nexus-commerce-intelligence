@@ -60,7 +60,7 @@ def write_fixture(raw):
 
 class ResearchReproduction(unittest.TestCase):
     def test_clean_five_study_success_path_reconciles_raw_to_native_package(self):
-        with tempfile.TemporaryDirectory(prefix='nexus-synthetic-research-') as td:
+        with tempfile.TemporaryDirectory(prefix='nexusena-synthetic-research-') as td:
             root=Path(td);raw=root/'raw';out=root/'out';counts=write_fixture(raw)
             before={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in raw.iterdir()}
             result=build(raw,out)

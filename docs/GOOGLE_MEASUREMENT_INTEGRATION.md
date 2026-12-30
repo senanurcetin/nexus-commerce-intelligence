@@ -56,7 +56,7 @@ Every external view must contain source_system, property/site ID, measurement in
 
 GTM must be installed only in source code of an authorized e-commerce storefront after consent/measurement review. Implement and QA recommended GA4 e-commerce events: view_item_list, select_item, view_item, add_to_cart, remove_from_cart, begin_checkout, add_shipping_info, add_payment_info, purchase, refund.
 
-Validate transaction_id uniqueness and deduplication, currency/value consistency, items IDs and quantities, and test through GTM Preview plus GA4 DebugView. Do not add tagging to existing notebook reports or fire fake purchase events from the NEXUS portfolio.
+Validate transaction_id uniqueness and deduplication, currency/value consistency, items IDs and quantities, and test through GTM Preview plus GA4 DebugView. Do not add tagging to existing notebook reports or fire fake purchase events from the NEXUSENA portfolio.
 
 ## Release acceptance
 

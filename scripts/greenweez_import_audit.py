@@ -1,4 +1,4 @@
-"""Read-only, privacy-safe Greenweez source import audit for NEXUS and Power BI.
+"""Read-only, privacy-safe Greenweez source import audit for NEXUSENA and Power BI.
 
 The audit is generated INSIDE the local Greenweez DuckDB at import time.
 No BigQuery calls and no transaction/customer/order identifiers are exported.

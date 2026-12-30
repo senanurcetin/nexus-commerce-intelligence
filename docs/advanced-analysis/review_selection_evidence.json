@@ -55,7 +55,7 @@
     "interpretation": "descriptive association and hypothetical full-rating sensitivity; no causal effect, no proof of missing-at-random, no current-business claim"
   },
   "protocol_sha256": "9c6459137fc62d252d12a18e74381fce4136ad82af4873dddc624ebc0082aada",
-  "implementation_sha256": "7eba83c6ed65827ea29841ea23612f9fa795b7c02b88202fff8494d6724d2c10",
+  "implementation_sha256": "a3e7c278a0cef6029b8347453eb4d2f87acf0bea84a01d074b95ddb31cf5aefd",
   "query_sha256": "ddf51ae236d59691f62fb8e13ede4143d50504c39eec26ee72d918fa68415700",
   "order_fact_sql_sha256": "e589e02701489e4cd0b0f8d65067cf7c24f60e0a786997d0723050b61f215de6",
   "bootstrap": {
@@ -127,5 +127,10 @@
   ],
   "causal_effect_identified": false,
   "missing_at_random_verified": false,
-  "prospectively_preregistered": false
+  "prospectively_preregistered": false,
+  "presentation_refresh": {
+    "date": "2026-12-30",
+    "analysis_implementation_sha256": "7eba83c6ed65827ea29841ea23612f9fa795b7c02b88202fff8494d6724d2c10",
+    "note": "NEXUSENA rename: only brand labels and the logo path changed in this script. Figures were redrawn from the committed aggregate CSVs; the aggregates were not recomputed from the raw Olist inputs."
+  }
 }

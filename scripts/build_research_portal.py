@@ -94,9 +94,9 @@ def assets(root:Path=ROOT):
     # Import lazily: release_audit also validates this generated surface.
     from scripts.release_audit import load_pinned,research_bundle,native_project
     root=root.resolve();manifest=json.loads((root/'powerbi/olist-package-manifest.json').read_text())
-    files,info=load_pinned(root,'powerbi/NEXUS_Olist_Research.zip',manifest)
+    files,info=load_pinned(root,'powerbi/NEXUSENA_Olist_Research.zip',manifest)
     research_bundle(root,files,manifest)
-    native_project(files,'NEXUS_Olist_Research',9,16,(root/'branding/nexus_official_transparent.png').read_bytes())
+    native_project(files,'NEXUSENA_Olist_Research',9,16,(root/'branding/nexusena_official_transparent.png').read_bytes())
     result={name:(root/'showcase/research'/name).read_bytes().replace(b'\r\n',b'\n') for name in UI_FILES}
     result['data.json']=encoded(payload(files,info['sha256']))
     names=set(REPORTS)|set(RECEIPTS)|{f for group in FIGURES for f in group}|{
@@ -104,7 +104,7 @@ def assets(root:Path=ROOT):
     for receipt in RECEIPTS:
         e=json.loads(files[receipt]);names.update(e.get('aggregate_sha256',e.get('export_sha256',{})))
     for name in sorted(names):result['evidence/'+name]=files[name]
-    result['NEXUS_Olist_Research.zip']=(root/'powerbi/NEXUS_Olist_Research.zip').read_bytes()
+    result['NEXUSENA_Olist_Research.zip']=(root/'powerbi/NEXUSENA_Olist_Research.zip').read_bytes()
     hashes={name:hashlib.sha256(data).hexdigest() for name,data in result.items()}
     result['portal-manifest.json']=encoded({'provenance':'historical_public_olist','license':'CC-BY-NC-SA-4.0',
         'source_archive_sha256':info['sha256'],'files_sha256':hashes,'browser_render_verified':False})

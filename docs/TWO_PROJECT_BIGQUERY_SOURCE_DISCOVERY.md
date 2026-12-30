@@ -101,7 +101,7 @@ dbt build --profiles-dir .github/dbt-profiles --target gsheet_real --vars "{sour
 ```
 
 Only after reviewing this real-but-uncertified mart should it be sent through
-the NEXUS source-qualified bridge, with provenance `external_unverified`.
+the NEXUSENA source-qualified bridge, with provenance `external_unverified`.
 Do **not** promote source order turnover, refund figures or ad spend to certified
 financial KPIs until units, currency and business semantics reconcile.
 

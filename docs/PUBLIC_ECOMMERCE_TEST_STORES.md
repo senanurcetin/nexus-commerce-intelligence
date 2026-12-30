@@ -13,7 +13,7 @@ The E-Commerce dbt pipeline models the historical tables **events, order_items, 
 | Tricentis Demo Web Shop | https://demowebshop.tricentis.com/ | Product catalog, cart, website responsiveness and mobile/desktop Lighthouse diagnostics | Unrelated independent test website |
 | nopCommerce Demo Store | https://demo.nopcommerce.com/ | Second storefront benchmark and visual comparison | Unrelated independent test website; demo may reset hourly |
 
-Both are optional presets in the NEXUS Streamlit PageSpeed form. The selector only **prefills** a URL. Network requests occur only after the user explicitly clicks **Run real PageSpeed audit**. Scores, if returned by Google, are genuine **Lighthouse laboratory audits of the third-party site's public pages**, not our own site's Core Web Vitals or sales funnel. An API quota/permission failure must be shown, not filled with synthetic values.
+Both are optional presets in the NEXUSENA Streamlit PageSpeed form. The selector only **prefills** a URL. Network requests occur only after the user explicitly clicks **Run real PageSpeed audit**. Scores, if returned by Google, are genuine **Lighthouse laboratory audits of the third-party site's public pages**, not our own site's Core Web Vitals or sales funnel. An API quota/permission failure must be shown, not filled with synthetic values.
 
 ### Google option for real-world analytics learning
 

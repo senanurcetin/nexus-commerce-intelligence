@@ -1,6 +1,6 @@
-"""Independent historical E-Commerce dbt mart views for unified NEXUS dashboard.
+"""Independent historical E-Commerce dbt mart views for unified NEXUSENA dashboard.
 
-Historical order/session marts never join with NEXUS Commerce Lab's GA4 test
+Historical order/session marts never join with NEXUSENA Commerce Lab's GA4 test
 events or the Greenweez finance business source.
 """
 from __future__ import annotations
@@ -12,7 +12,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from dashboard.nexus_theme import style_chart, COLORS
+from dashboard.nexusena_theme import style_chart, COLORS
 
 from scripts.ecommerce_marts_bridge import load_snapshot
 
@@ -22,7 +22,7 @@ def historical_ecommerce_tab(path: Path) -> None:
     st.caption(
         "Source: this repository's own fct_order_marketing and "
         "fct_marketing_web_performance dbt marts. These historical "
-        "records are NOT produced by NEXUS Commerce Lab or Greenweez."
+        "records are NOT produced by NEXUSENA Commerce Lab or Greenweez."
     )
     try:
         snap = load_snapshot(path)
@@ -32,7 +32,7 @@ def historical_ecommerce_tab(path: Path) -> None:
     if snap is None:
         st.info(
             "No validated E-Commerce historical DuckDB mart export yet. "
-            "Build the root dbt models first; the NEXUS dashboard will not "
+            "Build the root dbt models first; the NEXUSENA dashboard will not "
             "invent purchases or sessions."
         )
         st.code(

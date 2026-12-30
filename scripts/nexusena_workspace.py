@@ -1,10 +1,10 @@
-"""NEXUS Commerce Intelligence | unified source audit and safe local import.
+"""NEXUSENA Commerce Intelligence | unified source audit and safe local import.
 
 Use from the E-Commerce repository root:
 
-  python -m scripts.nexus_workspace status
-  python -m scripts.nexus_workspace import --ecommerce-db PATH --ecommerce-origin synthetic_ci
-  python -m scripts.nexus_workspace import --greenweez-db PATH --greenweez-origin synthetic_demo
+  python -m scripts.nexusena_workspace status
+  python -m scripts.nexusena_workspace import --ecommerce-db PATH --ecommerce-origin synthetic_ci
+  python -m scripts.nexusena_workspace import --greenweez-db PATH --greenweez-origin synthetic_demo
 
 The combined import accepts two existing DuckDBs and stages both snapshots
 before publication, so a validation error cannot overwrite either previous
@@ -40,7 +40,7 @@ SOURCE_LABELS = {
     "greenweez": "Greenweez finance + paid campaigns",
     "greenweez_sheets": "Greenweez owned source worksheets",
     "greenweez_import_audit": "Greenweez authorized Sheets import quality",
-    "commerce_lab_ga4": "NEXUS Commerce Lab opted-in test events",
+    "commerce_lab_ga4": "NEXUSENA Commerce Lab opted-in test events",
     "ga4": "Google Analytics acquisition mart",
     "gsc": "Google Search Console search mart",
     "pagespeed": "PageSpeed Insights lab audits",
@@ -213,7 +213,7 @@ def _do_import(root: Path, ecommerce_db: Path | None, ecommerce_origin: str | No
     root_target = root / "target"
     root_target.mkdir(parents=True, exist_ok=True)
     publishes = []
-    with tempfile.TemporaryDirectory(prefix=".nexus-source-staging-", dir=root_target) as folder:
+    with tempfile.TemporaryDirectory(prefix=".nexusena-source-staging-", dir=root_target) as folder:
         tmp = Path(folder)
         if ecommerce_db is not None:
             candidate = tmp / "ecommerce.json"

@@ -1,6 +1,6 @@
-# Unified NEXUS source audit & import
+# Unified NEXUSENA source audit & import
 
-The single NEXUS Commerce Intelligence product repository contains **both** E-Commerce
+The single NEXUSENA Commerce Intelligence product repository contains **both** E-Commerce
 and Greenweez independent dbt projects and the combined Streamlit presentation.
 This milestone adds an operational source registry and safer source ingestion.
 The following tools use **only local files**: no API calls, credentials or
@@ -11,13 +11,13 @@ production data are required to inspect import readiness.
 Run from the E-Commerce root:
 
 ~~~cmd
-python -m scripts.nexus_workspace status
+python -m scripts.nexusena_workspace status
 ~~~
 
 Machine-readable for CI/operator evidence:
 
 ~~~cmd
-python -m scripts.nexus_workspace status --json
+python -m scripts.nexusena_workspace status --json
 ~~~
 
 The output reports eight independent data groups: historical E-Commerce, Greenweez
@@ -47,14 +47,14 @@ gitignored aggregate snapshots. No raw order IDs, users or emails are written.
 Example for a **synthetic development-only QA** after building both projects:
 
 ~~~cmd
-python -m scripts.nexus_workspace import --ecommerce-db target\ci.duckdb --ecommerce-origin synthetic_ci --greenweez-db integrations\greenweez\target\ci.duckdb --greenweez-origin synthetic_demo
+python -m scripts.nexusena_workspace import --ecommerce-db target\ci.duckdb --ecommerce-origin synthetic_ci --greenweez-db integrations\greenweez\target\ci.duckdb --greenweez-origin synthetic_demo
 ~~~
 
 Example for **existing externally supplied DuckDB marts**, still marked
 unverified until independent BigQuery/original finance reconciliation:
 
 ~~~cmd
-python -m scripts.nexus_workspace import --ecommerce-db target\ecommerce_external.duckdb --ecommerce-origin external_unverified --greenweez-db integrations\greenweez\target\gsheet_real.duckdb --greenweez-origin external_unverified
+python -m scripts.nexusena_workspace import --ecommerce-db target\ecommerce_external.duckdb --ecommerce-origin external_unverified --greenweez-db integrations\greenweez\target\gsheet_real.duckdb --greenweez-origin external_unverified
 ~~~
 
 Neither example builds missing databases, creates GA4 API credentials nor
@@ -101,7 +101,7 @@ Existing tabs remain: **E-Commerce · Historical**, **Greenweez · Finance**,
 
 ## CI coverage
 
-\`tests/test_nexus_workspace.py\` checks that an empty workspace reports
+\`tests/test_nexusena_workspace.py\` checks that an empty workspace reports
 seven missing source groups, corrupt/synthetic-Google manifests are rejected,
 invalid Lighthouse JSON is not misclassified, all import paths require an
 explicit source identity, and failed second-source validation leaves existing
@@ -110,27 +110,27 @@ first-source snapshots untouched.
 Run:
 
 ~~~cmd
-python -m unittest discover -s tests -p test_nexus_workspace.py -v
+python -m unittest discover -s tests -p test_nexusena_workspace.py -v
 ~~~
 
 
 ## Local Greenweez BigQuery import audit visibility
 
-The ninth independent NEXUS source group is `greenweez_import_audit`.
+The ninth independent NEXUSENA source group is `greenweez_import_audit`.
 It reads `integrations/greenweez/target/gsheet_real.duckdb` in **read-only**
 mode and validates the single `import_audit.source_quality` record. No
 order IDs, customer details or monetary totals leave the database.
 Missing import → `missing`; invalid/tampered record → `invalid`.
 Only a valid, pinned `workintech-working.fvt_gsheet` import audit is reported
 as `external_unverified`: four source table row counts and date ranges are
-**not** an independent finance audit. The status table in NEXUS and the Power
+**not** an independent finance audit. The status table in NEXUSENA and the Power
 BI Source Assurance page expose this additional group.
 
 
 ## Reconcile the import audit against actual local source tables
 
 The ninth source is no longer considered `external_unverified` from a
-plausible JSON audit alone. NEXUS and the Power BI generator now open
+plausible JSON audit alone. NEXUSENA and the Power BI generator now open
 the exact pinned local `gsheet_real.duckdb` read-only and independently
 recompute aggregates from the four `analytics.gwz_finance_*` tables.
 
@@ -140,7 +140,7 @@ campaign days and missing shipping/refund links must match the embedded
 `import_audit.source_quality` record. Any discrepancy marks the source
 `invalid` and prevents publication of that audit's Power BI rows.
 Only aggregate numbers are compared; raw IDs and money totals are never
-emitted to logs, NEXUS, or Power BI. This is **local structural
+emitted to logs, NEXUSENA, or Power BI. This is **local structural
 consistency**, not independent warehouse provenance or financial
 certification. A deliberate edit that preserves all observed aggregates
 cannot be ruled out without a trusted cryptographic provenance source.

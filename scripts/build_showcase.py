@@ -1,7 +1,7 @@
 """Build a public, offline portfolio from explicitly synthetic dbt aggregates only.
 
 External snapshots are deliberately rejected. No cloud queries or credentials.
-Run after the two dbt builds and scripts.nexus_workspace import.
+Run after the two dbt builds and scripts.nexusena_workspace import.
 """
 from __future__ import annotations
 
@@ -49,7 +49,7 @@ def build(root: Path = ROOT, out: Path | None = None) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     for name in ("index.html", "styles.css", "app.mjs", "metrics.mjs"):
         shutil.copyfile(ROOT / "showcase" / name, out / name)
-    shutil.copyfile(ROOT / "branding/nexus_official_transparent.png", out / "nexus-logo.png")
+    shutil.copyfile(ROOT / "branding/nexusena_official_transparent.png", out / "nexusena-logo.png")
     shutil.copyfile(ROOT / "storefront/favicon.svg", out / "favicon.svg")
     (out/'serve.py').write_bytes((ROOT/'scripts/serve_portfolio.py').read_bytes().replace(b'\r\n',b'\n'))
     research_dir=out/'research'

@@ -54,7 +54,7 @@ async function start(){
   for(const id of ['method','window','bands'])$(id).addEventListener('change',renderForecast);
   for(const id of ['q-late','q-on-time'])$(id).addEventListener('input',renderReview);
   $('observed-assumption').addEventListener('click',()=>{for(const [id,g] of [['q-late',data.review.groups.late],['q-on-time',data.review.groups.on_time]]){const input=$(id);input.step='any';input.value=String(100*g.poor/g.observed);}renderReview();});
-  $('download-forecast').addEventListener('click',()=>{const blob=new Blob([csv(displayed)],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=node('a');link.href=url;link.download='nexus-displayed-forecast.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),0);});
+  $('download-forecast').addEventListener('click',()=>{const blob=new Blob([csv(displayed)],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=node('a');link.href=url;link.download='nexusena-displayed-forecast.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),0);});
   renderForecast();renderReview();benchmark();
   const requested=location.hash.slice(1);selectStudy(data.studies.some(s=>s.id===requested)?requested:'forecast');
   $('status').textContent=data.source_orders.toLocaleString('en-US')+' public-source orders · Five separate study populations · Aggregate evidence only';

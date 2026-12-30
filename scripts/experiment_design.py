@@ -106,7 +106,7 @@ def build(out=ROOT/'docs/experiment-design'):
     out.mkdir(parents=True,exist_ok=True);receipt=out/'evidence.json';receipt.unlink(missing_ok=True)
     contract_bytes=CONTRACT.read_bytes().replace(b'\r\n',b'\n')
     implementation=hashlib.sha256(Path(__file__).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
-    logo_sha=hashlib.sha256((ROOT/'branding/nexus_official_transparent.png').read_bytes()).hexdigest()
+    logo_sha=hashlib.sha256((ROOT/'branding/nexusena_official_transparent.png').read_bytes()).hexdigest()
     plan=json.loads(contract_bytes)
     if (plan['version']!=1 or plan['status']!='proposed_synthetic_design_not_preregistered'
         or plan['source_kind']!='synthetic_experiment_design' or plan['adoption_allowed'] is not False
@@ -131,7 +131,7 @@ def build(out=ROOT/'docs/experiment-design'):
     report(grid,simulation,plan,out)
     if (CONTRACT.read_bytes().replace(b'\r\n',b'\n')!=contract_bytes
         or hashlib.sha256(Path(__file__).read_bytes().replace(b'\r\n',b'\n')).hexdigest()!=implementation
-        or hashlib.sha256((ROOT/'branding/nexus_official_transparent.png').read_bytes()).hexdigest()!=logo_sha):
+        or hashlib.sha256((ROOT/'branding/nexusena_official_transparent.png').read_bytes()).hexdigest()!=logo_sha):
         raise ValueError('Design inputs changed during generation; success receipt withheld')
     files=('sample_size_grid.csv','simulation.csv','design_tradeoffs.png','REPORT.md')
     from scripts.research_environment import inspect
@@ -175,9 +175,9 @@ def figure(grid,simulation,plan,out):
     axes[1].axhline(plan['alpha_two_sided']*100,color='#A99BFF',linestyle=':',label=f"Nominal alpha: {plan['alpha_two_sided']:.0%}")
     axes[1].axhline(plan['planning_power']*100,color='#81B8FF',linestyle='--',label=f"Approximate planning target: {plan['planning_power']:.0%}")
     axes[1].legend(facecolor='#080F20',labelcolor='#EDF5FF',loc='center right',fontsize=8)
-    fig.text(.06,.95,'NEXUS  /  EXPERIMENT DESIGN LAB',color='#47DFF2',fontsize=12)
+    fig.text(.06,.95,'NEXUSENA  /  EXPERIMENT DESIGN LAB',color='#47DFF2',fontsize=12)
     fig.text(.06,.895,'Synthetic assumptions • fixed total enrollment • one first order per randomized customer',fontsize=10)
-    logo=fig.add_axes([.80,.90,.15,.075]);logo.imshow(plt.imread(ROOT/'branding/nexus_official_transparent.png'));logo.axis('off')
+    logo=fig.add_axes([.80,.90,.15,.075]);logo.imshow(plt.imread(ROOT/'branding/nexusena_official_transparent.png'));logo.axis('off')
     fig.text(.06,.04,f"{plan['simulation']['replicates']:,} synthetic trials/scenario | Error bars: Monte Carlo Wilson 95% intervals | No real trial, ROI or adoption claim",fontsize=9,color='#B9C5CE')
     fig.subplots_adjust(top=.78,bottom=.20,left=.09,right=.97,wspace=.28)
     fig.savefig(out/'design_tradeoffs.png',dpi=160,facecolor=fig.get_facecolor());plt.close(fig)
@@ -188,7 +188,7 @@ def report(grid,simulation,plan,out):
     s=plan['simulation'];baselines=', '.join(f'{p:.0%}' for p in plan['assumed_control_risks'])
     reductions=', '.join(f'{p*100:g}' for p in plan['assumed_absolute_reductions'])
     for row in simulation.itertuples():lines.append(f'| {row.scenario} | {row.control_risk_assumed:.0%} / {row.treatment_risk_assumed:.0%} | {row.rejections}/{row.replicates} | {row.rejection_probability:.2%} [{row.monte_carlo_ci_low:.2%}, {row.monte_carlo_ci_high:.2%}] | {row.srm_flags} |')
-    text=f'''# NEXUS Experiment Design Lab
+    text=f'''# NEXUSENA Experiment Design Lab
 
 **Proposed synthetic design; no real trial, prospective preregistration or causal effect has been established.** This is a separate teaching module, not a sixth Olist study. It reads no historical commerce records and does not replace the five public Olist studies or their native report. All rates and target effects below are illustrative assumptions, not measured current-business baselines.
 
@@ -208,7 +208,7 @@ For each scenario, {s['replicates']:,} independent synthetic trials use that fix
 | --- | --- | --- | --- | --- |
 {chr(10).join(lines)}
 
-![NEXUS synthetic sample-size and power sensitivity](design_tradeoffs.png)
+![NEXUSENA synthetic sample-size and power sensitivity](design_tradeoffs.png)
 
 [Planning grid](sample_size_grid.csv) · [Simulation counts](simulation.csv) · [Machine-readable provenance](evidence.json) · [Proposed contract](../../contracts/delivery_experiment_plan.json).
 
