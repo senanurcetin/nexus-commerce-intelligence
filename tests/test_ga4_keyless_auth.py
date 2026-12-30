@@ -8,13 +8,13 @@ from scripts.google_measurement import GA4_SCOPE, GSC_SCOPE, lab_access_token
 
 
 class KeylessAuthTests(unittest.TestCase):
-    @patch.dict(os.environ, {"NEXUS_GA4_KEYLESS_IMPERSONATION": ""})
+    @patch.dict(os.environ, {"NEXUSENA_GA4_KEYLESS_IMPERSONATION": ""})
     @patch("scripts.google_measurement.access_token", return_value="adc-ci-token")
     def test_default_preserves_existing_adc(self, existing):
         self.assertEqual(lab_access_token(GA4_SCOPE), "adc-ci-token")
         existing.assert_called_once_with(GA4_SCOPE)
 
-    @patch.dict(os.environ, {"NEXUS_GA4_KEYLESS_IMPERSONATION": "1"})
+    @patch.dict(os.environ, {"NEXUSENA_GA4_KEYLESS_IMPERSONATION": "1"})
     @patch("scripts.google_measurement.os.name", "posix")
     @patch("scripts.google_measurement.fetch_json",
            return_value={"accessToken": "impersonated-ci-token"})
@@ -31,7 +31,7 @@ class KeylessAuthTests(unittest.TestCase):
         self.assertEqual(kwargs["body"], {"scope": [GA4_SCOPE], "lifetime": "1800s"})
         self.assertEqual(kwargs["token"], "short-lived-user-token")
 
-    @patch.dict(os.environ, {"NEXUS_GA4_KEYLESS_IMPERSONATION": "1"})
+    @patch.dict(os.environ, {"NEXUSENA_GA4_KEYLESS_IMPERSONATION": "1"})
     @patch("scripts.google_measurement.os.name", "nt")
     @patch("scripts.google_measurement.fetch_json",
            return_value={"accessToken": "ci-only-windows-token"})
@@ -41,17 +41,17 @@ class KeylessAuthTests(unittest.TestCase):
         self.assertEqual(lab_access_token(GA4_SCOPE), "ci-only-windows-token")
         self.assertEqual(run.call_args.args[0][0], "gcloud.cmd")
 
-    @patch.dict(os.environ, {"NEXUS_GA4_KEYLESS_IMPERSONATION": "1"})
+    @patch.dict(os.environ, {"NEXUSENA_GA4_KEYLESS_IMPERSONATION": "1"})
     def test_gsc_scope_is_not_eligible(self):
         with self.assertRaises(ValueError):
             lab_access_token(GSC_SCOPE)
 
-    @patch.dict(os.environ, {"NEXUS_GA4_KEYLESS_IMPERSONATION": "invalid"})
+    @patch.dict(os.environ, {"NEXUSENA_GA4_KEYLESS_IMPERSONATION": "invalid"})
     def test_invalid_opt_in_is_rejected(self):
         with self.assertRaises(ValueError):
             lab_access_token(GA4_SCOPE)
 
-    @patch.dict(os.environ, {"NEXUS_GA4_KEYLESS_IMPERSONATION": "1"})
+    @patch.dict(os.environ, {"NEXUSENA_GA4_KEYLESS_IMPERSONATION": "1"})
     @patch("scripts.google_measurement.subprocess.run")
     def test_no_user_token_on_cli_failure(self, run):
         run.return_value = subprocess.CompletedProcess([], 1, "", "sensitive output")
@@ -59,7 +59,7 @@ class KeylessAuthTests(unittest.TestCase):
             lab_access_token(GA4_SCOPE)
         self.assertNotIn("sensitive output", str(err.exception))
 
-    @patch.dict(os.environ, {"NEXUS_GA4_KEYLESS_IMPERSONATION": "1"})
+    @patch.dict(os.environ, {"NEXUSENA_GA4_KEYLESS_IMPERSONATION": "1"})
     @patch("scripts.google_measurement.fetch_json", side_effect=OSError("sensitive"))
     @patch("scripts.google_measurement.subprocess.run")
     def test_iam_denial_is_generic_and_no_secret_is_logged(self, run, fetch):

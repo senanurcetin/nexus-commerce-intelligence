@@ -56,7 +56,7 @@ def lab_access_token(scope: str) -> str:
     scope for a short-lived service-account token. No token is printed,
     persisted, logged, or transmitted to any other service.
     """
-    method = os.environ.get("NEXUS_GA4_KEYLESS_IMPERSONATION", "")
+    method = os.environ.get("NEXUSENA_GA4_KEYLESS_IMPERSONATION", "")
     if not method:
         return access_token(scope)
     if method != "1" or scope != GA4_SCOPE:

@@ -227,7 +227,7 @@ jobs:
 
       - name: Verify approved public GA4 Measurement ID is build-only
         env:
-          NEXUS_GA4_MEASUREMENT_ID: G-ABC123456
+          NEXUSENA_GA4_MEASUREMENT_ID: G-ABC123456
         run: |
           node storefront/scripts/build.mjs
           grep -Fq 'ga4MeasurementId: "G-ABC123456"' storefront/dist/config.js

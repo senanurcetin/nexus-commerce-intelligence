@@ -4,7 +4,7 @@ import { createTracker } from "./tracking.mjs";
 const el = (id) => document.getElementById(id);
 const KEY = "nexusena_commerce_lab_cart_v1";
 const tracker = createTracker({
-  measurementId: window.NEXUS_LAB_CONFIG?.ga4MeasurementId ?? "",
+  measurementId: window.NEXUSENA_LAB_CONFIG?.ga4MeasurementId ?? "",
   host: window, doc: document, storage: window.localStorage,
 });
 const state = { cart: {}, filter: "All", overlay: null, previousFocus: null };

@@ -6,7 +6,7 @@ Run from the repository root:
 Google Analytics *numeric property ID*, not public G-... Measurement ID.
 The target property must be a dedicated owner-controlled Commerce Lab GA4
 property; the old ToyStore and personal portfolio streams are not valid inputs.
-Requires Analytics read-only ADC, or explicit keyless gcloud impersonation\n(NEXUS_GA4_KEYLESS_IMPERSONATION=1 and delegated IAM permissions).
+Requires Analytics read-only ADC, or explicit keyless gcloud impersonation\n(NEXUSENA_GA4_KEYLESS_IMPERSONATION=1 and delegated IAM permissions).
 No demonstration data or fallback metrics are exported.
 """
 from __future__ import annotations
@@ -70,7 +70,7 @@ def collect_lab_events(property_id: str, start: str, end: str) -> dict:
     if not isinstance(property_id, str) or not property_id.isdigit():
         raise ValueError("A dedicated numeric GA4_LAB_PROPERTY_ID is required")
     validate_dates(start, end)
-    token = (lab_access_token(GA4_SCOPE) if os.environ.get("NEXUS_GA4_KEYLESS_IMPERSONATION", "")
+    token = (lab_access_token(GA4_SCOPE) if os.environ.get("NEXUSENA_GA4_KEYLESS_IMPERSONATION", "")
              else access_token(GA4_SCOPE))
     endpoint = f"https://analyticsdata.googleapis.com/v1beta/properties/{property_id}:runReport"
     rows = []

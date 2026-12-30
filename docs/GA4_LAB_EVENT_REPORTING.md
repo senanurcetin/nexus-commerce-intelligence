@@ -21,7 +21,7 @@ Personal portfolio GA4 (DO NOT MIX)
 Historical TheLook SQL sales facts (SEPARATE SOURCE)
 ~~~
 
-On 2026-10-16, the owner created a separate NEXUSENA Commerce Lab web stream and supplied the public Measurement ID `G-F0B2EQVC8M`. The Vercel production variable `NEXUS_GA4_MEASUREMENT_ID` was set only on the `nexus-commerce-lab` project, which was redeployed successfully. Verified public `/config.js` serves only the new ID and does not contain the legacy ToyStore ID. Build logs report **GA4 configured; consent required**. This establishes deployment configuration, **not confirmed Google Analytics data delivery**. Preserve both ToyStore and portfolio GA4 configurations.
+On 2026-10-16, the owner created a separate NEXUSENA Commerce Lab web stream and supplied the public Measurement ID `G-F0B2EQVC8M`. The Vercel production variable, then named `NEXUS_GA4_MEASUREMENT_ID`, was set only on the `nexus-commerce-lab` project, which was redeployed successfully. Verified public `/config.js` serves only the new ID and does not contain the legacy ToyStore ID. Build logs report **GA4 configured; consent required**. This establishes deployment configuration, **not confirmed Google Analytics data delivery**. Preserve both ToyStore and portfolio GA4 configurations.
 
 ## Step 1 — Register a new property and web stream
 
@@ -39,7 +39,7 @@ Neither code nor this document should contain a real OAuth access token, ADC fil
 
 In the authorized Vercel project **nexus-commerce-lab**, add environment variable:
 
-- Name: `NEXUS_GA4_MEASUREMENT_ID`
+- Name: `NEXUSENA_GA4_MEASUREMENT_ID` (the build still reads the earlier name `NEXUS_GA4_MEASUREMENT_ID` when the new one is absent)
 - Value: new **Commerce Lab** `G-...` Measurement ID
 - Targets: production (optionally preview when separately reviewed)
 

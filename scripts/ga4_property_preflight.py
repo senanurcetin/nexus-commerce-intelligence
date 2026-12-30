@@ -91,11 +91,11 @@ def main() -> int:
         print("EXPECTED Stream ID: " + OWNED_STREAM_ID)
         print("GA4 API credential present: " + str(bool(os.environ.get("GOOGLE_APPLICATION_CREDENTIALS"))))
         print("Property ID: not established by Measurement ID alone")
-        print("Next: use Analytics read-only ADC or NEXUS_GA4_KEYLESS_IMPERSONATION=1 with authorized gcloud.")
+        print("Next: use Analytics read-only ADC or NEXUSENA_GA4_KEYLESS_IMPERSONATION=1 with authorized gcloud.")
         print("Nothing queried or collected. Run --resolve only after authorized ADC setup.")
         return 0
     try:
-        token = (lab_access_token(GA4_SCOPE) if os.environ.get("NEXUS_GA4_KEYLESS_IMPERSONATION", "")
+        token = (lab_access_token(GA4_SCOPE) if os.environ.get("NEXUSENA_GA4_KEYLESS_IMPERSONATION", "")
              else access_token(GA4_SCOPE))
         prop_id = discover_property(token)
     except Exception as exc:
