@@ -37,8 +37,8 @@
       "passed": true,
       "details": {
         "file": "showcase/NEXUSENA_Commerce_Web_Demo.zip",
-        "sha256": "b3d8d1355946ddcc063da6a2474a4cc9fe962e3d41ec02d869e1aafae65c229c",
-        "bytes": 3415158,
+        "sha256": "2fb6395bc708e0bf90899ddea910f842c35f4de6924c8826422f4218a953d01e",
+        "bytes": 3417832,
         "entries": 70,
         "commerce_synthetic_only": true,
         "historical_research_separate": true,

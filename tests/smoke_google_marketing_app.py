@@ -205,7 +205,7 @@ class GoogleMeasurementAppSmokeTests(unittest.TestCase):
             store = next(field for field in app.selectbox if field.label == "Measurement target")
             self.assertEqual(store.value, "NEXUSENA Commerce Lab (owned test storefront)")
             url = next(field for field in app.text_input if field.label == "Website URL")
-            self.assertEqual(url.value, "https://nexus-commerce-lab.vercel.app/")
+            self.assertEqual(url.value, "https://nexusena-commerce-lab.vercel.app/")
             self.assertEqual(len(app.metric), 0)
             self.assertEqual(len(app.exception), 0, [e.message for e in app.exception])
 

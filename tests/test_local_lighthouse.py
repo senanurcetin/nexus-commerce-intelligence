@@ -10,8 +10,8 @@ from scripts.local_lighthouse import parse_lighthouse_report, load_lighthouse_re
 def report(device="mobile"):
     return {
         "lighthouseVersion": "12.8.2",
-        "requestedUrl": "https://nexus-commerce-lab.vercel.app/",
-        "finalDisplayedUrl": "https://nexus-commerce-lab.vercel.app/",
+        "requestedUrl": "https://nexusena-commerce-lab.vercel.app/",
+        "finalDisplayedUrl": "https://nexusena-commerce-lab.vercel.app/",
         "fetchTime": "2026-10-16T19:12:12.000Z",
         "configSettings": {"formFactor": device},
         "categories": {

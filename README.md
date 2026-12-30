@@ -32,7 +32,7 @@ From the [Olist study](docs/advanced-analysis/REPORT.md): a **99,441-order** sou
 
 - [Static web demo](showcase/README.md): domain switching, inclusive date filters, missing-period states and aggregate CSV export; run it locally with `python -m scripts.serve_portfolio`.
 - **Research Studio** at `/research/index.html` in the packaged site: five studies linked to findings, decisions and limitations, forecast methods compared on the same future dates, exportable observations, and adjustable unavailable-rating assumptions. Reports, twelve figures, aggregate evidence and native BI are bundled for offline use.
-- [Commerce Lab](https://nexus-commerce-lab.vercel.app/): a separate test-checkout experiment.
+- [Commerce Lab](https://nexusena-commerce-lab.vercel.app/): a separate test-checkout experiment.
 
 ## Quick start
 

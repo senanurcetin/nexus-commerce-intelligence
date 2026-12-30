@@ -82,7 +82,7 @@ python -m pip install -r dashboard\requirements.txt
 python -m streamlit run dashboard\google_marketing_app.py
 ~~~
 
-Open http://localhost:8501 . Under **GET STARTED · Run your first real PageSpeed audit**, the **Measurement target** menu now defaults to our controlled **NEXUSENA Commerce Lab** at `https://nexus-commerce-lab.vercel.app/`. You can instead select **Tricentis Demo Web Shop** or **nopCommerce Demo Store** for unrelated external benchmarks, or enter a custom HTTPS URL. Choose Mobile or Desktop and click **Run real PageSpeed audit**. The selector never triggers a network request until you submit. The URL is submitted to Google's PageSpeed Insights service on your explicit request only. The API may apply a quota or require an optional `GOOGLE_PAGESPEED_API_KEY`; no synthetic results are shown if Google denies the request.
+Open http://localhost:8501 . Under **GET STARTED · Run your first real PageSpeed audit**, the **Measurement target** menu now defaults to our controlled **NEXUSENA Commerce Lab** at `https://nexusena-commerce-lab.vercel.app/`. You can instead select **Tricentis Demo Web Shop** or **nopCommerce Demo Store** for unrelated external benchmarks, or enter a custom HTTPS URL. Choose Mobile or Desktop and click **Run real PageSpeed audit**. The selector never triggers a network request until you submit. The URL is submitted to Google's PageSpeed Insights service on your explicit request only. The API may apply a quota or require an optional `GOOGLE_PAGESPEED_API_KEY`; no synthetic results are shown if Google denies the request.
 
 The target selection itself makes **no API request**. Click the audit button to request actual Lighthouse metrics from Google; no third-party performance numbers are substituted if the PageSpeed API fails. The independent [FlawPilot health report](https://flawpilot.com/report/X88JSW) cannot be used as a Google Lighthouse report.
 
@@ -105,7 +105,7 @@ Do not run the mart builder **before** collecting a real snapshot; it rightly re
 
 If Google's public PageSpeed Insights endpoint responds with HTTP 429 (rate limit), **do not invent performance numbers or use third-party quick-scan scores as Lighthouse**. Google Chrome's built-in Lighthouse panel offers an independent local laboratory measurement:
 
-1. Open https://nexus-commerce-lab.vercel.app/ in Chrome.
+1. Open https://nexusena-commerce-lab.vercel.app/ in Chrome.
 2. Press **F12** → **Lighthouse** tab (via the DevTools menu if hidden).
 3. Select **Mobile** and the desired audit categories; click **Analyze page load**.
 4. Use **Export → JSON** to save the full Chrome Lighthouse report.

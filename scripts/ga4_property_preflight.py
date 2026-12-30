@@ -87,7 +87,7 @@ def main() -> int:
                         help="Use authorized Analytics ADC or opt-in keyless service account impersonation")
     args = parser.parse_args()
     if not args.resolve:
-        print("OWNER SITE: https://nexus-commerce-lab.vercel.app/")
+        print("OWNER SITE: https://nexusena-commerce-lab.vercel.app/")
         print("EXPECTED Measurement ID: " + OWNED_MEASUREMENT_ID)
         print("EXPECTED Stream ID: " + OWNED_STREAM_ID)
         print("GA4 API credential present: " + str(bool(os.environ.get("GOOGLE_APPLICATION_CREDENTIALS"))))

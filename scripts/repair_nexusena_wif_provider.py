@@ -30,7 +30,7 @@ REPOSITORIES = (
     "nexusena-commerce-intelligence",
     "nexus-atlas",
     "nexus-devops-intelligence",
-    "nexus-web-v2",
+    "nexusena-web-v2",
     "smart-factory-app",
     "ieee-fraud-detection-analytics",
     "ms-capital-market-forecasting",

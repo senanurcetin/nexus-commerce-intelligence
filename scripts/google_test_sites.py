@@ -4,7 +4,7 @@ The first-party NEXUSENA Commerce Lab can be measured via Lighthouse. The two
 external demo shops are independent performance benchmarks, never TheLook orders.
 """
 TEST_SITES = {
-    "NEXUSENA Commerce Lab (owned test storefront)": "https://nexus-commerce-lab.vercel.app/",
+    "NEXUSENA Commerce Lab (owned test storefront)": "https://nexusena-commerce-lab.vercel.app/",
     "Custom public HTTPS URL": "",
     "Tricentis Demo Web Shop (third-party)": "https://demowebshop.tricentis.com/",
     "nopCommerce Demo Store (third-party)": "https://demo.nopcommerce.com/",
