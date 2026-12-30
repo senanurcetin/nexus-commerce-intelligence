@@ -51,7 +51,7 @@ does not ingest actual data.
 
 ## Purpose and scope
 
-GitHub repository: senanurcetin/nexus-commerce-intelligence (immutable repository ID 1217831974).
+GitHub repository: senanurcetin/nexusena-commerce-intelligence (immutable repository ID 1217831974).
 The manual workflow .github/workflows/bigquery-connection.yml authenticates
 via google-github-actions/auth@v3 Workload Identity Federation. No
 service-account JSON key or long-lived credential belongs in GitHub.
@@ -139,7 +139,7 @@ Shell confirmed the provider's **actual** ACTIVE resource is
 `projects/566421350777/locations/global/workloadIdentityPools/nexus-gha/providers/nexus-github-main`.
 The prior `.../providers/nexus-main` spelling is incorrect. Commerce now has
 successful live OIDC + metadata-only evidence in
-[run #39071051381](https://github.com/senanurcetin/nexus-commerce-intelligence/actions/runs/39071051381):
+[run #39071051381](https://github.com/senanurcetin/nexusena-commerce-intelligence/actions/runs/39071051381):
 8/8 tables, 62 required columns, no source rows.
 
 There is **no new cloud project or repository** for central configuration. The

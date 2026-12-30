@@ -18,6 +18,9 @@ class GA4PropertyPreflightTests(unittest.TestCase):
             },
         }
         self.assertTrue(match_stream("properties/12345678", [good]))
+        renamed = {**good, "webStreamData": {**good["webStreamData"],
+                                             "defaultUri": "https://nexusena-commerce-lab.vercel.app/"}}
+        self.assertTrue(match_stream("properties/12345678", [renamed]))
         for wrong in [
             {**good, "name": "properties/12345678/dataStreams/14355683064"},
             {**good, "webStreamData": {**good["webStreamData"],

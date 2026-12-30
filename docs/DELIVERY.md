@@ -49,7 +49,7 @@ Updated 3 November 2026. Non-commercial, English-language NEXUSENA analytics cas
 
 The official transparent PNG was compared byte-for-byte with the owner's mounted Google Drive `Logo/NEXUSENA_Identity_2_0/` asset, most recently on 30 December 2026. SHA-256: `fccc420e1586302e52120b709c2b7eab9720fd5e39af397f1ba0a3651f35180a`.
 
-[Historical BigQuery OIDC run](https://github.com/senanurcetin/nexus-commerce-intelligence/actions/runs/39071051381): successful authentication, eight pinned schemas and 62 required fields; E-Commerce US, Greenweez EU. This is metadata evidence, not a new data refresh. The previous source preflight preserved its byte cap: Greenweez passed the dry-run; E-Commerce raw events exceeded the 100 MB cap and no rows were downloaded. The cap was not raised.
+[Historical BigQuery OIDC run](https://github.com/senanurcetin/nexusena-commerce-intelligence/actions/runs/39071051381): successful authentication, eight pinned schemas and 62 required fields; E-Commerce US, Greenweez EU. This is metadata evidence, not a new data refresh. The previous source preflight preserved its byte cap: Greenweez passed the dry-run; E-Commerce raw events exceeded the 100 MB cap and no rows were downloaded. The cap was not raised.
 
 The four-page commerce report and web demo use only synthetic fixtures. Their results, lineage and controls are in [analytical evidence](analysis/evidence.json) and [findings](analysis/REPORT.md). The independent [Olist research](advanced-analysis/REPORT.md) uses four content-addressed core CSVs plus two product/category CSVs for the [customer/portfolio extension](advanced-analysis/CUSTOMER_PORTFOLIO.md); only aggregate results are published. No private warehouse rows or credentials are published.
 

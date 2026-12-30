@@ -2,12 +2,12 @@
 
 <img src="branding/nexusena_official_transparent.png" alt="NEXUSENA" width="260">
 
-[![CI](https://github.com/senanurcetin/nexus-commerce-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/senanurcetin/nexus-commerce-intelligence/actions/workflows/ci.yml)
+[![CI](https://github.com/senanurcetin/nexusena-commerce-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/senanurcetin/nexusena-commerce-intelligence/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 An analytics project that combines source-scoped dbt models, reproducible statistical studies of the public Olist marketplace data and editable Power BI reports, all buildable locally without cloud credentials.
 
-**[Case study](https://senanur-cetin.vercel.app/projects/nexus-commerce-intelligence)** by [Senanur Çetin](https://senanur-cetin.vercel.app/).
+**[Case study](https://senanur-cetin.vercel.app/projects/nexusena-commerce-intelligence)** by [Senanur Çetin](https://senanur-cetin.vercel.app/).
 
 ## Key results
 

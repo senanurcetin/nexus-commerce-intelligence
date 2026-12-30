@@ -58,7 +58,7 @@
         "docs/executive_readout.json": "858468381ef6176efde0f336169d1c84f00a8b49f2608f32b0afac80853c31d4",
         "docs/research_reproduction.json": "407a70bfae8805e2a9ae0b6a6a7b43e5ac5a390c86b472c6ba8a165b45e3a001",
         "powerbi/olist-package-manifest.json": "1f5f2043b8120078821f7c62f001300c193ca28bed7e1231b3ff9a0468eb8663",
-        "powerbi/package-manifest.json": "4dcfd7fbfbbfd7aea0430fb1e6850d9ed02877984f54a525cfa9a202df14628d",
+        "powerbi/package-manifest.json": "c663061529ab8f585815177c6101d12de9d5ee680f91e9b31f3e056b7043a12e",
         "scripts/build_research_portal.py": "39040c771cdbc821b6edfa337b17d86c104756c1f8406e7a658d1663723f9cb7",
         "scripts/core_operations.py": "328c11ba6e392ec8db7a838b1f32ffd8eedecd4797d10881e8f2892acc8294d4",
         "scripts/executive_readout.py": "a998247ab582947a51a7650acdefc8667a8324b26173453337a1c02f5af4c4ae",

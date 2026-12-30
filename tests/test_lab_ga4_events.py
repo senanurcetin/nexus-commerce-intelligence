@@ -12,7 +12,7 @@ from scripts import lab_ga4_events as lab
 TODAY = date.today().isoformat()
 
 
-def response(rows=()):
+def response(rows=(), hostname=lab.HOSTNAME):
     return {
         "dimensionHeaders": [{"name": s} for s in ("date", "eventName", "hostName")],
         "metricHeaders": [{"name": "eventCount"}],
@@ -21,7 +21,7 @@ def response(rows=()):
             {"dimensionValues": [
                 {"value": day.replace("-", "")},
                 {"value": event},
-                {"value": lab.HOSTNAME}],
+                {"value": hostname}],
              "metricValues": [{"value": str(count)}]}
             for day, event, count in rows
         ],
@@ -43,10 +43,20 @@ class CommerceLabGA4Tests(unittest.TestCase):
                          [{"name": "date"}, {"name": "eventName"}, {"name": "hostName"}])
         expressions = body["dimensionFilter"]["andGroup"]["expressions"]
         self.assertEqual(set(expressions[0]["filter"]["inListFilter"]["values"]), set(lab.EVENT_NAMES))
-        self.assertEqual(expressions[1]["filter"]["stringFilter"]["value"], lab.HOSTNAME)
+        self.assertEqual(expressions[1]["filter"]["inListFilter"]["values"], list(lab.HOSTNAMES))
         self.assertEqual(snap["rows"][0]["event_count"], 3)
         self.assertEqual(snap["source"], lab.SOURCE)
         self.assertNotIn("purchase_revenue", json.dumps(snap))
+
+    def test_counts_from_the_old_and_new_address_are_added_up(self):
+        data = response([(TODAY, "lab_page_view", 3), (TODAY, "lab_view_item", 2)])
+        data["rows"] += response([(TODAY, "lab_page_view", 4)], "nexus-commerce-lab.vercel.app")["rows"]
+        data["rowCount"] = 3
+        with patch.object(lab, "access_token", return_value="CI_ONLY"), \
+             patch.object(lab, "fetch_json", return_value=data):
+            snap = lab.collect_lab_events("123456789", TODAY, TODAY)
+        self.assertEqual({r["event_name"]: r["event_count"] for r in snap["rows"]},
+                         {"lab_page_view": 7, "lab_view_item": 2})
 
     def test_require_id_before_credential_lookup_or_network(self):
         with patch.object(lab, "access_token") as token:

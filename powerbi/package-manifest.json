@@ -8,8 +8,8 @@
   },
   "website": {
     "file": "NEXUSENA_Commerce_Web_Demo.zip",
-    "sha256": "96c05e7c0cc8634e15f62fd6f19884e9f9aa4ecc013af900cbca0fc37634bb52",
-    "bytes": 3417833,
+    "sha256": "b3d8d1355946ddcc063da6a2474a4cc9fe962e3d41ec02d869e1aafae65c229c",
+    "bytes": 3415158,
     "entries": 70,
     "provenance": "synthetic_commerce_and_separate_historical_public_olist"
   },
