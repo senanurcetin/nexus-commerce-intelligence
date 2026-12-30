@@ -1,10 +1,10 @@
-# NEXUS Commerce Intelligence Dashboard
+# NEXUSENA Commerce Intelligence Dashboard
 
-## Official NEXUS logo and visual identity
+## Official NEXUSENA logo and visual identity
 
 The dashboard hero now renders the **exact owner-approved**
-`branding/nexus_official_transparent.png` downloaded from the user's
-Google Drive (`NEXUS_Official_Transparent_Logo.png`).
+`branding/nexusena_official_transparent.png` downloaded from the user's
+Google Drive (`NEXUSENA_Official_Transparent_Logo.png`).
 No synthesized/dummy logo, third-party remote asset or external font is used.
 The existing source-first midnight/cyan/purple theme remains shared across tabs.
 
@@ -37,26 +37,26 @@ visible without scrolling.
 Read-only verification:
 
 ~~~cmd
-python -m scripts.nexus_workspace status
-python -m scripts.nexus_workspace status --json
+python -m scripts.nexusena_workspace status
+python -m scripts.nexusena_workspace status --json
 ~~~
 
 The source-safe importer can stage an E-Commerce dbt source and a Greenweez
 dbt source in a single invocation; it validates both before publishing
-either snapshot. See [workspace source audit and import](../docs/NEXUS_WORKSPACE_SOURCE_AUDIT.md).
+either snapshot. See [workspace source audit and import](../docs/NEXUSENA_WORKSPACE_SOURCE_AUDIT.md).
 
 ## E-Commerce historical marts in the same dashboard
 
 The dedicated **E-Commerce · Historical** tab reads the root E-Commerce project's
 source-qualified DuckDB marts via an independent
-[historical mart adapter](../docs/NEXUS_HISTORICAL_MART_BRIDGE.md). When no
+[historical mart adapter](../docs/NEXUSENA_HISTORICAL_MART_BRIDGE.md). When no
 snapshot exists it is blank with setup instructions, not fabricated business
 KPI values. The root CI data are labelled synthetic; verified production
 BigQuery marts and Power BI files still require reconciliation.
 
-## One NEXUS workspace — E-Commerce and Greenweez
+## One NEXUSENA workspace — E-Commerce and Greenweez
 
-The original Google Measurement dashboard entrypoint is now the **unified** local NEXUS Commerce Intelligence interface. All original GA4, GSC, Lighthouse and owned Commerce Lab tabs remain independent, and new **Overview · Sources** / **Greenweez · Finance** tabs live in this same app. The finance bridge intentionally NEVER equates Greenweez customers, refunds or business revenue with TheLook or NEXUS test checkout events.
+The original Google Measurement dashboard entrypoint is now the **unified** local NEXUSENA Commerce Intelligence interface. All original GA4, GSC, Lighthouse and owned Commerce Lab tabs remain independent, and new **Overview · Sources** / **Greenweez · Finance** tabs live in this same app. The finance bridge intentionally NEVER equates Greenweez customers, refunds or business revenue with TheLook or NEXUSENA test checkout events.
 
 To import known Greenweez finance marts into E-Commerce on Windows, first build the embedded Greenweez dbt subproject's DuckDB outputs. Then run:
 
@@ -67,7 +67,7 @@ python -m scripts.greenweez_bridge --db "C:\Users\MONSTER\E-commerce\integration
 
 Use the optional flag `--provenance external_unverified` only for external snapshots, e.g., source-authored Greenweez BigQuery exports, which remain **unverified until an independent reconciliation**. No option can self-certify a file as actual business finance. Refresh the Streamlit page after importing. Source snapshot defaults to the gitignored `target/greenweez_bridge/snapshot.json`.
 
-Full technical / presentation release conditions: [unified source plan](../docs/NEXUS_UNIFIED_COMMERCE_PLAN.md).
+Full technical / presentation release conditions: [unified source plan](../docs/NEXUSENA_UNIFIED_COMMERCE_PLAN.md).
 
 ## Windows CMD · first real site audit (Python 3.11+)
 
@@ -82,7 +82,7 @@ python -m pip install -r dashboard\requirements.txt
 python -m streamlit run dashboard\google_marketing_app.py
 ~~~
 
-Open http://localhost:8501 . Under **GET STARTED · Run your first real PageSpeed audit**, the **Measurement target** menu now defaults to our controlled **NEXUS Commerce Lab** at `https://nexus-commerce-lab.vercel.app/`. You can instead select **Tricentis Demo Web Shop** or **nopCommerce Demo Store** for unrelated external benchmarks, or enter a custom HTTPS URL. Choose Mobile or Desktop and click **Run real PageSpeed audit**. The selector never triggers a network request until you submit. The URL is submitted to Google's PageSpeed Insights service on your explicit request only. The API may apply a quota or require an optional `GOOGLE_PAGESPEED_API_KEY`; no synthetic results are shown if Google denies the request.
+Open http://localhost:8501 . Under **GET STARTED · Run your first real PageSpeed audit**, the **Measurement target** menu now defaults to our controlled **NEXUSENA Commerce Lab** at `https://nexus-commerce-lab.vercel.app/`. You can instead select **Tricentis Demo Web Shop** or **nopCommerce Demo Store** for unrelated external benchmarks, or enter a custom HTTPS URL. Choose Mobile or Desktop and click **Run real PageSpeed audit**. The selector never triggers a network request until you submit. The URL is submitted to Google's PageSpeed Insights service on your explicit request only. The API may apply a quota or require an optional `GOOGLE_PAGESPEED_API_KEY`; no synthetic results are shown if Google denies the request.
 
 The target selection itself makes **no API request**. Click the audit button to request actual Lighthouse metrics from Google; no third-party performance numbers are substituted if the PageSpeed API fails. The independent [FlawPilot health report](https://flawpilot.com/report/X88JSW) cannot be used as a Google Lighthouse report.
 
@@ -109,14 +109,14 @@ If Google's public PageSpeed Insights endpoint responds with HTTP 429 (rate limi
 2. Press **F12** → **Lighthouse** tab (via the DevTools menu if hidden).
 3. Select **Mobile** and the desired audit categories; click **Analyze page load**.
 4. Use **Export → JSON** to save the full Chrome Lighthouse report.
-5. In the local NEXUS dashboard open **PSI · Lighthouse → Local Chrome Lighthouse**, then upload that JSON. It is parsed **in memory** and clearly labeled `local_lighthouse_cli`, not `pagespeed_insights_api`.
+5. In the local NEXUSENA dashboard open **PSI · Lighthouse → Local Chrome Lighthouse**, then upload that JSON. It is parsed **in memory** and clearly labeled `local_lighthouse_cli`, not `pagespeed_insights_api`.
 6. Repeat with **Desktop** for comparison. To persist files under the ignored local source directory, copy them to `target/google_measurement/local_lighthouse/` and refresh the page.
 
 The loader checks Lighthouse version, device, URL, timestamp and full category scores, rejecting partial/mock reports. Metrics are Lighthouse **lab** values only. These local reports are distinct from both PageSpeed Insights API output and real-user CrUX field Core Web Vitals. They do not generate GA4 sessions or order revenue. Full JSON reports may contain page URLs and diagnostics; **never commit these raw reports to Git**.
 
-### NEXUS Commerce Lab · separate GA4 event-reporting source
+### NEXUSENA Commerce Lab · separate GA4 event-reporting source
 
-The new **Commerce Lab · Test Events** tab is intentionally empty until the **dedicated NEXUS Commerce Lab GA4 property** is configured and the read-only collector exports verified daily `lab_*` event counts. It never substitutes the legacy ToyStore stream `G-EL4EZ01CVH` or the personal portfolio property, and never labels a test checkout as an actual order or revenue.
+The new **Commerce Lab · Test Events** tab is intentionally empty until the **dedicated NEXUSENA Commerce Lab GA4 property** is configured and the read-only collector exports verified daily `lab_*` event counts. It never substitutes the legacy ToyStore stream `G-EL4EZ01CVH` or the personal portfolio property, and never labels a test checkout as an actual order or revenue.
 
 Configuration and QA steps: [Commerce Lab independent GA4 event reporting](../docs/GA4_LAB_EVENT_REPORTING.md). The collector runs as `python -m scripts.lab_ga4_events --start YYYY-MM-DD --end YYYY-MM-DD` with a numeric, authorized `GA4_LAB_PROPERTY_ID`; the G-... Measurement ID alone cannot read Google Analytics reports. The source is kept in a separate gitignored JSON, outside the original GA4 acquisition/export contract.
 
@@ -135,7 +135,7 @@ For shared/public deployment, an authentication and data-exposure review is requ
 | PSI · Lighthouse | PageSpeed Insights API | URL/device latest lab scores (performance, accessibility, best practices, SEO), LCP/CLS/TBT lab diagnostics | No field CrUX/INP claim |
 | Measurement Contracts | Source manifest, safeguards | source isolation, privacy, limitations | No partial or simulated source figures |
 
-Palette: **NEXUS navy/cyan/purple**, responsive Streamlit Plotly figures, time filters, property selectors and download buttons for the already verified aggregate rows. Everything works with open-source tools and does not require a Power BI Pro license. The portable PBIP has separate source/schema checks; this viewer does not establish Desktop rendering or refresh.
+Palette: **NEXUSENA navy/cyan/purple**, responsive Streamlit Plotly figures, time filters, property selectors and download buttons for the already verified aggregate rows. Everything works with open-source tools and does not require a Power BI Pro license. The portable PBIP has separate source/schema checks; this viewer does not establish Desktop rendering or refresh.
 
 ### Metric correctness
 
@@ -159,5 +159,5 @@ Palette: **NEXUS navy/cyan/purple**, responsive Streamlit Plotly figures, time f
 1. Configure GA4 and GSC read-only property access and compare totals with their UIs.
 2. Load externally measured data to source-qualified BigQuery tables using reviewed service identity and cost controls (the chat connection to BigQuery is not available at present).
 3. Implement CrUX API field metrics and Google Ads account cost after authorizing and validating sources.
-4. Apply NEXUS measures within actual Power BI Desktop and re-capture screenshot evidence after reconciliation.
+4. Apply NEXUSENA measures within actual Power BI Desktop and re-capture screenshot evidence after reconciliation.
 5. Deploy an authenticated/appropriate-access dashboard; this PR does not publish a public live app.

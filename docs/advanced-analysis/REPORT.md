@@ -1,8 +1,8 @@
 # Olist: repeat purchase, value drivers and delivery experience
 
-This independent historical study uses the [official Olist public dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), licensed CC BY-NC-SA 4.0. It is a non-commercial NEXUS portfolio analysis. It is never combined with E-Commerce, Greenweez or GA4 populations.
+This independent historical study uses the [official Olist public dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), licensed CC BY-NC-SA 4.0. It is a non-commercial NEXUSENA portfolio analysis. It is never combined with E-Commerce, Greenweez or GA4 populations.
 
-Olist-derived aggregate CSVs, figures and the data-containing Olist BI package retain [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). NEXUS authored the analytical transformations; Olist does not endorse this study. Software code follows the repository's separate license.
+Olist-derived aggregate CSVs, figures and the data-containing Olist BI package retain [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). NEXUSENA authored the analytical transformations; Olist does not endorse this study. Software code follows the repository's separate license.
 
 ## Results and decisions
 

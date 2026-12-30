@@ -1,6 +1,6 @@
 # Advanced analytics development programme
 
-Updated 5 November 2026. Objective: a noncommercial, English-language NEXUS data-analysis portfolio with inspectable scientific work, source-separated results and professional delivery. Budget: zero recurring cost. The owner has authorized repository merging and placed native Power BI acceptance last. Manual cloud-job dispatch remains outside the workflow.
+Updated 5 November 2026. Objective: a noncommercial, English-language NEXUSENA data-analysis portfolio with inspectable scientific work, source-separated results and professional delivery. Budget: zero recurring cost. The owner has authorized repository merging and placed native Power BI acceptance last. Manual cloud-job dispatch remains outside the workflow.
 
 | Priority | Workstream | Current evidence | Acceptance still required |
 | --- | --- | --- | --- |
@@ -10,7 +10,7 @@ Updated 5 November 2026. Objective: a noncommercial, English-language NEXUS data
 | 4 | Decision communication | Six decision questions from eight versioned inputs. Timestamp repair has a measurable zero-reversal acceptance criterion, a defined duration population and explicit exclusion coverage | Business-approved loss budgets for financial interventions and new model promotion |
 | 5 | Temporal validity | Past-only forecasting controls plus [local source availability history](core-source/TEMPORAL_AVAILABILITY.md), strict whole-snapshot as-of selection and no latest fallback; baseline superiority is not established | Original source ingestion history remains unavailable. The [official Olist release](https://www.kaggle.com/olistbr/brazilian-ecommerce/home/) covers 2016–2018, and a later release in that series was not located; local registration starts a conservative forward record, not a reconstructed historical backtest |
 | 6 | Native BI acceptance | Editable native projects, official JSON schemas, Microsoft TOM parsing, structural/source checks | Actual DAX evaluation, model refresh and rendering remain unverified; schema/parsing success does not close this gate |
-| 7 | Presentation acceptance | Official logo, NEXUS design system, five-study portal, package integrity and loopback HTTP/MIME checks | Browser, keyboard and assistive-technology behaviour remain unverified under the current no-browser/no-screen constraint |
+| 7 | Presentation acceptance | Official logo, NEXUSENA design system, five-study portal, package integrity and loopback HTTP/MIME checks | Browser, keyboard and assistive-technology behaviour remain unverified under the current no-browser/no-screen constraint |
 
 The independent source engineering, research reproduction and executive communication workstreams now have executable evidence. The remaining substantive gates concern source semantics, new future observations and native-engine/presentation evidence. Those require their own evidence; they cannot be replaced by more generated documents, charts or tests. Documentation and release archives must remain aligned after each change. Preserve negative and inconclusive results.
 

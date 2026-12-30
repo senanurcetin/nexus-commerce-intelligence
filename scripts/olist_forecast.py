@@ -151,8 +151,8 @@ def present(tables,plan,out):
     plt.rcParams.update({'figure.facecolor':'#0B0F19','axes.facecolor':'#0B0F19','text.color':'#EDF2F8',
         'axes.labelcolor':'#B9C5CE','xtick.color':'#B9C5CE','ytick.color':'#B9C5CE','axes.edgecolor':'#334155','font.size':10})
     def save(fig,name,note,left=.1):
-        fig.text(.07,.95,'NEXUS / TEMPORAL FORECAST VALIDATION',color='#00E0FF',fontsize=11)
-        logo=fig.add_axes([.79,.90,.16,.07]);logo.imshow(plt.imread(ROOT/'branding/nexus_official_transparent.png'));logo.axis('off')
+        fig.text(.07,.95,'NEXUSENA / TEMPORAL FORECAST VALIDATION',color='#00E0FF',fontsize=11)
+        logo=fig.add_axes([.79,.90,.16,.07]);logo.imshow(plt.imread(ROOT/'branding/nexusena_official_transparent.png'));logo.axis('off')
         fig.text(.07,.025,note,fontsize=9,color='#B9C5CE');fig.subplots_adjust(top=.82,bottom=.2,left=left,right=.95)
         fig.savefig(out/name,dpi=160,facecolor=fig.get_facecolor());plt.close(fig)
     forecasts=tables['forecast_daily'];d=forecasts[(forecasts.phase=='evaluation')&(forecasts.method==SELECTOR)].tail(56)

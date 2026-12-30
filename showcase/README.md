@@ -1,7 +1,7 @@
-# NEXUS Commerce — static portfolio presentation
+# NEXUSENA Commerce — static portfolio presentation
 
 English-language presentation of two independent synthetic dbt sources and a separate historical public Olist research portal.
-The official NEXUS logo is copied unchanged during the build.
+The official NEXUSENA logo is copied unchanged during the build.
 
 ```powershell
 python -m scripts.build_demo --deps
@@ -9,7 +9,7 @@ python -m scripts.serve_portfolio
 ```
 
 Open `http://127.0.0.1:8787` yourself. The build does not launch or control a browser.
-Alternatively extract [the packaged demo](NEXUS_Commerce_Web_Demo.zip), run `python serve.py` inside the extracted folder, and open the printed localhost address. The bundled server uses only Python's standard library and sends `.mjs` as JavaScript. Windows MIME associations can make a generic server send modules as `text/plain`, which browsers reject. Opening `index.html` directly as a
+Alternatively extract [the packaged demo](NEXUSENA_Commerce_Web_Demo.zip), run `python serve.py` inside the extracted folder, and open the printed localhost address. The bundled server uses only Python's standard library and sends `.mjs` as JavaScript. Windows MIME associations can make a generic server send modules as `text/plain`, which browsers reject. Opening `index.html` directly as a
 `file://` URL can block the local JSON fetch.
 
 The site filters the selected domain by inclusive dates and recomputes weighted

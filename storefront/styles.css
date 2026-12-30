@@ -13,7 +13,7 @@
 .lab-toast{position:fixed;top:105px;left:50%;transform:translateX(-50%);z-index:80;background:#183952;color:#d1fbff;border:1px solid #458eaa;border-radius:10px;padding:12px 20px;box-shadow:0 15px 40px #0007;max-width:90vw;text-align:center;font-size:13px;font-weight:700}
 
 
-/* NEXUS official identity / design system v2
+/* NEXUSENA official identity / design system v2
    Genuine brand PNG is served locally; no remote logo request or analytics side effect. */
 :root{--base:#07101f;--navy:#101c36;--card:#13213a;--line:#334665;
   --white:#F3F7FF;--text:#CCD8EA;--muted:#A1B3CE;--cyan:#47DFF2;--violet:#A892F4;

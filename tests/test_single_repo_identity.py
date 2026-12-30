@@ -1,4 +1,4 @@
-"""Prevent stale standalone Greenweez repository links in maintained NEXUS surfaces."""
+"""Prevent stale standalone Greenweez repository links in maintained NEXUSENA surfaces."""
 from pathlib import Path
 import unittest
 
@@ -10,7 +10,7 @@ SINGLE_REPO_SURFACES = (
     "dashboard/README.md",
     "dashboard/greenweez_finance.py",
     "scripts/greenweez_bridge.py",
-    "docs/NEXUS_UNIFIED_COMMERCE_PLAN.md",
+    "docs/NEXUSENA_UNIFIED_COMMERCE_PLAN.md",
     "docs/COMMERCE_KPI_SEMANTICS.md",
     "integrations/greenweez/docs/GOOGLE_SHEETS_CAMPAIGN_LINKAGE.md",
 )
@@ -32,7 +32,7 @@ class SingleRepoIdentityTests(unittest.TestCase):
 
     def test_consolidated_identity_and_source_module_are_visible(self):
         landing = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertTrue(landing.startswith("# NEXUS Commerce Intelligence"))
+        self.assertTrue(landing.startswith("# NEXUSENA Commerce Intelligence"))
         self.assertIn("integrations/greenweez/", landing)
         self.assertIn("docs/REPOSITORY_CONSOLIDATION.md", landing)
         self.assertIn("migration", landing.lower())

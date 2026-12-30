@@ -174,8 +174,8 @@ def present(tables,plan,out):
     plt.rcParams.update({'figure.facecolor':'#0B0F19','axes.facecolor':'#0B0F19','text.color':'#EDF2F8',
         'axes.labelcolor':'#B9C5CE','xtick.color':'#B9C5CE','ytick.color':'#B9C5CE','axes.edgecolor':'#334155','font.size':11})
     def save(fig,name,note):
-        fig.text(.07,.95,'NEXUS / REVIEW SELECTION SENSITIVITY',color='#00E0FF',fontsize=11)
-        logo=fig.add_axes([.79,.90,.16,.07]);logo.imshow(plt.imread(ROOT/'branding/nexus_official_transparent.png'));logo.axis('off')
+        fig.text(.07,.95,'NEXUSENA / REVIEW SELECTION SENSITIVITY',color='#00E0FF',fontsize=11)
+        logo=fig.add_axes([.79,.90,.16,.07]);logo.imshow(plt.imread(ROOT/'branding/nexusena_official_transparent.png'));logo.axis('off')
         fig.text(.07,.025,note,fontsize=9,color='#B9C5CE')
         fig.subplots_adjust(top=.83,bottom=.18,left=.22 if name=='review_bounds.png' else .12,right=.88)
         fig.savefig(out/name,dpi=160,facecolor=fig.get_facecolor());plt.close(fig)
@@ -240,7 +240,7 @@ The data are an observational marketplace extract, not a probability sample. Boo
 
 Run `python -m scripts.olist_review_selection --raw target/olist/raw --out target/olist/review-selection`, or build the complete bundle with `python -m scripts.build_research --schemas`. Raw inputs stay local; exports contain only aggregate counts, ranges, assumptions and checksums. Files: `review_groups.csv`, `review_summary.csv`, `review_sensitivity.csv`, `review_tipping.csv`, `review_availability.csv`, `review_selection_evidence.json`, this report and two figures. The bundle also includes the retrospective protocol and [query](review_selection.sql) so its links remain usable.
 
-Source: [official Olist public extract]({SOURCE}); NEXUS transformations and data-derived artifacts retain [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The approach follows the principle of varying unverifiable missing-outcome assumptions explicitly; see [National Research Council, Principles and Methods of Sensitivity Analyses]({METHOD_SOURCE}) and [Sterne et al., 2009](https://pubmed.ncbi.nlm.nih.gov/19564179/). Those works motivate sensitivity analysis; this report derives its own binary-outcome arithmetic and makes no clinical-trial analogy to randomization. No external source supplies the numerical results above.
+Source: [official Olist public extract]({SOURCE}); NEXUSENA transformations and data-derived artifacts retain [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The approach follows the principle of varying unverifiable missing-outcome assumptions explicitly; see [National Research Council, Principles and Methods of Sensitivity Analyses]({METHOD_SOURCE}) and [Sterne et al., 2009](https://pubmed.ncbi.nlm.nih.gov/19564179/). Those works motivate sensitivity analysis; this report derives its own binary-outcome arithmetic and makes no clinical-trial analogy to randomization. No external source supplies the numerical results above.
 
 Decision: retain response coverage and missing-outcome sensitivity beside the observed association. Investigate review invitation/capture logs and non-delivery outcomes before intervention design. No profit, avoided-loss or revenue-uplift estimate is supported. This remains a non-commercial research portfolio with no recurring paid infrastructure. Native Power BI rendering, refresh and DAX execution remain unverified.
 '''

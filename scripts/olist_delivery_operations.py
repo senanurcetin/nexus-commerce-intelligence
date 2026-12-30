@@ -124,8 +124,8 @@ def present(tables,s,out):
     plt.rcParams.update({'figure.facecolor':'#0B0F19','axes.facecolor':'#0B0F19','text.color':'#EDF2F8',
         'axes.labelcolor':'#B9C5CE','xtick.color':'#B9C5CE','ytick.color':'#B9C5CE','axes.edgecolor':'#334155','font.size':10})
     def save(fig,name,note,left=.12):
-        fig.text(.05,.96,'NEXUS / OLIST DELIVERY DIAGNOSTICS',color='#00E0FF',fontsize=11)
-        ax=fig.add_axes([.79,.91,.16,.07]);ax.imshow(plt.imread(ROOT/'branding/nexus_official_transparent.png'));ax.axis('off')
+        fig.text(.05,.96,'NEXUSENA / OLIST DELIVERY DIAGNOSTICS',color='#00E0FF',fontsize=11)
+        ax=fig.add_axes([.79,.91,.16,.07]);ax.imshow(plt.imread(ROOT/'branding/nexusena_official_transparent.png'));ax.axis('off')
         fig.text(.05,.025,note,color='#B9C5CE',fontsize=9)
         fig.subplots_adjust(top=.84,bottom=.18,left=left,right=.95)
         fig.savefig(out/name,dpi=160,facecolor=fig.get_facecolor());plt.close(fig)
@@ -146,7 +146,7 @@ def present(tables,s,out):
     save(fig,'delivery_rate_mix.png','Kitagawa symmetric identity | Common support only | Month/state do not remove all confounding; contributions are not causal',left=.30)
     report=f'''# Olist delivery: comparable periods, composition and review priorities
 
-Decision: **where should an analyst begin a delivery root-cause review?** This historical diagnostic uses the [official Olist public extract]({SOURCE}), independently of E-Commerce/Greenweez and independently of review-response selection. Derived CSVs, figures and the data-containing Olist BI report retain [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). NEXUS authored the transformations; no endorsement is implied.
+Decision: **where should an analyst begin a delivery root-cause review?** This historical diagnostic uses the [official Olist public extract]({SOURCE}), independently of E-Commerce/Greenweez and independently of review-response selection. Derived CSVs, figures and the data-containing Olist BI report retain [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). NEXUSENA authored the transformations; no endorsement is implied.
 
 ## Readout
 

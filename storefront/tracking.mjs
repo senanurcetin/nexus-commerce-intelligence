@@ -1,6 +1,6 @@
 import { validateMeasurementId, validateLabEvent } from "./core.mjs";
 
-const CONSENT_KEY_PREFIX = "nexus_commerce_lab_analytics_consent_v2_";
+const CONSENT_KEY_PREFIX = "nexusena_commerce_lab_analytics_consent_v2_";
 
 /**
  * Consent-first tracking. NO Google resource, cookie or request is created

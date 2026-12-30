@@ -73,7 +73,7 @@
   },
   "brand": {
     "drive_asset_matches_repository": true,
-    "sha256": "ebbdb363c523dcd88bcfa405be025e5b745419caaf57adb992b8ec1e85ed251e"
+    "sha256": "fccc420e1586302e52120b709c2b7eab9720fd5e39af397f1ba0a3651f35180a"
   },
   "cloud_refresh_performed": true,
   "cloud_refresh_scope": "Six approved private REST table-data projections only; public demo payloads unchanged; no SQL query jobs or Storage Read API",
@@ -318,7 +318,7 @@
     "wilson_cross_checked_against_scipy": true,
     "fisher_cross_checked_by_independent_enumeration": true,
     "full_temporary_build_reproduces_numeric_outputs": true,
-    "official_nexus_logo_used": true,
+    "official_nexusena_logo_used": true,
     "generated_figure_inspected_locally": true,
     "current_business_baseline_verified": false,
     "causal_effect_execution_verified": false,

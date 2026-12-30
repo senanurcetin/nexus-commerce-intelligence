@@ -1,6 +1,6 @@
 # Delivery evidence
 
-Updated 3 November 2026. Non-commercial, English-language NEXUS analytics case study. No Playwright, browser control or PC-screen use in this development pass.
+Updated 3 November 2026. Non-commercial, English-language NEXUSENA analytics case study. No Playwright, browser control or PC-screen use in this development pass.
 
 ## Implemented
 
@@ -22,7 +22,7 @@ Updated 3 November 2026. Non-commercial, English-language NEXUS analytics case s
 - Removed historical significance claims; added expected-cell checks and descriptive Wilson intervals.
 - Added executable analytical findings, aggregate CSVs, query/source fingerprints and independent reconciliation.
 - Added independent Greenweez daily finance analysis and explicit missing-cost coverage.
-- Built the NEXUS static presentation with domain/date controls and aggregate CSV export.
+- Built the NEXUSENA static presentation with domain/date controls and aggregate CSV export.
 - Delivered a portable four-page Power BI source project with embedded synthetic data and provenance on every page.
 - Fixed native report overlaps and machine-specific data-path dependence in public output.
 - Corrected order-day labels across the public demo, native report and historical Streamlit tab.
@@ -30,7 +30,7 @@ Updated 3 November 2026. Non-commercial, English-language NEXUS analytics case s
 - Reconstructed the official 99,441-order Olist extract independently, with one order per fact row and source-file fingerprints. The principal purchase window contains 89,860 delivered orders.
 - Added observation-aware repeat-purchase cohorts, tie-preserving as-of customer policies, exact Shapley GMV decomposition, 1,000-replicate customer-cluster bootstrap, month-standardization and a full exploratory state FDR family.
 - Published review-timing sensitivity instead of presenting a selected-sample association as an intervention effect. Corrected the historical SQL notebook's unverified retention narrative; its code was not rerun.
-- Delivered twelve current NEXUS analytical figures and a separate nine-page portable Olist Power BI package, with original source attribution and CC BY-NC-SA 4.0 data/report terms.
+- Delivered twelve current NEXUSENA analytical figures and a separate nine-page portable Olist Power BI package, with original source attribution and CC BY-NC-SA 4.0 data/report terms.
 - Added a 86,950-origin customer duration ledger, distinct-purchase-day Kaplan–Meier estimates, pointwise Greenwood intervals and mature-horizon checks. Curves and intervals independently agree with SciPy's right-censored ECDF implementation.
 - Added product/category mix and within-portfolio concentration over 30,015 observed product IDs, with 1,504 missing-category lines retained and 17 untranslated-category lines flagged. Product keys and IDs remain local; published results contain only aggregates.
 - Added a delivery decision readout over 64,230 eligible orders in matched January–July windows, with independent raw denominator reconciliation, cluster uncertainty, common-support coverage and exact rate/mix decomposition. State burden priorities are paired with guardrails and a record-level investigation plan; no causal effect or revenue-loss claim is made.
@@ -43,11 +43,11 @@ Updated 3 November 2026. Non-commercial, English-language NEXUS analytics case s
 
 - Added the temporal forecasting study over 92,580 placed orders / 577 calendar days, independently reconciled from the raw order CSV. Thirty non-overlapping evaluation weeks compare three fixed candidates and a past-only selector. Future-outcome poisoning tests, independent ridge arithmetic, past-block interval calibration, MAE/RMSE/WAPE/MASE and paired moving-block uncertainty make prediction quality inspectable. The primary selector comparison does not demonstrate superiority. The new native forecasting page adds two disconnected tables; the research package now contains five reports, twelve figures, nine pages and sixteen tables.
 
-- Added an integrated NEXUS Research Studio with five evidence-backed study views, a recorded-forecast explorer, CSV export, fixed full-benchmark comparisons and a missing-rating assumption explorer. Distinct populations and interpretation limits stay beside each finding. The website now bundles historical public research separately from the synthetic commerce page, including reports, aggregate evidence, figures and the native BI download. Archive provenance and acceptance checks were updated to represent both surfaces truthfully. Browser rendering and assistive-technology behavior remain unverified.
+- Added an integrated NEXUSENA Research Studio with five evidence-backed study views, a recorded-forecast explorer, CSV export, fixed full-benchmark comparisons and a missing-rating assumption explorer. Distinct populations and interpretation limits stay beside each finding. The website now bundles historical public research separately from the synthetic commerce page, including reports, aggregate evidence, figures and the native BI download. Archive provenance and acceptance checks were updated to represent both surfaces truthfully. Browser rendering and assistive-technology behavior remain unverified.
 
 ## Source and brand evidence
 
-The official transparent PNG was compared byte-for-byte with the owner's mounted Google Drive `Logo/NEXUS_Identity_2_0/` asset, most recently for the [Commerce preview gallery](../powerbi/README.md#commerce-layout-gallery). SHA-256: `ebbdb363c523dcd88bcfa405be025e5b745419caaf57adb992b8ec1e85ed251e`.
+The official transparent PNG was compared byte-for-byte with the owner's mounted Google Drive `Logo/NEXUSENA_Identity_2_0/` asset, most recently on 30 December 2026. SHA-256: `fccc420e1586302e52120b709c2b7eab9720fd5e39af397f1ba0a3651f35180a`.
 
 [Historical BigQuery OIDC run](https://github.com/senanurcetin/nexus-commerce-intelligence/actions/runs/39071051381): successful authentication, eight pinned schemas and 62 required fields; E-Commerce US, Greenweez EU. This is metadata evidence, not a new data refresh. The previous source preflight preserved its byte cap: Greenweez passed the dry-run; E-Commerce raw events exceeded the 100 MB cap and no rows were downloaded. The cap was not raised.
 

@@ -118,7 +118,7 @@ class GreenweezBridgeTests(unittest.TestCase):
     def test_reject_joined_domains_wrong_source_unknown_manifest(self):
         base = manifest()
         for update in (
-            {"source_system": "nexus_lab_ga4"},
+            {"source_system": "nexusena_lab_ga4"},
             {"provenance": "verified"},
             {"schema_version": 99},
             {"row_counts": {"daily": 2}},

@@ -7,11 +7,11 @@ The dedicated Commerce Lab web stream has now been created by the owner and its 
 Source diagram:
 
 ~~~text
-Owned NEXUS Commerce Lab Vercel HTTPS website
+Owned NEXUSENA Commerce Lab Vercel HTTPS website
   → opt-in visitor consent (specific to NEW G-... Measurement ID)
   → optional ga4.js loads only AFTER explicit consent
   → custom lab_* events, never purchase/revenue
-  → dedicated NEXUS Commerce Lab GA4 PROPERTY
+  → dedicated NEXUSENA Commerce Lab GA4 PROPERTY
   → authorized read-only GA4 Data API (numeric PROPERTY ID)
   → target/google_measurement/lab_ga4_events.json (gitignored)
   → Streamlit "Commerce Lab · Test Events" tab
@@ -21,11 +21,11 @@ Personal portfolio GA4 (DO NOT MIX)
 Historical TheLook SQL sales facts (SEPARATE SOURCE)
 ~~~
 
-On 2026-10-16, the owner created a separate NEXUS Commerce Lab web stream and supplied the public Measurement ID `G-F0B2EQVC8M`. The Vercel production variable `NEXUS_GA4_MEASUREMENT_ID` was set only on the `nexus-commerce-lab` project, which was redeployed successfully. Verified public `/config.js` serves only the new ID and does not contain the legacy ToyStore ID. Build logs report **GA4 configured; consent required**. This establishes deployment configuration, **not confirmed Google Analytics data delivery**. Preserve both ToyStore and portfolio GA4 configurations.
+On 2026-10-16, the owner created a separate NEXUSENA Commerce Lab web stream and supplied the public Measurement ID `G-F0B2EQVC8M`. The Vercel production variable `NEXUS_GA4_MEASUREMENT_ID` was set only on the `nexus-commerce-lab` project, which was redeployed successfully. Verified public `/config.js` serves only the new ID and does not contain the legacy ToyStore ID. Build logs report **GA4 configured; consent required**. This establishes deployment configuration, **not confirmed Google Analytics data delivery**. Preserve both ToyStore and portfolio GA4 configurations.
 
 ## Step 1 — Register a new property and web stream
 
-In [Google Analytics](https://analytics.google.com/), use **Admin → Create → Property**. Give it the name `NEXUS Commerce Lab`; in the property create a **Web data stream** using the exact URL `https://nexus-commerce-lab.vercel.app/`, with the name `Commerce Lab Web`.
+In [Google Analytics](https://analytics.google.com/), use **Admin → Create → Property**. Give it the name `NEXUSENA Commerce Lab`; in the property create a **Web data stream** using the exact URL `https://nexus-commerce-lab.vercel.app/`, with the name `Commerce Lab Web`.
 
 Copy these **different** identifiers from the newly created property:
 

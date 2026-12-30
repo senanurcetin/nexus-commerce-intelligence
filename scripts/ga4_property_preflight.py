@@ -2,7 +2,7 @@
 
 No credentials are bundled. Reads Google Analytics Admin account summaries and
 web stream metadata to find an exact G-... Measurement ID + stream ID pair.
-Never selects a property merely because its display name resembles 'NEXUS'.
+Never selects a property merely because its display name resembles 'NEXUSENA'.
 The final Data API export stays under scripts.lab_ga4_events and is separate.
 """
 from __future__ import annotations

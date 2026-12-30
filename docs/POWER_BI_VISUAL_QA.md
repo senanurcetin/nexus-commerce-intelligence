@@ -4,7 +4,7 @@ The portable four-page synthetic and nine-page Olist reports are delivered as na
 
 ## Delivered report design
 
-Both distributed reports retain the official transparent NEXUS logo, midnight surfaces and cyan/lavender accents. Their 1280×720 canvases reserve separate rows for the title/source context, native slicers and scope note, KPI cards, charts, and analytical qualifications. Fourteen research slicers and four synthetic-report slicers are editable native objects. Generated `visual_design.json` receipts document every page and keep native runtime verification false.
+Both distributed reports retain the official transparent NEXUSENA logo, midnight surfaces and cyan/lavender accents. Their 1280×720 canvases reserve separate rows for the title/source context, native slicers and scope note, KPI cards, charts, and analytical qualifications. Fourteen research slicers and four synthetic-report slicers are editable native objects. Generated `visual_design.json` receipts document every page and keep native runtime verification false.
 
 | Research page | Authored filter scope | Analytical protection |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ The synthetic report's Source Assurance page filters its source registry; each o
 
 ## Verified in code
 
-- Official NEXUS logo is bundled and registered.
+- Official NEXUSENA logo is bundled and registered.
 - Microsoft schema-bearing report files validate against their published schemas.
 - Microsoft TOM deserializes both the four-table public and eight-table private TMDL models.
 - Microsoft TOM also deserializes the sixteen-table Olist model. The actual distributed archives pass `scripts.release_audit`; the acceptance preflight recognizes their embedded editable PBIP projects.

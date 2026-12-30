@@ -1,6 +1,6 @@
-# NEXUS Commerce Intelligence
+# NEXUSENA Commerce Intelligence
 
-<img src="branding/nexus_official_transparent.png" alt="NEXUS" width="260">
+<img src="branding/nexusena_official_transparent.png" alt="NEXUSENA" width="260">
 
 [![CI](https://github.com/senanurcetin/nexus-commerce-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/senanurcetin/nexus-commerce-intelligence/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -50,8 +50,8 @@ python -m scripts.serve_portfolio   # http://127.0.0.1:8787
 | --- | --- |
 | Analytical findings and charts | `target/analysis/REPORT.md` |
 | Validated KPI catalog and source coverage | `target/KPI_CATALOG.md`, `target/SOURCE_COVERAGE.md` |
-| Static NEXUS demo | `target/showcase/` |
-| Portable, four-page Power BI project | `target/powerbi-public/project/NEXUS_Commerce.pbip` |
+| Static NEXUSENA demo | `target/showcase/` |
+| Portable, four-page Power BI project | `target/powerbi-public/project/NEXUSENA_Commerce.pbip` |
 
 To rebuild the Olist study (the Kaggle CLI is only needed for the one-time download):
 
@@ -60,7 +60,7 @@ python -m scripts.fetch_olist --products                         # optional down
 python -m scripts.build_research --raw target/olist/raw --schemas  # all five studies, report bundle, native BI
 ```
 
-Output goes to `target/research/`, including `research_build.json` and `NEXUS_Olist_Research.zip`. `--schemas` validates against Microsoft's published JSON schemas (cached locally); omit it for a fully local build. A failed stage removes any stale success receipt and blocks BI export. A single study can be run with `python -m scripts.advanced_olist --raw target/olist/raw`. Raw files stay in ignored `target/`; source-file hashes, aggregate CSVs, eligibility and methods are recorded in [evidence](docs/advanced-analysis/evidence.json).
+Output goes to `target/research/`, including `research_build.json` and `NEXUSENA_Olist_Research.zip`. `--schemas` validates against Microsoft's published JSON schemas (cached locally); omit it for a fully local build. A failed stage removes any stale success receipt and blocks BI export. A single study can be run with `python -m scripts.advanced_olist --raw target/olist/raw`. Raw files stay in ignored `target/`; source-file hashes, aggregate CSVs, eligibility and methods are recorded in [evidence](docs/advanced-analysis/evidence.json).
 
 ## Details
 
@@ -102,7 +102,7 @@ flowchart LR
     EM --> A[Source-scoped analytical SQL]
     EM --> B[Validated aggregate bridges]
     GM --> B
-    A --> R[Findings, CSVs and NEXUS figures]
+    A --> R[Findings, CSVs and NEXUSENA figures]
     B --> P[Portable Power BI project]
     B --> W[Static portfolio demo]
     M[GA4 / GSC / Lighthouse] --> C[Independent measurement collectors]
@@ -115,8 +115,8 @@ BigQuery is the warehouse target; DuckDB reproduces both dbt projects locally. T
 
 ### Power BI
 
-- [Commerce package](powerbi/NEXUS_Commerce_Demo.zip): four native pages (Source Assurance, Historical E-Commerce, E-Commerce Sessions, Greenweez Finance). Aggregate rows are embedded in Power Query, so there are no machine-specific paths or cloud logins.
-- [Olist package](powerbi/NEXUS_Olist_Research.zip): nine pages with the public aggregates, all five reports, their CSV evidence and twelve NEXUS figures. Fourteen native slicers have explicit filter scopes; decomposition, risk denominators, pointwise uncertainty and four-method forecast exploration use editable native visuals. The review-selection study ships as a companion report without its own page. See the [visual design contract](docs/POWER_BI_VISUAL_QA.md).
+- [Commerce package](powerbi/NEXUSENA_Commerce_Demo.zip): four native pages (Source Assurance, Historical E-Commerce, E-Commerce Sessions, Greenweez Finance). Aggregate rows are embedded in Power Query, so there are no machine-specific paths or cloud logins.
+- [Olist package](powerbi/NEXUSENA_Olist_Research.zip): nine pages with the public aggregates, all five reports, their CSV evidence and twelve NEXUSENA figures. Fourteen native slicers have explicit filter scopes; decomposition, risk denominators, pointwise uncertainty and four-method forecast exploration use editable native visuals. The review-selection study ships as a companion report without its own page. See the [visual design contract](docs/POWER_BI_VISUAL_QA.md).
 - The seven-page private-source generator is `python -m scripts.build_powerbi`. The public exporter rejects external or unverified source snapshots and excludes account measurements and import audits.
 
 Microsoft JSON schema validation, native TOM/TMDL parsing, field bindings, geometry and portability are checked in code. See [Power BI delivery](powerbi/README.md).
@@ -152,13 +152,13 @@ models/                  E-Commerce staging, intermediate and mart contracts
 integrations/greenweez/   Independent finance/campaign dbt project
 scripts/                 Collectors, validation, analysis and portable builders
 tests/                   Counting, privacy, source and pipeline regressions
-showcase/                English-language static NEXUS presentation
+showcase/                English-language static NEXUSENA presentation
 powerbi/                 Editable report packages, theme, preview gallery and delivery guide
 dashboard/               Private-source Streamlit workspace
 storefront/              Separate consent-based test checkout lab
 notebooks/               Independent Olist analysis
 docs/                    Documentation index, studies, evidence and operational guides
-branding/                Canonical NEXUS logo and brand assets
+branding/                Canonical NEXUSENA logo and brand assets
 ```
 
 Running it costs nothing beyond local processing and static assets: no subscriptions, payment integration, custom domain, hosted service or scheduled refresh. Private cloud extraction is explicit and bounded.

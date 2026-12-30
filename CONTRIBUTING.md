@@ -1,4 +1,4 @@
-# Contributing to NEXUS Commerce Intelligence
+# Contributing to NEXUSENA Commerce Intelligence
 
 Contributions to dbt model correctness, documentation, reproducible SQL analyses and test coverage are welcome.
 

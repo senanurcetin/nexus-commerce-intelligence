@@ -1,7 +1,7 @@
-"""Verify NEXUS-generated PBIP source integrity without Power BI Desktop.
+"""Verify NEXUSENA-generated PBIP source integrity without Power BI Desktop.
 
 A PASS here means strictly that on-disk PBIP, semantic model and CSV artifacts
-agree with the documented 7-page NEXUS generator. It is NOT a Desktop render,
+agree with the documented 7-page NEXUSENA generator. It is NOT a Desktop render,
 model refresh, enterprise policy review or financial reconciliation.
 """
 from __future__ import annotations
@@ -37,7 +37,7 @@ def inspect(out: Path) -> dict:
         raise ValueError("Generator page identity is inconsistent")
     if (page_list.get("pageOrder") != expected_ids
             or page_list.get("activePageName") != expected_ids[0]):
-        raise ValueError("Seven-page order or active page differs from NEXUS contract")
+        raise ValueError("Seven-page order or active page differs from NEXUSENA contract")
     if {p.name for p in actual_pages.iterdir() if p.is_dir()} != set(expected_ids):
         raise ValueError("Old/unknown/missing Power BI page directories found")
     if set(p.name for p in (model_dir / "definition" / "tables").glob("*.tmdl")) != {
@@ -48,17 +48,17 @@ def inspect(out: Path) -> dict:
 
     report = _json(definition / "report.json")
     if report.get("themeCollection", {}).get("customTheme", {}).get("name") != BRAND_THEME_NAME:
-        raise ValueError("NEXUS custom theme registration missing")
+        raise ValueError("NEXUSENA custom theme registration missing")
     resources = report.get("resourcePackages", [])
     if len(resources) != 1 or {x.get("name") for x in resources[0].get("items", [])} != {
             BRAND_LOGO_NAME, BRAND_THEME_NAME}:
-        raise ValueError("NEXUS static resource manifest mismatch")
+        raise ValueError("NEXUSENA static resource manifest mismatch")
     resource_dir = report_dir / "StaticResources" / "RegisteredResources"
     if (not (resource_dir / BRAND_LOGO_NAME).is_file()
             or not (resource_dir / BRAND_THEME_NAME).is_file()):
-        raise ValueError("NEXUS theme or logo asset missing")
+        raise ValueError("NEXUSENA theme or logo asset missing")
     if not (resource_dir / BRAND_LOGO_NAME).read_bytes():
-        raise ValueError("NEXUS image asset empty")
+        raise ValueError("NEXUSENA image asset empty")
 
     for name, fields in TABLES.items():
         with (out / "marts" / (name + ".csv")).open(
@@ -90,15 +90,15 @@ def inspect(out: Path) -> dict:
         if len(visuals) != expected_count:
             raise ValueError("Page visual count differs from generator")
         if {p.parent.name for p in visuals} != {
-                "nexus_brand_logo", *[f"{n:020x}" for n in range(1, expected_count)]}:
+                "nexusena_brand_logo", *[f"{n:020x}" for n in range(1, expected_count)]}:
             raise ValueError("Stale or unexpected generated visual ID")
-        logo = _json(pdir / "visuals" / "nexus_brand_logo" / "visual.json")
+        logo = _json(pdir / "visuals" / "nexusena_brand_logo" / "visual.json")
         if (logo.get("visual", {}).get("visualType") != "image"
                 or logo["visual"]["objects"]["image"][0]["properties"]["sourceFile"]
                 ["image"]["url"]["expr"]["ResourcePackageItem"]["ItemName"] != BRAND_LOGO_NAME):
             raise ValueError("Missing official logo visual reference")
         for vpath in visuals:
-            if vpath.parent.name == "nexus_brand_logo":
+            if vpath.parent.name == "nexusena_brand_logo":
                 continue
             visual = _json(vpath)["visual"]
             roles = visual.get("query", {}).get("queryState", {})

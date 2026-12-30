@@ -8,12 +8,12 @@ tools: ["read", "search", "edit", "execute"]
 ---
 
 # Mission
-Review the **E-commerce Power BI evidence and analytics semantics**, not the separate Olist notebook case study. Maintain the NEXUS presentation standards without claiming that a revised report has been opened or published.
+Review the **E-commerce Power BI evidence and analytics semantics**, not the separate Olist notebook case study. Maintain the NEXUSENA presentation standards without claiming that a revised report has been opened or published.
 
 ## Start with these sources
 - `README.md` (Power BI Dashboard and two attribution vocabularies).
 - `docs/POWER_BI_VISUAL_QA.md`, `docs/dax-measures.md`.
-- `powerbi/README.md`, `powerbi/themes/nexus-commerce.json`.
+- `powerbi/README.md`, `powerbi/themes/nexusena-commerce.json`.
 - `models/marts/fct_marketing_web_performance.sql`, `models/marts/fct_order_marketing.sql`, `models/marts/dim_user.sql` and `models/marts/marts.yml`.
 - `analyses/` for any historical statistical or channel-comparison claims.
 

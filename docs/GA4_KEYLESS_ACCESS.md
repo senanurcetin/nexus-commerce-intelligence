@@ -1,8 +1,8 @@
-# NEXUS Commerce Lab — keyless GA4 from Windows
+# NEXUSENA Commerce Lab — keyless GA4 from Windows
 
 ## Existing access
 
-Analytics Viewer on the NEXUS Commerce Lab property is separate from Google Cloud service account IAM.
+Analytics Viewer on the NEXUSENA Commerce Lab property is separate from Google Cloud service account IAM.
 The current gcloud principal lacks iam.serviceAccounts.getAccessToken on nexus-commerce-lab@workintech-working.iam.gserviceaccount.com.
 The previously uploaded service-account private key is considered compromised and must be revoked.
 

@@ -1,6 +1,6 @@
 # Olist delivery: comparable periods, composition and review priorities
 
-Decision: **where should an analyst begin a delivery root-cause review?** This historical diagnostic uses the [official Olist public extract](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), independently of E-Commerce/Greenweez and independently of review-response selection. Derived CSVs, figures and the data-containing Olist BI report retain [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). NEXUS authored the transformations; no endorsement is implied.
+Decision: **where should an analyst begin a delivery root-cause review?** This historical diagnostic uses the [official Olist public extract](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), independently of E-Commerce/Greenweez and independently of review-response selection. Derived CSVs, figures and the data-containing Olist BI report retain [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). NEXUSENA authored the transformations; no endorsement is implied.
 
 ## Readout
 

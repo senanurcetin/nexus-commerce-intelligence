@@ -31,15 +31,15 @@ class NativeVisualDesign(unittest.TestCase):
     def test_forecast_date_and_method_have_different_declared_filter_targets(self):
         page='olist_forecasting';v=self.visuals(page);rules=self.interactions(page)
         plot='00000000000000000004';bars='00000000000000000005';card='00000000000000000001'
-        self.assertEqual(rules['nexus_filter_1',plot],'DataFilter')
-        self.assertEqual(rules['nexus_filter_1',card],'NoFilter')
-        self.assertEqual(rules['nexus_filter_2',plot],'DataFilter')
-        self.assertEqual(rules['nexus_filter_2',card],'DataFilter')
-        self.assertEqual(rules['nexus_filter_2',bars],'NoFilter')
-        self.assertEqual(rules[bars,'nexus_filter_2'],'NoFilter')
-        self.assertIn("'Past-MAE selector'",json.dumps(v['nexus_filter_2']))
-        self.assertTrue(v['nexus_filter_2']['visual']['objects']['selection'][0]['properties']['singleSelect']['expr']['Literal']['Value']=='true')
-        self.assertEqual(v['nexus_filter_1']['position']['height'],80)
+        self.assertEqual(rules['nexusena_filter_1',plot],'DataFilter')
+        self.assertEqual(rules['nexusena_filter_1',card],'NoFilter')
+        self.assertEqual(rules['nexusena_filter_2',plot],'DataFilter')
+        self.assertEqual(rules['nexusena_filter_2',card],'DataFilter')
+        self.assertEqual(rules['nexusena_filter_2',bars],'NoFilter')
+        self.assertEqual(rules[bars,'nexusena_filter_2'],'NoFilter')
+        self.assertIn("'Past-MAE selector'",json.dumps(v['nexusena_filter_2']))
+        self.assertTrue(v['nexusena_filter_2']['visual']['objects']['selection'][0]['properties']['singleSelect']['expr']['Literal']['Value']=='true')
+        self.assertEqual(v['nexusena_filter_1']['position']['height'],80)
 
     def test_all_four_method_curves_are_available_without_summing_duplicated_actuals(self):
         source=pd.read_csv(ROOT/'docs/advanced-analysis/forecast_daily.csv');source=source[source.phase=='evaluation']
@@ -55,17 +55,17 @@ class NativeVisualDesign(unittest.TestCase):
 
     def test_fixed_association_and_operations_estimates_are_not_subgroup_recalculations(self):
         delivery=self.visuals('olist_delivery')
-        self.assertIn('may follow purchase cutoff',json.dumps(delivery['nexus_metric_note']))
+        self.assertIn('may follow purchase cutoff',json.dumps(delivery['nexusena_metric_note']))
         self.assertIn('Retrospective',json.dumps(delivery['context']))
         rules=self.interactions('olist_delivery')
-        for name in ('nexus_filter_1','nexus_filter_2'):
+        for name in ('nexusena_filter_1','nexusena_filter_2'):
             self.assertEqual(rules[name,'00000000000000000001'],'NoFilter')
         for formula,_ in MEASURES['Association'].values():
             self.assertIn('100 *',formula);self.assertIn('REMOVEFILTERS(Association)',formula)
         rules=self.interactions('olist_operations')
-        self.assertEqual(rules['nexus_filter_1','00000000000000000004'],'DataFilter')
-        self.assertEqual(rules['nexus_filter_2','00000000000000000004'],'NoFilter')
-        self.assertEqual(rules['nexus_filter_2','00000000000000000005'],'DataFilter')
+        self.assertEqual(rules['nexusena_filter_1','00000000000000000004'],'DataFilter')
+        self.assertEqual(rules['nexusena_filter_2','00000000000000000004'],'NoFilter')
+        self.assertEqual(rules['nexusena_filter_2','00000000000000000005'],'DataFilter')
 
     def test_retention_totals_number_formats_and_uncertainty_are_preserved(self):
         cohort=(self.model/'Cohorts.tmdl').read_text()
@@ -85,7 +85,7 @@ class NativeVisualDesign(unittest.TestCase):
         self.assertEqual(v['00000000000000000001']['visual']['visualType'],'stackedColumnChart')
         self.assertEqual(len(v['00000000000000000001']['visual']['query']['queryState']['Y']['projections']),3)
         self.assertEqual(v['00000000000000000002']['visual']['visualType'],'tableEx')
-        self.assertIn('adjacent-month',json.dumps(v['nexus_metric_note']).lower())
+        self.assertIn('adjacent-month',json.dumps(v['nexusena_metric_note']).lower())
 
     def test_build_is_idempotent_and_never_adds_cross_source_relationships(self):
         before={p.relative_to(self.project.parent).as_posix():p.read_bytes() for p in self.project.parent.rglob('*') if p.is_file()}

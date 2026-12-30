@@ -1,4 +1,4 @@
-"""NEXUS Power BI reproducibility and source-governance integration tests."""
+"""NEXUSENA Power BI reproducibility and source-governance integration tests."""
 import csv
 import json
 from pathlib import Path
@@ -45,7 +45,7 @@ class PBIPBuildTests(unittest.TestCase):
             logo = registered_dir / BRAND_LOGO_NAME
             self.assertTrue(logo.is_file())
             self.assertEqual(logo.read_bytes(),
-                             (ROOT / "branding/nexus_official_transparent.png").read_bytes())
+                             (ROOT / "branding/nexusena_official_transparent.png").read_bytes())
             theme = json.loads((registered_dir / BRAND_THEME_NAME).read_text())
             self.assertEqual(theme["name"], BRAND_THEME_NAME)
             report_def = json.loads((report_dir / "definition/report.json").read_text())
@@ -70,7 +70,7 @@ class PBIPBuildTests(unittest.TestCase):
                                  1 + len(page["cards"]) + len(page["charts"]))
             for page in PAGES:
                 pdir = project / f"{MODEL_NAME}.Report" / "definition/pages" / page["id"]
-                brand = json.loads((pdir / "visuals/nexus_brand_logo/visual.json").read_text())
+                brand = json.loads((pdir / "visuals/nexusena_brand_logo/visual.json").read_text())
                 self.assertEqual(brand["visual"]["visualType"], "image")
                 item = brand["visual"]["objects"]["image"][0]["properties"]["sourceFile"]["image"]
                 self.assertEqual(item["url"]["expr"]["ResourcePackageItem"]["ItemName"],

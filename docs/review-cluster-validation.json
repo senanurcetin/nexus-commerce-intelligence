@@ -17,7 +17,7 @@
     "raw/olist_customers_dataset.csv": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
     "raw/olist_order_items_dataset.csv": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
     "raw/olist_order_reviews_dataset.csv": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
-    "published/review_selection_evidence.json": "2319c1a0fd39bd588522541852bb21a2d16aa5b14c0ce22816690b8c2ed03d83",
+    "published/review_selection_evidence.json": "57a8cc47acca2de1a9067c4eaf8a387f03a0b1ef755da063b0758429319f59c7",
     "published/review_groups.csv": "b8c2507a3725468550ec6a8ec95c1c7935e8ea39339cfe0c3b95d8dcf6729043",
     "published/review_summary.csv": "786da1fc1f9d2d109bc1cf62a62f5545e56eb1078e99e5458d0e17da30874e48",
     "published/review_availability.csv": "e83df67d3cc87b8a3569ba6fb6c4609b860fce376dc5b1d61479102455dc9d51",
@@ -80,5 +80,12 @@
     ],
     "customer_cluster_sampling_intervals_replayed": true
   },
-  "inputs_stable_during_validation": true
+  "inputs_stable_during_validation": true,
+  "presentation_refresh": {
+    "date": "2026-12-30",
+    "previous_input_sha256": {
+      "published/review_selection_evidence.json": "2319c1a0fd39bd588522541852bb21a2d16aa5b14c0ce22816690b8c2ed03d83"
+    },
+    "note": "NEXUSENA rename: only the implementation fingerprint and a disclosure note changed in this input. The audit was not re-run from the raw Olist files."
+  }
 }

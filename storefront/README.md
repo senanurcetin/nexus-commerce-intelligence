@@ -1,10 +1,10 @@
-# NEXUS Commerce Lab — Controlled Test Storefront
+# NEXUSENA Commerce Lab — Controlled Test Storefront
 
 **Purpose:** A controlled, independently deployable storefront for **real browser interaction studies, voluntary GA4 measurements and Lighthouse performance audits**. It is not a payment-accepting commerce business and does not generate the legacy TheLook historical order records.
 
 ## Local Windows start (no npm install or paid plan)
 
-From a local checkout of the NEXUS Commerce Intelligence GitHub repository:
+From a local checkout of the NEXUSENA Commerce Intelligence GitHub repository:
 
 ~~~cmd
 cd /d C:\Users\MONSTER\E-commerce

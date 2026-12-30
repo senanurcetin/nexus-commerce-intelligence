@@ -57,7 +57,7 @@ def render(root=ROOT):
             'reversed_delivery_rows': observed_operations['reversed_delivery_rows'],
             'duration_eligible_rows': observed_operations['duration_eligible_rows']},
         'causal_effect_or_operational_utility_certified':False,'native_bi_acceptance':'HOLD'}
-    text=f'''# NEXUS: executive analytical readout
+    text=f'''# NEXUSENA: executive analytical readout
 
 The portfolio demonstrates source reconciliation, uncertainty analysis and decision discipline. Its evidence supports targeted investigation and future validation. It does not establish current business performance, causal intervention benefits or deployable forecasts. Historical public Olist, private main-source observations and synthetic demo fixtures are separate populations; their orders, customers and totals must not be added.
 

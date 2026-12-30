@@ -1,4 +1,4 @@
-"""Explicit, on-demand PageSpeed audit from a locally running NEXUS dashboard.
+"""Explicit, on-demand PageSpeed audit from a locally running NEXUSENA dashboard.
 
 This is a user-triggered operation, never an automatic monitoring loop.
 Only Google's PageSpeed Insights API is called, no credentials are stored, and

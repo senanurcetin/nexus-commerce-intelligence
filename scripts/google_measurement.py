@@ -60,7 +60,7 @@ def lab_access_token(scope: str) -> str:
     if not method:
         return access_token(scope)
     if method != "1" or scope != GA4_SCOPE:
-        raise ValueError("Unsupported NEXUS GA4 keyless auth configuration")
+        raise ValueError("Unsupported NEXUSENA GA4 keyless auth configuration")
     try:
         # On Windows, gcloud is normally a PowerShell wrapper. Subprocess
         # must invoke the actual .cmd executable, not the shell alias.

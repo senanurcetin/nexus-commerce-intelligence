@@ -1,7 +1,7 @@
 # Original Greenweez Google Sheets — source observations, not certified finance
 
 This is a **separate authenticated source-observation product** inside the
-NEXUS Commerce Intelligence product repository. It does NOT alter the original Greenweez dbt models
+NEXUSENA Commerce Intelligence product repository. It does NOT alter the original Greenweez dbt models
 or certify their finances.
 
 The authorized owner account exposes two Google Sheets workbooks:
@@ -56,7 +56,7 @@ not GA4 sessions or conversions.
 
 ## Dashboard
 
-The existing local NEXUS Streamlit dashboard gains a separate
+The existing local NEXUSENA Streamlit dashboard gains a separate
 **Greenweez · Source Sheets** tab, next to Greenweez · Finance.
 
 - The original dbt Greenweez finance module remains isolated.
@@ -72,7 +72,7 @@ Run a local source audit after the authorized owner import:
 
 ~~~cmd
 cd /d C:\Users\MONSTER\E-commerce
-python -m scripts.nexus_workspace status
+python -m scripts.nexusena_workspace status
 python -m streamlit run dashboard\google_marketing_app.py
 ~~~
 
@@ -80,7 +80,7 @@ python -m streamlit run dashboard\google_marketing_app.py
 
 - [x] Two source workbooks verified accessible via the owner's authorized account
 - [x] Aggregate-only schema and source-grain / count validation implemented
-- [x] Separate NEXUS UI and source audit entry (no financial cross-joins)
+- [x] Separate NEXUSENA UI and source audit entry (no financial cross-joins)
 - [ ] Full authorized spreadsheet aggregation imported on owner's machine
 - [ ] Source worksheet row coverage, duplicate IDs and empty values reviewed
 - [ ] Independent reconciliation of turnover, cost, refunds, currency and

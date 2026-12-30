@@ -240,9 +240,9 @@ def figures(tables: dict, summary: dict, out: Path) -> None:
     plt.rcParams.update({"figure.facecolor":"#0B0F19", "axes.facecolor":"#0B0F19",
         "text.color":"#EDF2F8", "axes.labelcolor":"#B9C5CE", "xtick.color":"#B9C5CE",
         "ytick.color":"#B9C5CE", "axes.edgecolor":"#334155", "font.size":10})
-    logo = plt.imread(ROOT / "branding/nexus_official_transparent.png")
+    logo = plt.imread(ROOT / "branding/nexusena_official_transparent.png")
     def save(fig, name, note, *, left=.12):
-        fig.text(.05,.96,"NEXUS  /  OLIST RESEARCH",color="#00E0FF",fontsize=11)
+        fig.text(.05,.96,"NEXUSENA  /  OLIST RESEARCH",color="#00E0FF",fontsize=11)
         axlogo = fig.add_axes([.79,.905,.16,.075]); axlogo.imshow(logo); axlogo.axis("off")
         fig.text(.05,.025,note,color="#B9C5CE",fontsize=9)
         fig.subplots_adjust(top=.83,bottom=.18,left=left,right=.95)
@@ -290,9 +290,9 @@ def write_report(tables: dict, evidence: dict, out: Path) -> None:
                   if s['month_standardized_risk_difference'] is not None else 'not estimable')
     text=f"""# Olist: repeat purchase, value drivers and delivery experience
 
-This independent historical study uses the [official Olist public dataset]({SOURCE}), licensed CC BY-NC-SA 4.0. It is a non-commercial NEXUS portfolio analysis. It is never combined with E-Commerce, Greenweez or GA4 populations.
+This independent historical study uses the [official Olist public dataset]({SOURCE}), licensed CC BY-NC-SA 4.0. It is a non-commercial NEXUSENA portfolio analysis. It is never combined with E-Commerce, Greenweez or GA4 populations.
 
-Olist-derived aggregate CSVs, figures and the data-containing Olist BI package retain [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). NEXUS authored the analytical transformations; Olist does not endorse this study. Software code follows the repository's separate license.
+Olist-derived aggregate CSVs, figures and the data-containing Olist BI package retain [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). NEXUSENA authored the analytical transformations; Olist does not endorse this study. Software code follows the repository's separate license.
 
 ## Results and decisions
 

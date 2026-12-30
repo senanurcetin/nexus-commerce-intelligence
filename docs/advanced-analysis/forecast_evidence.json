@@ -68,7 +68,7 @@
     "limitations": "rolling calibration is descriptive under dependence/drift; no guaranteed 90% coverage, live ingestion timestamps, future deployment performance, causal effect, or revenue forecast"
   },
   "protocol_sha256": "deac03bb1241684cf7ea947d4b9ee2965e9984555bb8588da43a511b87bb68e9",
-  "implementation_sha256": "39a7eff9837850719dacec0a7128fb264015082ee9ed3c2c932dcd2ca027fd55",
+  "implementation_sha256": "b695282e170c99c295d4fdd1b5ac79c91ca74e61135c350d1a871282f843e544",
   "query_sha256": "c28b0364f3b0d2182af65aaca9d00570dc6305ff20b1342b1c6443e39e9b6bbf",
   "order_fact_sql_sha256": "e589e02701489e4cd0b0f8d65067cf7c24f60e0a786997d0723050b61f215de6",
   "raw_daily_counts_reconciled": true,
@@ -171,5 +171,10 @@
   ],
   "guaranteed_temporal_coverage": false,
   "real_ingestion_times_verified": false,
-  "native_engine_executed": false
+  "native_engine_executed": false,
+  "presentation_refresh": {
+    "date": "2026-12-30",
+    "analysis_implementation_sha256": "39a7eff9837850719dacec0a7128fb264015082ee9ed3c2c932dcd2ca027fd55",
+    "note": "NEXUSENA rename: only brand labels and the logo path changed in this script. Figures were redrawn from the committed aggregate CSVs; the aggregates were not recomputed from the raw Olist inputs."
+  }
 }

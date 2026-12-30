@@ -140,8 +140,8 @@ def present(tables,summary,out):
     plt.rcParams.update({'figure.facecolor':'#0B0F19','axes.facecolor':'#0B0F19','text.color':'#EDF2F8',
         'axes.labelcolor':'#B9C5CE','xtick.color':'#B9C5CE','ytick.color':'#B9C5CE','axes.edgecolor':'#334155','font.size':10})
     def save(fig,name,note,left=.12):
-        fig.text(.05,.96,'NEXUS / OLIST CUSTOMER & PORTFOLIO',color='#00E0FF',fontsize=11)
-        logo=fig.add_axes([.79,.91,.16,.07]);logo.imshow(plt.imread(ROOT/'branding/nexus_official_transparent.png'));logo.axis('off')
+        fig.text(.05,.96,'NEXUSENA / OLIST CUSTOMER & PORTFOLIO',color='#00E0FF',fontsize=11)
+        logo=fig.add_axes([.79,.91,.16,.07]);logo.imshow(plt.imread(ROOT/'branding/nexusena_official_transparent.png'));logo.axis('off')
         fig.text(.05,.025,note,color='#B9C5CE',fontsize=9)
         fig.subplots_adjust(top=.84,bottom=.18,left=left,right=.95)
         fig.savefig(out/name,dpi=160,facecolor=fig.get_facecolor());plt.close(fig)
@@ -163,7 +163,7 @@ def present(tables,summary,out):
               if pd.notna(r['ci_low']) and pd.notna(r['ci_high']) else 'not estimable at this boundary')
     report=f'''# Olist: repeat-purchase timing and portfolio concentration
 
-Independent extension of the [controlled Olist study](REPORT.md), using the same delivered positive-item-GMV purchase window. Source: [Olist public data]({SOURCE}). All derived CSVs, figures and the data-containing Olist BI package retain [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). NEXUS authored the transformations; no endorsement by Olist is implied. E-Commerce and Greenweez populations remain separate.
+Independent extension of the [controlled Olist study](REPORT.md), using the same delivered positive-item-GMV purchase window. Source: [Olist public data]({SOURCE}). All derived CSVs, figures and the data-containing Olist BI package retain [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). NEXUSENA authored the transformations; no endorsement by Olist is implied. E-Commerce and Greenweez populations remain separate.
 
 ## Findings and implications
 

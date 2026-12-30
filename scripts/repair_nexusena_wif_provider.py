@@ -1,11 +1,11 @@
-"""Update existing NEXUS GitHub Actions WIF provider variables, nothing else.
+"""Update existing NEXUSENA GitHub Actions WIF provider variables, nothing else.
 
-Run: python scripts/repair_nexus_wif_provider.py --apply
+Run: python scripts/repair_nexusena_wif_provider.py --apply
 Requires: GitHub CLI authenticated as a repository administrator ('gh auth login').
 
 The script scans existing repository and Environment variable scopes. It only
 updates GCP_WIF_PROVIDER when its value exactly matches the incorrect
-nexus-main provider resource. It never creates variables or environments,
+nexusena-main provider resource. It never creates variables or environments,
 changes other settings, or grants Google Cloud IAM permissions.
 """
 from __future__ import annotations
@@ -22,7 +22,7 @@ BASE = (
     "projects/566421350777/locations/global/"
     "workloadIdentityPools/nexus-gha/providers/"
 )
-OLD_PROVIDER = BASE + "nexus-main"
+OLD_PROVIDER = BASE + "nexusena-main"
 NEW_PROVIDER = BASE + "nexus-github-main"
 VARIABLE = "GCP_WIF_PROVIDER"
 

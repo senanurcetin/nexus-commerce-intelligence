@@ -1,9 +1,9 @@
-# NEXUS Commerce — reproducible native Power BI PBIP pipeline
+# NEXUSENA Commerce — reproducible native Power BI PBIP pipeline
 
-## Registered NEXUS brand assets
+## Registered NEXUSENA brand assets
 
 The PBIP generator automatically copies the original owner-approved
-`branding/nexus_official_transparent.png` into the report's
+`branding/nexusena_official_transparent.png` into the report's
 `StaticResources/RegisteredResources` folder, registers a native image visual
 on **each of the seven pages**, packages the dark navy/cyan/purple theme and
 points `definition/report.json` at that registered custom theme. The PNG asset
@@ -25,7 +25,7 @@ requiring an unknown old PBIX. It uses Microsoft-supported folder structures,
 but Power BI Desktop is required to inspect/render/refresh the result.
 
 **No simulated transactions are added.** The pipeline reads source-qualified
-aggregate-only JSON produced by the independently validated NEXUS
+aggregate-only JSON produced by the independently validated NEXUSENA
 E-Commerce/Greenweez/Commerce Lab source adapters.
 
 Read from:
@@ -43,20 +43,20 @@ revenue. A missing source must not be interpreted as zero business activity.
 ~~~cmd
 cd /d C:\Users\MONSTER\E-commerce
 python -m pip install -r dashboard\requirements.txt
-python -m scripts.nexus_workspace status
+python -m scripts.nexusena_workspace status
 python -m scripts.build_powerbi
 ~~~
 
 Open this locally generated file in Power BI Desktop:
 
 ~~~text
-C:\Users\MONSTER\E-commerce\target\powerbi\project\NEXUS_Commerce.pbip
+C:\Users\MONSTER\E-commerce\target\powerbi\project\NEXUSENA_Commerce.pbip
 ~~~
 
 The project contains:
-- \`NEXUS_Commerce.SemanticModel/definition/\` with a TMDL model and
+- \`NEXUSENA_Commerce.SemanticModel/definition/\` with a TMDL model and
   seven fully source-isolated import tables.
-- \`NEXUS_Commerce.Report/definition/\` with seven source-specific PBIR report
+- \`NEXUSENA_Commerce.Report/definition/\` with seven source-specific PBIR report
   pages and ready-defined native card / line / column / table visuals.
 - \`target/powerbi/marts/\` with seven **local gitignored CSV sources**.
 - \`target/powerbi/build_evidence.json\` capturing row counts, source
@@ -85,11 +85,11 @@ no inferred campaign attribution, no blended cross-business ROAS/CAC, and no
 currency conversions. Even technically validated external finance data are
 not claimed source-accounted.
 
-## NEXUS visual theme
+## NEXUSENA visual theme
 
 After opening the generated PBIP, select **View → Themes → Browse for themes**
 and import:
-\`powerbi/themes/nexus-commerce.json\`
+\`powerbi/themes/nexusena-commerce.json\`
 
 This is the same navy/cyan/purple design family as the Streamlit dashboard.
 Actual Power BI Desktop render and visual background overrides remain
@@ -161,7 +161,7 @@ After `python -m scripts.build_powerbi`, run:
 python -m scripts.powerbi_structure_audit --out target/powerbi
 ```
 
-This verifies exactly seven page directories, required NEXUS logo/theme assets,
+This verifies exactly seven page directories, required NEXUSENA logo/theme assets,
 semantic model tables, scoped DAX measure references, CSV headings, and every
 visual binding. Legacy pages, missing resources, cross-business table bindings
 and falsely verified build evidence fail closed. The audit emits only structure

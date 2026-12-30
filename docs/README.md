@@ -1,6 +1,6 @@
 # Documentation map
 
-<img src="../branding/nexus_official_transparent.png" alt="NEXUS" width="180">
+<img src="../branding/nexusena_official_transparent.png" alt="NEXUSENA" width="180">
 
 | Reader task | Start here |
 | --- | --- |
@@ -25,8 +25,8 @@ The packaged static website also includes a separate historical Research Studio;
 - [Power BI delivery](../powerbi/README.md)
 - [Power BI verification boundary](POWER_BI_VISUAL_QA.md)
 - [Final portable-artifact readiness](RELEASE_READINESS.md)
-- [Historical mart adapter](NEXUS_HISTORICAL_MART_BRIDGE.md)
-- [Unified source contract](NEXUS_UNIFIED_COMMERCE_PLAN.md)
+- [Historical mart adapter](NEXUSENA_HISTORICAL_MART_BRIDGE.md)
+- [Unified source contract](NEXUSENA_UNIFIED_COMMERCE_PLAN.md)
 
 ## Operational runbooks
 
@@ -36,7 +36,7 @@ These describe optional private-source workflows; they are not evidence that a f
 - [Google measurement integration](GOOGLE_MEASUREMENT_INTEGRATION.md)
 - [GA4 keyless access](GA4_KEYLESS_ACCESS.md)
 - [GA4 lab events](GA4_LAB_EVENT_REPORTING.md)
-- [Source workspace audit/import](NEXUS_WORKSPACE_SOURCE_AUDIT.md)
+- [Source workspace audit/import](NEXUSENA_WORKSPACE_SOURCE_AUDIT.md)
 - [Greenweez Sheets evidence](GREENWEEZ_SOURCE_SHEETS_EVIDENCE.md)
 - [Repository migration](REPOSITORY_CONSOLIDATION.md)
 - [Notebook storage evidence](NOTEBOOK_STORAGE_AUDIT.md)

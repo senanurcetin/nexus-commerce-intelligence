@@ -47,10 +47,10 @@ def layout_public_pages(page_dir, pages):
         logo["position"].update(x=1034, y=28, width=206, height=62)
         visuals["public_title"]["position"].update(x=36, y=49, width=920, height=52)
         visuals["public_context"]["position"].update(x=36, y=24, width=760, height=24)
-        visuals["nexus_filter_1"]["position"].update(x=904, y=105, width=336, height=92)
-        visuals["nexus_metric_note"]["position"].update(x=36, y=674, width=1204, height=38)
+        visuals["nexusena_filter_1"]["position"].update(x=904, y=105, width=336, height=92)
+        visuals["nexusena_metric_note"]["position"].update(x=36, y=674, width=1204, height=38)
 
-        scope = visuals["nexus_filter_scope"]
+        scope = visuals["nexusena_filter_scope"]
         scope["position"].update(x=36, y=117, width=820, height=65)
         for paragraph in scope["visual"]["objects"]["general"][0]["properties"]["paragraphs"]:
             paragraph["textRuns"][0]["textStyle"]["fontSize"] = "13px"
@@ -113,7 +113,7 @@ def create(root: Path = ROOT, out: Path | None = None) -> dict:
         # Keep the public/synthetic qualification visible on every page.
         for name, text, y, size, color in (
             ("public_title", page["title"].split(" · ", 1)[-1], 49, "34px", "#EDF2F8"),
-            ("public_context", "NEXUS COMMERCE   /   SYNTHETIC DATA PORTFOLIO", 24, "12px", "#8F9BFF"),
+            ("public_context", "NEXUSENA COMMERCE   /   SYNTHETIC DATA PORTFOLIO", 24, "12px", "#8F9BFF"),
         ):
             textbox = {
                 "$schema": SCHEMA_ROOT + "item/report/definition/visualContainer/2.7.0/schema.json",

@@ -109,7 +109,7 @@ jobs:
       - name: Install open-source dashboard dependencies
         run: pip install -r dashboard/requirements.txt
 
-      - name: Build reproducible native NEXUS Power BI PBIP and verify source isolation
+      - name: Build reproducible native NEXUSENA Power BI PBIP and verify source isolation
         run: |
           python -m unittest discover -s tests -p 'test_build_powerbi.py' -v
           python -m scripts.build_powerbi --out target/powerbi
@@ -117,13 +117,13 @@ jobs:
           python -m unittest discover -s tests -p 'test_powerbi_structure_audit.py' -v
           python -m scripts.powerbi_structure_audit --out target/powerbi
 
-      - name: Static Python correctness check for NEXUS core, dashboard and integration
+      - name: Static Python correctness check for NEXUSENA core, dashboard and integration
         run: |
           python -m pip install 'ruff>=0.10,<1'
           ruff check --select E9,F821,F822,F823 scripts/build_powerbi.py scripts/powerbi_structure_audit.py scripts/verify_offline_pipeline.py dashboard/google_marketing_app.py dashboard/greenweez_finance.py tests/smoke_google_marketing_app.py
 
       - name: Compile dashboard source
-        run: python -m py_compile dashboard/google_marketing_app.py dashboard/greenweez_finance.py scripts/google_dashboard_data.py scripts/lab_ga4_events.py scripts/greenweez_bridge.py scripts/ecommerce_marts_bridge.py dashboard/ecommerce_historical.py scripts/nexus_workspace.py scripts/greenweez_sheets_observed.py scripts/greenweez_import_audit.py dashboard/greenweez_sheets.py dashboard/nexus_theme.py scripts/ga4_property_preflight.py scripts/powerbi_acceptance.py scripts/build_powerbi.py
+        run: python -m py_compile dashboard/google_marketing_app.py dashboard/greenweez_finance.py scripts/google_dashboard_data.py scripts/lab_ga4_events.py scripts/greenweez_bridge.py scripts/ecommerce_marts_bridge.py dashboard/ecommerce_historical.py scripts/nexusena_workspace.py scripts/greenweez_sheets_observed.py scripts/greenweez_import_audit.py dashboard/greenweez_sheets.py dashboard/nexusena_theme.py scripts/ga4_property_preflight.py scripts/powerbi_acceptance.py scripts/build_powerbi.py
 
       - name: Validate local Chrome Lighthouse JSON parser
         run: python -m unittest discover -s tests -p 'test_local_lighthouse.py' -v
@@ -134,11 +134,11 @@ jobs:
       - name: Validate historical E-Commerce mart aggregation and source isolation
         run: python -m unittest discover -s tests -p 'test_ecommerce_marts_bridge.py' -v
 
-      - name: Enforce single NEXUS repository identity and no Greenweez upstream links
+      - name: Enforce single NEXUSENA repository identity and no Greenweez upstream links
         run: python -m unittest discover -s tests -p 'test_single_repo_identity.py' -v
 
-      - name: Validate nine-source NEXUS audit and staged source publishing
-        run: python -m unittest discover -s tests -p 'test_nexus_workspace.py' -v
+      - name: Validate nine-source NEXUSENA audit and staged source publishing
+        run: python -m unittest discover -s tests -p 'test_nexusena_workspace.py' -v
 
       - name: Validate private Greenweez import audit and PBIP evidence
         run: python -m unittest discover -s tests -p 'test_greenweez_import_audit.py' -v
@@ -163,8 +163,8 @@ jobs:
           python -m unittest discover -s tests -p 'test_repo_hygiene_guard.py' -v
           python -m scripts.repo_hygiene_guard
 
-      - name: Test safe bulk repair for NEXUS WIF provider variables (offline)
-        run: python -m unittest discover -s tests -p 'test_repair_nexus_wif_provider.py' -v
+      - name: Test safe bulk repair for NEXUSENA WIF provider variables (offline)
+        run: python -m unittest discover -s tests -p 'test_repair_nexusena_wif_provider.py' -v
 
       - name: Guard keyless no-row BigQuery connectivity contracts
         run: python -m unittest discover -s tests -p 'test_bigquery_connection_probe.py' -v
@@ -172,19 +172,19 @@ jobs:
       - name: Guard real Greenweez BigQuery load behind unique sources and query bounds
         run: python -m unittest discover -s tests -p 'test_greenweez_bq_loader.py' -v
 
-      - name: Validate NEXUS design tokens and Power BI honesty gates
+      - name: Validate NEXUSENA design tokens and Power BI honesty gates
         run: |
-          python -m unittest discover -s tests -p 'test_nexus_design_powerbi.py' -v
+          python -m unittest discover -s tests -p 'test_nexusena_design_powerbi.py' -v
           python -m scripts.powerbi_acceptance --output target/powerbi_acceptance.json
 
-      - name: Validate original NEXUS logo, Streamlit favicon and storefront identity
-        run: python -m unittest discover -s tests -p 'test_nexus_brand.py' -v
+      - name: Validate original NEXUSENA logo, Streamlit favicon and storefront identity
+        run: python -m unittest discover -s tests -p 'test_nexusena_brand.py' -v
 
       - name: Inspect GA4 API preflight without credentials or network
         run: python -m scripts.ga4_property_preflight
 
-      - name: Audit NEXUS source empty-state without credentials
-        run: python -m scripts.nexus_workspace status --json
+      - name: Audit NEXUSENA source empty-state without credentials
+        run: python -m scripts.nexusena_workspace status --json
 
       - name: Run Streamlit empty-state and verified-test-source smoke checks
         run: python -m unittest discover -s tests -p 'smoke_google_marketing_app.py' -v
@@ -218,9 +218,9 @@ jobs:
           test -f storefront/dist/app.mjs
           test -f storefront/dist/config.js
           test -s storefront/dist/favicon.svg
-          test -s storefront/dist/nexus-logo.png
-          cmp branding/nexus_official_transparent.png storefront/nexus-logo.png
-          cmp branding/nexus_official_transparent.png storefront/dist/nexus-logo.png
+          test -s storefront/dist/nexusena-logo.png
+          cmp branding/nexusena_official_transparent.png storefront/nexusena-logo.png
+          cmp branding/nexusena_official_transparent.png storefront/dist/nexusena-logo.png
           grep -Fq 'rel="icon" type="image/svg+xml"' storefront/dist/index.html
           grep -Fq 'ga4MeasurementId: ""' storefront/dist/config.js
           grep -Fq 'NO REAL PAYMENTS' storefront/dist/index.html
@@ -259,7 +259,7 @@ jobs:
         working-directory: integrations/greenweez
         run: dbt build --profiles-dir .github/dbt-profiles --target ci --exclude resource_type:seed
 
-      - name: Greenweez full dbt marts-to-NEXUS bridge acceptance
+      - name: Greenweez full dbt marts-to-NEXUSENA bridge acceptance
         run: |
           python -m scripts.greenweez_bridge --db integrations/greenweez/target/ci.duckdb --provenance synthetic_demo
           python -m unittest discover -s tests -p 'test_greenweez_bridge.py' -v
@@ -313,12 +313,12 @@ jobs:
 
       - name: Import both synthetic dbt snapshots with isolated provenance
         run: |
-          python -m scripts.nexus_workspace import \
+          python -m scripts.nexusena_workspace import \
             --ecommerce-db target/ci.duckdb --ecommerce-origin synthetic_ci \
             --greenweez-db integrations/greenweez/target/ci.duckdb \
             --greenweez-origin synthetic_demo
 
-      - name: Audit dbt to NEXUS to Power BI PBIP end to end
+      - name: Audit dbt to NEXUSENA to Power BI PBIP end to end
         run: |
           python -m unittest discover -s tests -p 'test_offline_integration.py' -v
           python -m scripts.verify_offline_pipeline --root . --out target/powerbi
@@ -357,6 +357,6 @@ jobs:
         env:
           DOTNET_CLI_TELEMETRY_OPTOUT: '1'
         run: |
-          dotnet run --project scripts/powerbi-model-check/PowerBiModelCheck.csproj -- target/powerbi-public/project/NEXUS_Commerce.SemanticModel/definition
-          dotnet run --project scripts/powerbi-model-check/PowerBiModelCheck.csproj -- target/powerbi/project/NEXUS_Commerce.SemanticModel/definition
-          dotnet run --project scripts/powerbi-model-check/PowerBiModelCheck.csproj -- target/powerbi-olist/project/NEXUS_Olist_Research.SemanticModel/definition
+          dotnet run --project scripts/powerbi-model-check/PowerBiModelCheck.csproj -- target/powerbi-public/project/NEXUSENA_Commerce.SemanticModel/definition
+          dotnet run --project scripts/powerbi-model-check/PowerBiModelCheck.csproj -- target/powerbi/project/NEXUSENA_Commerce.SemanticModel/definition
+          dotnet run --project scripts/powerbi-model-check/PowerBiModelCheck.csproj -- target/powerbi-olist/project/NEXUSENA_Olist_Research.SemanticModel/definition

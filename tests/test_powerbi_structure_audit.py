@@ -1,4 +1,4 @@
-"""Deterministic positive/negative NEXUS PBIP file acceptance tests."""
+"""Deterministic positive/negative NEXUSENA PBIP file acceptance tests."""
 from pathlib import Path
 import json
 import tempfile
@@ -34,7 +34,7 @@ class PBIPStructureTests(unittest.TestCase):
 
             page = PAGES[1]["id"]
             visual_path = next(v for v in (pages / page / "visuals").glob("*/visual.json")
-                               if v.parent.name != "nexus_brand_logo")
+                               if v.parent.name != "nexusena_brand_logo")
             item = json.loads(visual_path.read_text(encoding="utf-8"))
             projection = next(iter(item["visual"]["query"]["queryState"].values()))["projections"][0]
             key = next(iter(projection["field"]))

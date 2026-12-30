@@ -25,7 +25,7 @@ def pipeline_inputs():
         'olist_review_selection.py','olist_forecast.py','build_olist_powerbi.py','build_powerbi.py','powerbi_design.py','research_environment.py')]
     paths+=sorted(core.SQL.glob('*.sql'))
     paths+=[reviews.PROTOCOL,forecast.PROTOCOL,core.ROOT/'requirements-research.in',
-            core.ROOT/'requirements-research.lock',core.ROOT/'branding/nexus_official_transparent.png']
+            core.ROOT/'requirements-research.lock',core.ROOT/'branding/nexusena_official_transparent.png']
     return {p.relative_to(core.ROOT).as_posix():core.sha256(p) for p in paths}
 
 
@@ -48,7 +48,7 @@ def build(raw: Path,out: Path,*,schemas=False) -> dict:
     if schemas:
         from scripts.validate_powerbi_schema import validate
         count=validate(project.parent)
-    archive=out/'NEXUS_Olist_Research.zip'
+    archive=out/'NEXUSENA_Olist_Research.zip'
     package(project,archive)
     if pipeline_inputs()!=inputs:raise ValueError('Pipeline inputs changed during research export')
     result={'status':'complete','source_kind':'historical_public_olist','analytical_reports':[

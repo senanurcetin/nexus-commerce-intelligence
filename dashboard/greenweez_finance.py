@@ -1,4 +1,4 @@
-"""NEXUS single-screen source-isolated Greenweez finance module."""
+"""NEXUSENA single-screen source-isolated Greenweez finance module."""
 from __future__ import annotations
 
 from datetime import date
@@ -8,7 +8,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from dashboard.nexus_theme import style_chart, COLORS
+from dashboard.nexusena_theme import style_chart, COLORS
 
 from scripts.greenweez_bridge import load_snapshot
 
@@ -26,7 +26,7 @@ def greenweez_finance_tab(path: Path) -> None:
     st.subheader("Greenweez · Finance & Marketing")
     st.caption(
         "Separate dbt business domain. Source: Greenweez finance_campaigns_day/month "
-        "and marketing_source_month. Never joined to TheLook users, NEXUS Lab "
+        "and marketing_source_month. Never joined to TheLook users, NEXUSENA Lab "
         "GA4 events, or the personal portfolio."
     )
     try:
@@ -49,7 +49,7 @@ def greenweez_finance_tab(path: Path) -> None:
         )
         st.caption(
             "Models and real-source instructions: integrations/greenweez/README.md "
-            "(maintained inside this NEXUS repository)."
+            "(maintained inside this NEXUSENA repository)."
         )
         return
 
@@ -166,6 +166,6 @@ def greenweez_finance_tab(path: Path) -> None:
             "Download selected Greenweez mart rows (provenance-labelled)",
             data=frame.assign(source_system=snapshot["source_system"], provenance=provenance)
                       .to_csv(index=False).encode("utf-8"),
-            file_name=f"nexus_greenweez_{provenance}.csv",
+            file_name=f"nexusena_greenweez_{provenance}.csv",
             mime="text/csv", key="gwz_export",
         )

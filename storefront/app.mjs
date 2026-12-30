@@ -2,7 +2,7 @@ import { PRODUCTS, normalizeCart, changeCart, cartSummary } from "./core.mjs";
 import { createTracker } from "./tracking.mjs";
 
 const el = (id) => document.getElementById(id);
-const KEY = "nexus_commerce_lab_cart_v1";
+const KEY = "nexusena_commerce_lab_cart_v1";
 const tracker = createTracker({
   measurementId: window.NEXUS_LAB_CONFIG?.ga4MeasurementId ?? "",
   host: window, doc: document, storage: window.localStorage,
@@ -52,7 +52,7 @@ function createProduct(product) {
   article.append(art);
   const info = document.createElement("div");
   info.className = "product-info";
-  addText(info, "span", product.category.toUpperCase() + " · NEXUS EDITION", "product-meta");
+  addText(info, "span", product.category.toUpperCase() + " · NEXUSENA EDITION", "product-meta");
   addText(info, "h3", product.name);
   addText(info, "p", product.blurb);
   const bottom = document.createElement("div");

@@ -15,7 +15,7 @@ The core commerce KPI registry connects definitions to executable source-scoped 
 | Analytical correctness | Actual Olist order-grain reconstruction, censored cohort grid, as-of RFM, exact Shapley identity, customer-cluster bootstrap, timing sensitivity and exploratory FDR | Historical observational data cannot identify causal effects, current performance or population-wide churn |
 | Reproducibility | Local dbt build; public Olist CSV checksums, executable SQL/statistics, independent raw reconciliation and aggregate results | Download official Olist inputs separately; CI tests methods on bounded adversarial fixtures and builds BI from committed aggregates |
 | Communication | Questions → methods → findings → implications → limitations | No new live BI publication or UI screenshot evidence is claimed |
-| Design | Official NEXUS logo; midnight, cyan, blue and lavender palette | Browser and Desktop render verification intentionally not performed |
+| Design | Official NEXUSENA logo; midnight, cyan, blue and lavender palette | Browser and Desktop render verification intentionally not performed |
 
 The customer/portfolio extension adds an independently cross-checked survival estimator, explicit administrative observation boundaries, mature-window comparisons and within-portfolio concentration. This extends the analytical evidence; it does not turn historical purchase records into a validated churn or CLV prediction model. Product availability, unit costs and market-wide coverage remain unavailable.
 

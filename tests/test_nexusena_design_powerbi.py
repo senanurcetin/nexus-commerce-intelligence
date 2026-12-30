@@ -5,15 +5,15 @@ import shutil
 import unittest
 
 from scripts.powerbi_acceptance import audit, ROOT
-from dashboard.nexus_theme import COLORS, plot_layout
+from dashboard.nexusena_theme import COLORS, plot_layout
 
 
-class NexusDesignPowerBIAcceptanceTests(unittest.TestCase):
+class NexusenaDesignPowerBIAcceptanceTests(unittest.TestCase):
     def test_reference_margin_denominator_must_use_the_known_cost_population(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);(root/'docs').mkdir();(root/'powerbi/themes').mkdir(parents=True)
             for name in ('POWER_BI_VISUAL_QA.md','dax-measures.md'):shutil.copyfile(ROOT/'docs'/name,root/'docs'/name)
-            shutil.copyfile(ROOT/'powerbi/themes/nexus-commerce.json',root/'powerbi/themes/nexus-commerce.json')
+            shutil.copyfile(ROOT/'powerbi/themes/nexusena-commerce.json',root/'powerbi/themes/nexusena-commerce.json')
             path=root/'docs/dax-measures.md'
             path.write_text(path.read_text().replace('DIVIDE([Known-Cost Product Contribution], [Known-Cost Completed Item Value])',
                 'DIVIDE([Known-Cost Product Contribution], [Completed Item Value])'))
@@ -41,11 +41,11 @@ class NexusDesignPowerBIAcceptanceTests(unittest.TestCase):
             self.assertFalse(result["checks"]["actual_desktop_render"])
             self.assertEqual(result["release_decision"], "HOLD")
 
-    def test_nexus_chart_tokens_are_consistent(self):
-        fig = plot_layout("NEXUS chart")
+    def test_nexusena_chart_tokens_are_consistent(self):
+        fig = plot_layout("NEXUSENA chart")
         self.assertEqual(fig["paper_bgcolor"], COLORS["page"])
         self.assertEqual(fig["plot_bgcolor"], COLORS["surface"])
-        self.assertEqual(fig["title"]["text"], "NEXUS chart")
+        self.assertEqual(fig["title"]["text"], "NEXUSENA chart")
         self.assertEqual(COLORS["cyan"], "#47DFF2")
 
 

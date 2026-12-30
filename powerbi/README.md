@@ -1,10 +1,10 @@
-# NEXUS Commerce — Power BI delivery
+# NEXUSENA Commerce — Power BI delivery
 
 Run `python -m scripts.release_audit` to validate the actual distributed Power BI and website ZIPs. [Artifact readiness](../docs/RELEASE_READINESS.md) is separate from Desktop refresh/render and DAX execution. `--require-native` deliberately returns a failing exit code while those native gates remain unverified. `scripts.powerbi_acceptance` recognizes validated editable projects inside the shipped archives without upgrading native acceptance.
 
 ## Independent Olist research report
 
-[NEXUS_Olist_Research.zip](NEXUS_Olist_Research.zip) contains `NEXUS_Olist_Research.pbip` and nine native pages: Value and Order Volume, Observed Cohorts (matrix), As-of Customer Policies, GMV Decomposition, Delivery/Reviews, Time to Another Purchase Day, Product Value Concentration, Comparable Delivery Experience and Temporal Forecasting Validation. The official NEXUS logo and source qualifications appear on every page. All five inspectable reports, their aggregate CSVs and figures accompany the project.
+[NEXUSENA_Olist_Research.zip](NEXUSENA_Olist_Research.zip) contains `NEXUSENA_Olist_Research.pbip` and nine native pages: Value and Order Volume, Observed Cohorts (matrix), As-of Customer Policies, GMV Decomposition, Delivery/Reviews, Time to Another Purchase Day, Product Value Concentration, Comparable Delivery Experience and Temporal Forecasting Validation. The official NEXUSENA logo and source qualifications appear on every page. All five inspectable reports, their aggregate CSVs and figures accompany the project.
 
 Sixteen disconnected aggregate tables embed the [public Olist research](../docs/advanced-analysis/REPORT.md) and [customer/portfolio extension](../docs/advanced-analysis/CUSTOMER_PORTFOLIO.md). They intentionally do not relate to the synthetic commerce model. Retention uses original cohort denominators and is blank when multiple period ages share a context. The delivery confidence cards describe the fixed overall post-delivery-answer sample; selecting a month does not recompute its bootstrap interval. Page context states this explicitly. GMV is in original price units, excluding freight; it is not net revenue or profit.
 
@@ -23,7 +23,7 @@ The nine research pages contain fourteen native slicers, with explicit interacti
 ```powershell
 python -m scripts.build_olist_powerbi
 python -m scripts.validate_powerbi_schema --project target/powerbi-olist/project
-dotnet run --project scripts/powerbi-model-check/PowerBiModelCheck.csproj -- target/powerbi-olist/project/NEXUS_Olist_Research.SemanticModel/definition
+dotnet run --project scripts/powerbi-model-check/PowerBiModelCheck.csproj -- target/powerbi-olist/project/NEXUSENA_Olist_Research.SemanticModel/definition
 ```
 
 For a complete rebuild from six local source CSVs: `python -m scripts.build_research --schemas`. This writes all analytical reports, CSVs, figures, a success receipt and native BI under `target/research/`.
@@ -32,7 +32,7 @@ The source-export hashes are checked before native generation. Raw identifiers, 
 
 ## Synthetic portable portfolio report
 
-Download [NEXUS_Commerce_Demo.zip](NEXUS_Commerce_Demo.zip), extract the complete folder and open `NEXUS_Commerce.pbip` in a current Power BI Desktop installation with PBIP/PBIR support. The report has four pages:
+Download [NEXUSENA_Commerce_Demo.zip](NEXUSENA_Commerce_Demo.zip), extract the complete folder and open `NEXUSENA_Commerce.pbip` in a current Power BI Desktop installation with PBIP/PBIR support. The report has four pages:
 
 1. Source Assurance
 2. Historical E-Commerce
@@ -41,11 +41,11 @@ Download [NEXUS_Commerce_Demo.zip](NEXUS_Commerce_Demo.zip), extract the complet
 
 The TMDL semantic model embeds source-scoped synthetic aggregates as Power Query `#table` expressions. No cloud sign-in, absolute CSV path, service credential or paid workspace is needed to supply its data. Every page identifies the data as synthetic demonstration data. Daily distinct order counts are labelled order-days.
 
-Official NEXUS imagery is bundled under `StaticResources/RegisteredResources`. The theme uses midnight surfaces and cyan/lavender accents. The report uses a right-aligned date filter, a single label per KPI, and separate space for the main trend and secondary chart. Source Assurance pairs a compact registry with a reading guide. The release check covers visual bounds and spacing in the delivered package.
+Official NEXUSENA imagery is bundled under `StaticResources/RegisteredResources`. The theme uses midnight surfaces and cyan/lavender accents. The report uses a right-aligned date filter, a single label per KPI, and separate space for the main trend and secondary chart. Source Assurance pairs a compact registry with a reading guide. The release check covers visual bounds and spacing in the delivered package.
 
 ## Commerce layout gallery
 
-The images use the delivered PBIR layout, synthetic demo aggregates and the canonical NEXUS logo. They are static reconstructions. Desktop rendering, DAX, refresh and interactions are tracked separately in [visual QA](../docs/POWER_BI_VISUAL_QA.md).
+The images use the delivered PBIR layout, synthetic demo aggregates and the canonical NEXUSENA logo. They are static reconstructions. Desktop rendering, DAX, refresh and interactions are tracked separately in [visual QA](../docs/POWER_BI_VISUAL_QA.md).
 
 | E-Commerce orders | E-Commerce sessions | Greenweez finance |
 | --- | --- | --- |
@@ -64,7 +64,7 @@ Output: `target/powerbi-public/project/`. Copy that entire directory when moving
 For an additional native parser check (.NET 9 SDK required):
 
 ```powershell
-dotnet run --project scripts/powerbi-model-check/PowerBiModelCheck.csproj -- target/powerbi-public/project/NEXUS_Commerce.SemanticModel/definition
+dotnet run --project scripts/powerbi-model-check/PowerBiModelCheck.csproj -- target/powerbi-public/project/NEXUSENA_Commerce.SemanticModel/definition
 ```
 
 This uses Microsoft's pinned Analysis Services NuGet package and does not open Desktop or execute DAX.

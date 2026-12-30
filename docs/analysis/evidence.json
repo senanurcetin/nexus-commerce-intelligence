@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-10-28T20:57:01.771768+00:00",
+  "generated_at_utc": "2026-12-30T12:27:11.693211+00:00",
   "provenance": "synthetic_ci",
-  "source_sha256": "940f198b03d580b01e54be3b968880d94268e24c1f4ed3a8a62c4e1a1f42d578",
+  "source_sha256": "cb5d4060f2a86d8861119449f9c203c245efef1797d6f8e789b3c879bf159ce4",
   "profile": {
     "order_lines": 15,
     "events": 30,
@@ -25,7 +25,7 @@
   "chi_square_approximation_supported": false,
   "greenweez": {
     "provenance": "synthetic_demo",
-    "source_sha256": "9a3c23aeaad1ea6b40c120f062d3bab347bd4c5162f164de3f9ebd09084b10f2",
+    "source_sha256": "50a834ff8c076b2a07aa05a667c6ff28c5ea0489c708a3910721077f774bad82",
     "daily_rows": 90,
     "revenue": 253408.53,
     "ads_cost": 22616.93,

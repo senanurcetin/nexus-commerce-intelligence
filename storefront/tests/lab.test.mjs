@@ -55,7 +55,7 @@ test("only nonmonetary sandbox events with allowlisted fields", () => {
 
 function trackerHarness(measurementId, stored = null) {
   const backing = new Map();
-  if (stored) backing.set("nexus_commerce_lab_analytics_consent_v2_" + measurementId, stored);
+  if (stored) backing.set("nexusena_commerce_lab_analytics_consent_v2_" + measurementId, stored);
   const storage = {
     getItem: (key) => backing.get(key) || null,
     setItem: (key, value) => backing.set(key, value),
@@ -104,8 +104,8 @@ test("revoking consent disables future Google measurement calls", () => {
 
 test("legacy consent or another property's consent never authorises new GA4 ID", () => {
   const h = trackerHarness("G-NEW123456");
-  h.backing.set("nexus_commerce_lab_analytics_consent_v1", "allow");
-  h.backing.set("nexus_commerce_lab_analytics_consent_v2_G-OLD123456", "allow");
+  h.backing.set("nexusena_commerce_lab_analytics_consent_v1", "allow");
+  h.backing.set("nexusena_commerce_lab_analytics_consent_v2_G-OLD123456", "allow");
   const fresh = createTracker({
     measurementId: "G-NEW123456", host: h.host,
     doc: { createElement: () => ({}), head: { appendChild() { throw Error("unexpected tag"); } } },

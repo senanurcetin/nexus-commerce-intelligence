@@ -1,4 +1,4 @@
-"""NEXUS unified workspace status/import tests; no real business data or APIs."""
+"""NEXUSENA unified workspace status/import tests; no real business data or APIs."""
 from __future__ import annotations
 
 from datetime import datetime, timezone
@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from scripts import nexus_workspace as workspace
+from scripts import nexusena_workspace as workspace
 
 
 class WorkspaceTests(unittest.TestCase):

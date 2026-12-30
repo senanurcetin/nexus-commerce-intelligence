@@ -11,7 +11,7 @@ import zipfile
 
 from scripts.build_powerbi import ROOT, SCHEMA_ROOT, build_project
 
-NAME = "NEXUS_Olist_Research"
+NAME = "NEXUSENA_Olist_Research"
 TABLES = {
     "Monthly": [("month","dateTime"),("orders","int64"),("items","int64"),("gmv","double"),("freight","double"),("items_per_order","double"),("value_per_item","double")],
     "Cohorts": [("cohort","dateTime"),("period","int64"),("customers","int64"),("active","int64"),("retention","double")],
@@ -276,12 +276,12 @@ def create(source: Path, out: Path, extension: Path | None=None, operations: Pat
              "note":"Association cards are full-sample estimates, independent of monthly table selections."}
     (out/"build_evidence.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
     (project.parent/"SOURCE_AND_LICENSE.md").write_text(
-        "# NEXUS Olist Research\n\n"
+        "# NEXUSENA Olist Research\n\n"
         "Source: Brazilian E-Commerce Public Dataset by Olist, "
         "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce\n\n"
         "Olist-derived aggregates and this data-containing report: CC BY-NC-SA 4.0 "
         "(https://creativecommons.org/licenses/by-nc-sa/4.0/). "
-        "NEXUS prepared the analytical transformations; this is a non-commercial portfolio study, "
+        "NEXUSENA prepared the analytical transformations; this is a non-commercial portfolio study, "
         "not endorsed by Olist. Source and calculation fingerprints accompany this package.\n\n"
         "Purchase window: January 2017 through July 2018. As-of customer policies include earlier observed history. "
         "Item GMV is in source price units, excludes freight and is not net revenue or profit. "

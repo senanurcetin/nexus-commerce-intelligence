@@ -203,7 +203,7 @@ class GoogleMeasurementAppSmokeTests(unittest.TestCase):
             app = isolated_app()
             next(field for field in app.text_input if field.label == "Validated export folder").set_value(folder).run()
             store = next(field for field in app.selectbox if field.label == "Measurement target")
-            self.assertEqual(store.value, "NEXUS Commerce Lab (owned test storefront)")
+            self.assertEqual(store.value, "NEXUSENA Commerce Lab (owned test storefront)")
             url = next(field for field in app.text_input if field.label == "Website URL")
             self.assertEqual(url.value, "https://nexus-commerce-lab.vercel.app/")
             self.assertEqual(len(app.metric), 0)

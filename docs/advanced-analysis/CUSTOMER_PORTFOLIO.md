@@ -1,6 +1,6 @@
 # Olist: repeat-purchase timing and portfolio concentration
 
-Independent extension of the [controlled Olist study](REPORT.md), using the same delivered positive-item-GMV purchase window. Source: [Olist public data](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce). All derived CSVs, figures and the data-containing Olist BI package retain [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). NEXUS authored the transformations; no endorsement by Olist is implied. E-Commerce and Greenweez populations remain separate.
+Independent extension of the [controlled Olist study](REPORT.md), using the same delivered positive-item-GMV purchase window. Source: [Olist public data](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce). All derived CSVs, figures and the data-containing Olist BI package retain [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). NEXUSENA authored the transformations; no endorsement by Olist is implied. E-Commerce and Greenweez populations remain separate.
 
 ## Findings and implications
 
