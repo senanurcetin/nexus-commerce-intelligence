@@ -39,43 +39,43 @@ class FakeGh:
 class RepairTests(unittest.TestCase):
     def test_existing_repo_and_environment_variables_both_corrected(self):
         gh = FakeGh({
-            ("senanurcetin/nexus-atlas", None): OLD_PROVIDER,
-            ("senanurcetin/nexus-atlas", "production"): OLD_PROVIDER,
-            ("senanurcetin/nexus-atlas", "other"): NEW_PROVIDER,
-        }, {"nexus-atlas": ["production", "other"]})
-        self.assertEqual(main(["--apply", "--repo", "nexus-atlas"], runner=gh), 0)
-        self.assertEqual(gh.values[("senanurcetin/nexus-atlas", None)], NEW_PROVIDER)
-        self.assertEqual(gh.values[("senanurcetin/nexus-atlas", "production")],
+            ("senanurcetin/nexusena-atlas", None): OLD_PROVIDER,
+            ("senanurcetin/nexusena-atlas", "production"): OLD_PROVIDER,
+            ("senanurcetin/nexusena-atlas", "other"): NEW_PROVIDER,
+        }, {"nexusena-atlas": ["production", "other"]})
+        self.assertEqual(main(["--apply", "--repo", "nexusena-atlas"], runner=gh), 0)
+        self.assertEqual(gh.values[("senanurcetin/nexusena-atlas", None)], NEW_PROVIDER)
+        self.assertEqual(gh.values[("senanurcetin/nexusena-atlas", "production")],
                          NEW_PROVIDER)
         self.assertEqual(sum(1 for c in gh.calls
                              if c[0][1:3] == ["variable", "set"]), 2)
 
     def test_existing_correct_value_is_not_touched(self):
-        gh = FakeGh({("senanurcetin/nexus-atlas", None): NEW_PROVIDER})
-        self.assertEqual(fix("nexus-atlas", None, apply=True, runner=gh).status,
+        gh = FakeGh({("senanurcetin/nexusena-atlas", None): NEW_PROVIDER})
+        self.assertEqual(fix("nexusena-atlas", None, apply=True, runner=gh).status,
                          "OK: already correct")
         self.assertFalse(any(c[0][1:3] == ["variable", "set"] for c in gh.calls))
 
     def test_another_provider_is_not_overwritten(self):
-        gh = FakeGh({("senanurcetin/nexus-atlas", None): "other provider"})
-        self.assertTrue(fix("nexus-atlas", None, apply=True, runner=gh)
+        gh = FakeGh({("senanurcetin/nexusena-atlas", None): "other provider"})
+        self.assertTrue(fix("nexusena-atlas", None, apply=True, runner=gh)
                         .status.startswith("SKIP"))
         self.assertFalse(any(c[0][1:3] == ["variable", "set"] for c in gh.calls))
 
     def test_missing_variable_is_not_created(self):
         gh = FakeGh()
-        self.assertEqual(fix("nexus-atlas", None, apply=True, runner=gh).status,
+        self.assertEqual(fix("nexusena-atlas", None, apply=True, runner=gh).status,
                          "SKIP: not configured")
 
     def test_dry_run_does_not_mutate(self):
-        gh = FakeGh({("senanurcetin/nexus-atlas", None): OLD_PROVIDER})
-        self.assertTrue(fix("nexus-atlas", None, apply=False, runner=gh)
+        gh = FakeGh({("senanurcetin/nexusena-atlas", None): OLD_PROVIDER})
+        self.assertTrue(fix("nexusena-atlas", None, apply=False, runner=gh)
                         .status.startswith("DRY-RUN"))
-        self.assertEqual(gh.values[("senanurcetin/nexus-atlas", None)], OLD_PROVIDER)
+        self.assertEqual(gh.values[("senanurcetin/nexusena-atlas", None)], OLD_PROVIDER)
 
     def test_scope_discovery_does_not_create_environments(self):
-        gh = FakeGh(envs={"nexus-atlas": ["bigquery-readonly", "production"]})
-        self.assertEqual(environments("nexus-atlas", runner=gh),
+        gh = FakeGh(envs={"nexusena-atlas": ["bigquery-readonly", "production"]})
+        self.assertEqual(environments("nexusena-atlas", runner=gh),
                          ["bigquery-readonly", "production"])
         self.assertEqual(len(REPOSITORIES), 13)
         self.assertNotIn("unrelated-repository", REPOSITORIES)
