@@ -28,7 +28,7 @@ VARIABLE = "GCP_WIF_PROVIDER"
 
 REPOSITORIES = (
     "nexusena-commerce-intelligence",
-    "nexus-atlas",
+    "nexusena-atlas",
     "nexus-devops-intelligence",
     "nexusena-web-v2",
     "smart-factory-app",
