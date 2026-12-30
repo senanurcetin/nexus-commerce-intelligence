@@ -137,7 +137,7 @@ References:
 After GitHub run #39070275858 failed with STS `invalid_target`, Google Cloud
 Shell confirmed the provider's **actual** ACTIVE resource is
 `projects/566421350777/locations/global/workloadIdentityPools/nexus-gha/providers/nexus-github-main`.
-The prior `.../providers/nexusena-main` spelling is incorrect. Commerce now has
+The prior `.../providers/nexus-main` spelling is incorrect. Commerce now has
 successful live OIDC + metadata-only evidence in
 [run #39071051381](https://github.com/senanurcetin/nexus-commerce-intelligence/actions/runs/39071051381):
 8/8 tables, 62 required columns, no source rows.
