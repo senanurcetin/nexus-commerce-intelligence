@@ -20,7 +20,9 @@ from pathlib import Path
 
 from scripts.google_measurement import access_token, fetch_json, validate_dates, GA4_SCOPE, lab_access_token
 
-HOSTNAME = "nexus-commerce-lab.vercel.app"
+HOSTNAME = "nexusena-commerce-lab.vercel.app"
+# The storefront also answers at the address it had before the NEXUSENA rename.
+HOSTNAMES = (HOSTNAME, "nexus-commerce-lab.vercel.app")
 EVENT_NAMES = (
     "lab_page_view", "lab_view_item", "lab_add_to_cart",
     "lab_remove_from_cart", "lab_checkout_completed",
@@ -57,13 +59,23 @@ def normalize_ga4_lab_response(response: dict) -> list[dict]:
         if len(raw_date) != 8 or not raw_date.isdigit():
             raise ValueError("Invalid GA4 lab date")
         dt = date.fromisoformat(f"{raw_date[:4]}-{raw_date[4:6]}-{raw_date[6:]}")
-        if event not in EVENT_NAMES or hostname != HOSTNAME:
+        if event not in EVENT_NAMES or hostname not in HOSTNAMES:
             raise ValueError("GA4 lab event not from the expected event/host allowlist")
         out.append({
             "date": dt.isoformat(), "event_name": event,
             "event_count": _count(m[0]["value"]),
         })
     return out
+
+
+def combine_hosts(rows: list[dict]) -> list[dict]:
+    """Add up the counts that the same date and event has under both addresses."""
+    totals: dict[tuple[str, str], int] = {}
+    for row in rows:
+        grain = (row["date"], row["event_name"])
+        totals[grain] = totals.get(grain, 0) + row["event_count"]
+    return [{"date": day, "event_name": event, "event_count": count}
+            for (day, event), count in totals.items()]
 
 
 def collect_lab_events(property_id: str, start: str, end: str) -> dict:
@@ -84,8 +96,8 @@ def collect_lab_events(property_id: str, start: str, end: str) -> dict:
                 {"filter": {"fieldName": "eventName", "inListFilter": {
                     "values": list(EVENT_NAMES), "caseSensitive": True,
                 }}},
-                {"filter": {"fieldName": "hostName", "stringFilter": {
-                    "matchType": "EXACT", "value": HOSTNAME, "caseSensitive": True,
+                {"filter": {"fieldName": "hostName", "inListFilter": {
+                    "values": list(HOSTNAMES), "caseSensitive": True,
                 }}},
             ]}},
             "limit": str(PAGE_SIZE), "offset": str(offset),
@@ -110,7 +122,7 @@ def collect_lab_events(property_id: str, start: str, end: str) -> dict:
         "date_end": end,
         "extracted_at_utc": datetime.now(timezone.utc).isoformat(),
         "partial": False,
-        "rows": rows,
+        "rows": combine_hosts(rows),
         "interpretation": "Opted-in GA4 lab event counts; no purchases, revenue or unique users",
     }
     validate_lab_snapshot(snapshot)
@@ -122,7 +134,7 @@ def validate_lab_snapshot(snapshot: dict) -> list[dict]:
         raise ValueError("Lab source snapshot must be an object")
     if snapshot.get("source") != SOURCE or snapshot.get("data_status") != "actual_ga4_data_api_aggregate_not_live":
         raise ValueError("Unrecognized/fictional lab data source rejected")
-    if snapshot.get("site_hostname") != HOSTNAME:
+    if snapshot.get("site_hostname") not in HOSTNAMES:
         raise ValueError("GA4 lab hostname mismatch")
     if not str(snapshot.get("property_id", "")).isdigit():
         raise ValueError("GA4 lab property must be a numeric ID")

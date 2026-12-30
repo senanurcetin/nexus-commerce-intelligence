@@ -5,15 +5,16 @@
 | Item | Value |
 | --- | --- |
 | Product | **NEXUSENA Commerce Intelligence** |
-| Target GitHub repository | **senanurcetin/nexus-commerce-intelligence** |
-| Current live GitHub repository | **senanurcetin/nexus-commerce-intelligence** (rename independently confirmed via GitHub API) |
+| Target GitHub repository | **senanurcetin/nexusena-commerce-intelligence** |
+| Current live GitHub repository | **senanurcetin/nexusena-commerce-intelligence** (rename independently confirmed via GitHub API) |
 | Standalone repository scheduled for deletion | **senanurcetin/greenweez-finance-campaign-analytics** |
 | Maintained Greenweez source | [integrations/greenweez/](../integrations/greenweez/README.md) |
 | Active CI | [Root GitHub Actions CI](../.github/workflows/ci.yml) |
 | GitHub administration | **RENAME CONFIRMED; standalone Greenweez URL currently inaccessible (404), deletion not independently proven** |
 
-The GitHub main repository name `nexus-commerce-intelligence` is now live.
-The previous `E-commerce` API path returns a redirect. The former standalone
+The GitHub main repository name `nexusena-commerce-intelligence` is now live.
+The earlier names `E-commerce` and
+`nexus-commerce-intelligence` redirect to it. The former standalone
 Greenweez repository returned GitHub **404** when checked, but a 404 is not
 independent evidence of irreversible deletion (private/restricted visibility
 can also cause 404). Keep administrator confirmation and external link reviews
@@ -50,12 +51,12 @@ bundle and export relevant issues/PRs *before* deletion.
 ## Required GitHub administrator actions
 
 1. **Rename: COMPLETED.** The GitHub API now resolves the full repository
-   `senanurcetin/nexus-commerce-intelligence`; original `E-commerce`
-   repository API URLs return a redirect. Existing PRs and issues are visible.
+   `senanurcetin/nexusena-commerce-intelligence`; URLs with the
+   earlier names `E-commerce` and `nexus-commerce-intelligence` return a redirect. Existing PRs and issues are visible.
 2. **Update Git remotes.** In the local Windows checkout run:
 
    ~~~powershell
-   git remote set-url origin https://github.com/senanurcetin/nexus-commerce-intelligence.git
+   git remote set-url origin https://github.com/senanurcetin/nexusena-commerce-intelligence.git
    git remote -v
    git pull --ff-only origin main
    ~~~

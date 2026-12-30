@@ -16,6 +16,8 @@ from scripts.google_measurement import access_token, fetch_json, GA4_SCOPE, lab_
 
 OWNED_MEASUREMENT_ID = "G-F0B2EQVC8M"
 OWNED_STREAM_ID = "16145034201"
+# The stream keeps the old address until its URL is changed in Google Analytics.
+OWNED_SITES = ("https://nexusena-commerce-lab.vercel.app", "https://nexus-commerce-lab.vercel.app")
 ADMIN = "https://analyticsadmin.googleapis.com/v1beta"
 
 
@@ -39,8 +41,7 @@ def match_stream(property_resource: str, streams: list[dict]) -> bool:
         web = stream.get("webStreamData") or {}
         if (name == f"{property_resource}/dataStreams/{OWNED_STREAM_ID}"
                 and web.get("measurementId") == OWNED_MEASUREMENT_ID
-                and web.get("defaultUri", "").rstrip("/")
-                == "https://nexus-commerce-lab.vercel.app"):
+                and web.get("defaultUri", "").rstrip("/") in OWNED_SITES):
             return True
     return False
 

@@ -27,7 +27,7 @@ NEW_PROVIDER = BASE + "nexus-github-main"
 VARIABLE = "GCP_WIF_PROVIDER"
 
 REPOSITORIES = (
-    "nexus-commerce-intelligence",
+    "nexusena-commerce-intelligence",
     "nexus-atlas",
     "nexus-devops-intelligence",
     "nexus-web-v2",
