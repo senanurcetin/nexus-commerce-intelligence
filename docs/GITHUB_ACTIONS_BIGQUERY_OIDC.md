@@ -1,18 +1,24 @@
 # NEXUSENA Commerce Intelligence — BigQuery via GitHub Actions OIDC
 
-## Configuration status — 17 October 2026
+## Configuration status — 31 December 2026
 
-The WorkinTech-Working account owner confirmed the existing components in the
-Google Cloud UI; **do not recreate** these resources:
+These resources exist in the Google Cloud project; **do not recreate** them:
 
 | Item | Existing setting |
 | --- | --- |
 | Identity/data project | `workintech-working` |
-| Pool | `nexus-gha` (Enabled) |
-| Provider | `nexus-github-main` (OIDC / Enabled) |
+| Pool | `nexusena-gha` (Enabled) |
+| Provider | `nexusena-github-main` (OIDC / Enabled) |
 | Provider project number shown in pool principal | `566421350777` |
-| Service account | `nexusena-bq-readonly@workintech-working.iam.gserviceaccount.com` |
+| Service account | `nexus-bq-readonly@workintech-working.iam.gserviceaccount.com` |
 | WIF service-account binding | `attribute.repository_id="1217831974"` (visible under Connected service accounts) |
+
+The pool and provider were created on 31 December 2026 as a copy of `nexus-gha` /
+`nexus-github-main`, with the same rules and the same service-account rights, because Google
+Cloud cannot change a pool or provider ID. This repository uses the new pool since
+[run #52870804310](https://github.com/senanurcetin/nexusena-commerce-intelligence/actions/runs/52870804310)
+(8 tables, 62 required fields, no business rows). The old pool stays until the other
+repositories have moved. The service account keeps its original name, `nexus-bq-readonly`.
 
 The connected service account shown in the UI demonstrates the WIF IAM binding,
 **not** that a GitHub OIDC exchange or BigQuery query has succeeded.
@@ -23,8 +29,8 @@ the canonical Commerce repository (verify the project number using the
 provider detail screen before saving):
 
 ```text
-GCP_WIF_PROVIDER=projects/566421350777/locations/global/workloadIdentityPools/nexus-gha/providers/nexus-github-main
-GCP_BQ_SERVICE_ACCOUNT=nexusena-bq-readonly@workintech-working.iam.gserviceaccount.com
+GCP_WIF_PROVIDER=projects/566421350777/locations/global/workloadIdentityPools/nexusena-gha/providers/nexusena-github-main
+GCP_BQ_SERVICE_ACCOUNT=nexus-bq-readonly@workintech-working.iam.gserviceaccount.com
 GCP_BQ_BILLING_PROJECT=workintech-working
 ```
 
@@ -74,9 +80,9 @@ the service account permission to create BigQuery jobs.
 export IDENTITY_PROJECT='YOUR_AUTHORIZED_IDENTITY_PROJECT'
 export BILLING_PROJECT='YOUR_AUTHORIZED_BILLING_PROJECT'
 export NUMBER="$(gcloud projects describe "$IDENTITY_PROJECT" --format='value(projectNumber)')"
-export POOL='nexus-gha'
-export PROVIDER='nexus-github-main'
-export ACCOUNT='nexusena-bq-readonly'
+export POOL='nexusena-gha'
+export PROVIDER='nexusena-github-main'
+export ACCOUNT='nexus-bq-readonly'
 export SA="${ACCOUNT}@${IDENTITY_PROJECT}.iam.gserviceaccount.com"
 
 gcloud services enable iam.googleapis.com iamcredentials.googleapis.com sts.googleapis.com --project="$IDENTITY_PROJECT"
@@ -134,10 +140,10 @@ References:
 
 ## One-command provider-variable correction for the 13 existing NEXUSENA repositories
 
-After GitHub run #39070275858 failed with STS `invalid_target`, Google Cloud
-Shell confirmed the provider's **actual** ACTIVE resource is
+After GitHub run #39070275858 failed with STS `invalid_target` on 17 October 2026, Google Cloud
+Shell confirmed that the provider's **actual** resource at that time was
 `projects/566421350777/locations/global/workloadIdentityPools/nexus-gha/providers/nexus-github-main`.
-The prior `.../providers/nexus-main` spelling is incorrect. Commerce now has
+The prior `.../providers/nexus-main` spelling was incorrect. Commerce then had
 successful live OIDC + metadata-only evidence in
 [run #39071051381](https://github.com/senanurcetin/nexusena-commerce-intelligence/actions/runs/39071051381):
 8/8 tables, 62 required columns, no source rows.
@@ -155,7 +161,8 @@ python scripts/repair_nexusena_wif_provider.py --apply  # update + re-read to ve
 
 The script enumerates repository variables **and variables in existing GitHub
 Environments**. It changes only an existing `GCP_WIF_PROVIDER` whose value
-exactly matches the invalid original provider name. Correct, missing and
+exactly matches one of the two former provider names (`nexus-gha/providers/nexus-main` and
+`nexus-gha/providers/nexus-github-main`), and sets it to the `nexusena-gha` provider. Correct, missing and
 unrelated values are untouched; no environments or credentials are created,
 no IAM permissions are expanded. CLI exit status is nonzero if any repository
 or environment cannot be checked or updated. The output identifies any scope
