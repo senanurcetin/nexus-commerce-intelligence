@@ -3,16 +3,16 @@
 ## Existing access
 
 Analytics Viewer on the NEXUSENA Commerce Lab property is separate from Google Cloud service account IAM.
-The current gcloud principal lacks iam.serviceAccounts.getAccessToken on nexus-commerce-lab@workintech-working.iam.gserviceaccount.com.
-The previously uploaded service-account private key is considered compromised and must be revoked.
+The service account is nexusena-commerce-lab@workintech-working.iam.gserviceaccount.com. It was created on 31 December 2026 and has no private key.
+It replaces nexus-commerce-lab, because Google Cloud cannot rename a service account. The only private key of the old account, considered compromised, was disabled on the same day.
 
 ## One-time narrowly scoped Cloud IAM grant
 
-An authorized Google Cloud IAM administrator must grant Service Account Token Creator ON THIS SERVICE ACCOUNT ONLY to the existing active gcloud user:
+The owner's gcloud user already holds Service Account Token Creator on this service account. For another user, an authorized Google Cloud IAM administrator grants it ON THIS SERVICE ACCOUNT ONLY:
 
 ~~~powershell
 $project = 'workintech-working'
-$sa = 'nexus-commerce-lab@workintech-working.iam.gserviceaccount.com'
+$sa = 'nexusena-commerce-lab@workintech-working.iam.gserviceaccount.com'
 $me = (gcloud auth list --filter='status:ACTIVE' --format='value(account)').Trim()
 gcloud iam service-accounts add-iam-policy-binding $sa --project=$project --member="user:$me" --role='roles/iam.serviceAccountTokenCreator'
 ~~~

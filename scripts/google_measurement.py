@@ -51,7 +51,7 @@ def lab_access_token(scope: str) -> str:
     """Obtain an Analytics-only token without a JSON private key when opted in.
 
     The active gcloud user must hold Service Account Token Creator on ONLY
-    nexus-commerce-lab@workintech-working. Its temporary user token is sent
+    nexusena-commerce-lab@workintech-working. Its temporary user token is sent
     to Google's IAM Credentials API, requesting exactly Analytics read-only
     scope for a short-lived service-account token. No token is printed,
     persisted, logged, or transmitted to any other service.
@@ -77,7 +77,7 @@ def lab_access_token(scope: str) -> str:
     try:
         response = fetch_json(
             "https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/"
-            "nexus-commerce-lab@workintech-working.iam.gserviceaccount.com:generateAccessToken",
+            "nexusena-commerce-lab@workintech-working.iam.gserviceaccount.com:generateAccessToken",
             body={"scope": [GA4_SCOPE], "lifetime": "1800s"},
             token=user_token,
         )
