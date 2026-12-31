@@ -27,7 +27,7 @@ class KeylessAuthTests(unittest.TestCase):
         self.assertTrue(run.call_args.kwargs["capture_output"])
         self.assertTrue(run.call_args.kwargs["text"])
         (url,), kwargs = fetch.call_args
-        self.assertIn("nexus-commerce-lab@workintech-working", url)
+        self.assertIn("/serviceAccounts/nexusena-commerce-lab@workintech-working", url)
         self.assertEqual(kwargs["body"], {"scope": [GA4_SCOPE], "lifetime": "1800s"})
         self.assertEqual(kwargs["token"], "short-lived-user-token")
 
