@@ -4,8 +4,8 @@ Run: python scripts/repair_nexusena_wif_provider.py --apply
 Requires: GitHub CLI authenticated as a repository administrator ('gh auth login').
 
 The script scans existing repository and Environment variable scopes. It only
-updates GCP_WIF_PROVIDER when its value exactly matches the incorrect
-nexus-main provider resource. It never creates variables or environments,
+updates GCP_WIF_PROVIDER when its value exactly matches one of the two former
+provider resources in the nexus-gha pool. It never creates variables or environments,
 changes other settings, or grants Google Cloud IAM permissions.
 """
 from __future__ import annotations
@@ -18,12 +18,13 @@ from dataclasses import dataclass
 from typing import Callable, Sequence
 
 OWNER = "senanurcetin"
-BASE = (
-    "projects/566421350777/locations/global/"
-    "workloadIdentityPools/nexus-gha/providers/"
+POOLS = "projects/566421350777/locations/global/workloadIdentityPools/"
+# nexus-main never existed; nexus-github-main is the pool used before the rename.
+OLD_PROVIDERS = (
+    POOLS + "nexus-gha/providers/nexus-main",
+    POOLS + "nexus-gha/providers/nexus-github-main",
 )
-OLD_PROVIDER = BASE + "nexus-main"
-NEW_PROVIDER = BASE + "nexus-github-main"
+NEW_PROVIDER = POOLS + "nexusena-gha/providers/nexusena-github-main"
 VARIABLE = "GCP_WIF_PROVIDER"
 
 REPOSITORIES = (
@@ -102,7 +103,7 @@ def fix(repo: str, env: str | None, *, apply: bool,
         return Outcome(name, "SKIP: not configured")
     if current == NEW_PROVIDER:
         return Outcome(name, "OK: already correct")
-    if current != OLD_PROVIDER:
+    if current not in OLD_PROVIDERS:
         return Outcome(name, "SKIP: different value, preserved")
     if not apply:
         return Outcome(name, "DRY-RUN: old value detected")

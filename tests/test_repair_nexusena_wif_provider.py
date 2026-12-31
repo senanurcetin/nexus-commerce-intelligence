@@ -4,7 +4,7 @@ import subprocess
 import unittest
 
 from scripts.repair_nexusena_wif_provider import (
-    NEW_PROVIDER, OLD_PROVIDER, REPOSITORIES, environments, fix, main,
+    NEW_PROVIDER, OLD_PROVIDERS, REPOSITORIES, environments, fix, main,
 )
 
 
@@ -39,8 +39,8 @@ class FakeGh:
 class RepairTests(unittest.TestCase):
     def test_existing_repo_and_environment_variables_both_corrected(self):
         gh = FakeGh({
-            ("senanurcetin/nexusena-atlas", None): OLD_PROVIDER,
-            ("senanurcetin/nexusena-atlas", "production"): OLD_PROVIDER,
+            ("senanurcetin/nexusena-atlas", None): OLD_PROVIDERS[0],
+            ("senanurcetin/nexusena-atlas", "production"): OLD_PROVIDERS[1],
             ("senanurcetin/nexusena-atlas", "other"): NEW_PROVIDER,
         }, {"nexusena-atlas": ["production", "other"]})
         self.assertEqual(main(["--apply", "--repo", "nexusena-atlas"], runner=gh), 0)
@@ -68,10 +68,10 @@ class RepairTests(unittest.TestCase):
                          "SKIP: not configured")
 
     def test_dry_run_does_not_mutate(self):
-        gh = FakeGh({("senanurcetin/nexusena-atlas", None): OLD_PROVIDER})
+        gh = FakeGh({("senanurcetin/nexusena-atlas", None): OLD_PROVIDERS[1]})
         self.assertTrue(fix("nexusena-atlas", None, apply=False, runner=gh)
                         .status.startswith("DRY-RUN"))
-        self.assertEqual(gh.values[("senanurcetin/nexusena-atlas", None)], OLD_PROVIDER)
+        self.assertEqual(gh.values[("senanurcetin/nexusena-atlas", None)], OLD_PROVIDERS[1])
 
     def test_scope_discovery_does_not_create_environments(self):
         gh = FakeGh(envs={"nexusena-atlas": ["bigquery-readonly", "production"]})
